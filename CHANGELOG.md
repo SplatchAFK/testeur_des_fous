@@ -2,6 +2,11 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.5.3 · 2026-11-28
+
+- Le savais-tu ? : un nouvel easter egg.
+- README : capture du menu aéré en plein écran, capture de la boutique, export du chevalier.
+
 ## 3.5.2 · 2026-11-28
 
 - Mises à jour automatiques : au lancement, le testeur vérifie GitHub (une fois par heure au plus, 2 secondes maximum) et se met à jour tout seul, sans question. Le clone reste le même : sauvegarde, commande `tdf` et réglages ne bougent pas.
