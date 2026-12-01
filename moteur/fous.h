@@ -587,7 +587,7 @@ extern const char		*g_slot_en[NSLOT];
 # define langue_nom tdf_langue_nom
 # define langue_auto tdf_langue_auto
 # define texte_trad tdf_texte_trad
-# define FT(f, ...) (tdf_track(E_##f), g_ft.f(__VA_ARGS__))
+# define FT(f, ...) (tdf_track(E_##f), (g_ft.f)(__VA_ARGS__))
 
 void			tdf_track(int i);
 void			lib_init(void);

@@ -2,6 +2,10 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.5.5 · 2026-12-01
+
+- macOS : le menu graphique compile avec Apple clang (les en-têtes du Mac transformaient memcpy, memmove, bzero, strlcpy et strlcat en macros).
+
 ## 3.5.4 · 2026-12-01
 
 - macOS : le testeur se lance de nouveau avec le bash 3.2 du Mac (depuis la 3.4.0, le menu ne s'ouvrait plus et « Tester ma Libft » s'arrêtait aussitôt).
