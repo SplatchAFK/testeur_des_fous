@@ -900,7 +900,7 @@ run_all() {
 			say '  %s  %s%-18s%s %s%s%s\n' "$(pill "$P_WN" NOTE)" "$TXT" "$f" "$R" "$D" "$msg" "$R"
 		fi
 	done < <(while IFS=$'\t' read -r st f msg; do
-			case "$f" in ft_*.c) case "$ALL" in *" $(basename "$f" .c | sed 's/^ft_//') "*) continue ;; esac ;; esac
+			if [[ "$f" == ft_*.c && "$ALL" == *" $(basename "$f" .c | sed 's/^ft_//') "* ]]; then continue; fi
 			printf '%s\t%s\t%s\n' "$st" "$f" "$msg"
 		done < "$BUILD/inc.txt" | tdf_inc_grouper)
 	nf="$(grep -c "^ko	ft_" "$BUILD/inc.txt" 2>/dev/null)"

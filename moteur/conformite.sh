@@ -278,7 +278,7 @@ tdf_inclusions() {
 	local d="$1" f rel inc out err dirs=() fn h sym tout n
 	shift
 	local fs=("$@")
-	while IFS= read -r h; do dirs+=(-I "$h"); done < <(for f in "${fs[@]}"; do case "$f" in *.h) dirname "$f" ;; esac; done | sort -u)
+	while IFS= read -r h; do dirs+=(-I "$h"); done < <(for f in "${fs[@]}"; do [[ "$f" == *.h ]] && dirname "$f"; done | sort -u)
 	tout="$(tdf_inc_code "${fs[@]}")"
 	for f in "${fs[@]}"; do
 		[ -f "$f" ] || continue

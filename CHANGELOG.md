@@ -2,6 +2,10 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.5.4 · 2026-12-01
+
+- macOS : le testeur se lance de nouveau avec le bash 3.2 du Mac (depuis la 3.4.0, le menu ne s'ouvrait plus et « Tester ma Libft » s'arrêtait aussitôt).
+
 ## 3.5.3 · 2026-11-28
 
 - Le savais-tu ? : un nouvel easter egg.
