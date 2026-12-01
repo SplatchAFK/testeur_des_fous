@@ -108,4 +108,5 @@ Serveur 42 Next Global (non officiel) · entraide, bugs, idées : [discord.gg/Sw
 - Créé et vibe-codé par Splatch (`romasant`). Licence MIT, voir [LICENSE](LICENSE). Projet étudiant, sans lien officiel avec l'Association 42.
 - Exam : la liste des 57 exercices vient de [42exam.net](https://42exam.net/) (rang 02) et de [Don't Panic](https://code-dontpanic.lovable.app/). Les énoncés sont réécrits avec nos mots. Idée de départ et première version de l'examshell : [exam_shell](https://github.com/Sam-Sepi00l/exam_shell) de Sam-Sepi00l, avec son accord.
 - Mode série de l'exam et commande `tdf` : inspirés de [42-cli](https://github.com/brunogo25/42-cli) de Bruno Gomez.
+- Tests Libft, ft_printf et get_next_line : inspirés des testeurs de [Tripouille](https://github.com/Tripouille) ([libftTester](https://github.com/Tripouille/libftTester), [gnlTester](https://github.com/Tripouille/gnlTester), [printfTester](https://github.com/Tripouille/printfTester)) et de [francinette](https://github.com/xicodomingues/francinette) de xicodomingues.
 - Moulinette, la vraie, est une chatte grise et libre.

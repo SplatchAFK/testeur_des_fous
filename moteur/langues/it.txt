@@ -2635,3 +2635,7 @@ Put it in your GitHub repository, then in your README: <img src=\"chevalier_des_
 export my knight as SVG	esporta il mio cavaliere in SVG
 \n  %s◆ New version of the testeur des fous: %sv%s%s  →  %sv%s%s, automatic update...%s\n	\n  %s◆ Nuova versione del testeur des fous: %sv%s%s  →  %sv%s%s, aggiornamento automatico...%s\n
 Tripouille and Francinette are old pals.	Tripouille e Francinette sono vecchi amici.
+Inspirations	Ispirazioni
+Tripouille's testers: libftTester, gnlTester, printfTester	i tester di Tripouille: libftTester, gnlTester, printfTester
+francinette, by xicodomingues	francinette, di xicodomingues
+exam_shell by Sam-Sepi00l · 42-cli by Bruno Gomez	exam_shell di Sam-Sepi00l · 42-cli di Bruno Gomez

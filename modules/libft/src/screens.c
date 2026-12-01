@@ -1885,8 +1885,8 @@ void	screen_profile(void)
 
 void	screen_credits(void)
 {
-	const char	*l[48];
-	int			h[48];
+	const char	*l[64];
+	int			h[64];
 	char		ver[64];
 	int			n;
 	int			i;
@@ -1929,6 +1929,12 @@ void	screen_credits(void)
 	h[n] = 1;
 	l[n++] = L("Moteur de tests", "Test engine");
 	l[n++] = L("ASan · UBSan · LeakSanitizer · échecs de malloc · norminette", "ASan · UBSan · LeakSanitizer · malloc failures · norminette");
+	l[n++] = "";
+	h[n] = 1;
+	l[n++] = L("Inspirations", "Inspirations");
+	l[n++] = L("les testeurs de Tripouille : libftTester, gnlTester, printfTester", "Tripouille's testers: libftTester, gnlTester, printfTester");
+	l[n++] = L("francinette, de xicodomingues", "francinette, by xicodomingues");
+	l[n++] = L("exam_shell de Sam-Sepi00l · 42-cli de Bruno Gomez", "exam_shell by Sam-Sepi00l · 42-cli by Bruno Gomez");
 	l[n++] = "";
 	h[n] = 1;
 	l[n++] = L("La Cité qui compile", "The City that compiles");

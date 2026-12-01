@@ -5,6 +5,7 @@ Le numéro de version est dans `moteur/version.h`.
 ## 3.5.3 · 2026-11-28
 
 - Le savais-tu ? : un nouvel easter egg.
+- Crédits (écran du testeur et README) : les inspirations sont citées, dont les testeurs de Tripouille et francinette.
 - README : capture du menu aéré en plein écran, capture de la boutique, export du chevalier.
 
 ## 3.5.2 · 2026-11-28
