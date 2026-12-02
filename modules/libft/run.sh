@@ -62,21 +62,18 @@ Créé et vibe-codé par Splatch (romasant)
 
   bash $TDF_DIR/run.sh libft                tout tester, combattre les boss, menu
   bash $TDF_DIR/run.sh libft split itoa     seulement ces fonctions
-  bash $TDF_DIR/run.sh libft --ci           texte simple, sans interface
   bash $TDF_DIR/run.sh libft --exo 07       tester l'exercice d'entraînement 07
   bash $TDF_DIR/run.sh libft --audit        forcer l'audit moulinette
   bash $TDF_DIR/run.sh libft --valgrind     repasser les fonctions OK sous valgrind
-  bash $TDF_DIR/run.sh libft -v             rapports complets des sanitizers (avec --ci)
+  bash $TDF_DIR/run.sh libft -v             rapports complets des sanitizers (en mode texte)
   bash $TDF_DIR/run.sh libft -k             garder le dossier de build
   bash $TDF_DIR/run.sh libft --version      afficher le numéro de version
   bash $TDF_DIR/run.sh libft --reco FICHIER  se connecter avec une sauvegarde copiée (save.txt)
-  bash $TDF_DIR/run.sh libft --no-lore       les tests seuls : ni boss, ni animation, ni lore
-                                       (synonyme --lore-off ; la progression est enregistrée)
   bash $TDF_DIR/run.sh libft --aide 0|1|2    0 : le cas seul, 1 : + la ligne, 2 : + un conseil
-  bash $TDF_DIR/run.sh libft --fast          sans animation ni cinématique (synonyme --no-anim)
   bash $TDF_DIR/run.sh libft --timeout S     temps max par fonction, en secondes (défaut 30)
 
-Dans le menu : Q, Échap ou Ctrl+C arrêtent un run ; Ctrl+C deux fois quitte tout.
+Histoire et animations : dans le menu, Paramètres › Réglages.
+Dans le menu : Échap ou Ctrl+C arrêtent un run ; Ctrl+C deux fois quitte tout.
 EOF
 }
 
@@ -121,7 +118,7 @@ if [ "$CI" = 1 ] && [ "$CFG_AIDE" = 0 ] && [ -z "${TDF_FILTRE:-}" ] && [ -z "$EX
 	exit "${PIPESTATUS[0]}"
 fi
 if [ -n "$RECO" ] && [ "$CI" = 1 ]; then
-	echo "$(tt "--reco a besoin d'un vrai terminal (sans --ci)" "--reco needs a real terminal (without --ci)")"
+	echo "$(tt "--reco a besoin d'un vrai terminal" "--reco needs a real terminal")"
 	exit 2
 fi
 
@@ -1003,7 +1000,7 @@ run_all() {
 		elif [ -n "${TDF_MENU_UNIQUE:-}" ]; then
 			printf "$(tt "\n  %s%sCorrige les rouges d'abord.%s\n\n" "\n  %s%sFix the red ones first.%s\n\n")" "$F_KO" "$B" "$R"
 		elif [ $((n_bad + n_audit_ko + p)) -eq 0 ]; then
-			printf "$(tt "\n  %s%sTout est propre. Lance sans --ci pour ouvrir le menu et dépenser tes Octets.%s\n\n" "\n  %s%sEverything is clean. Run without --ci to open the menu and spend your Octets.%s\n\n")" "$F_OK" "$B" "$R"
+			printf "$(tt "\n  %s%sTout est propre. Lance le testeur dans un vrai terminal pour ouvrir le menu et dépenser tes Octets.%s\n\n" "\n  %s%sEverything is clean. Run the tester in a real terminal to open the menu and spend your Octets.%s\n\n")" "$F_OK" "$B" "$R"
 		else
 			printf "$(tt "\n  %s%sCorrige les rouges d'abord.%s %s-v montre le rapport complet.%s\n\n" "\n  %s%sFix the red ones first.%s %s-v shows the full report.%s\n\n")" "$F_KO" "$B" "$R" "$D" "$R"
 		fi

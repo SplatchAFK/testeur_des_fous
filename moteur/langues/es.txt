@@ -2842,3 +2842,6 @@ required by the subject; the tester does not judge the content	exigida por el en
 README.md: Description, Instructions, Resources sections	README.md: secciones Description, Instructions, Resources
 missing: %s (subject chapter 5)	ausente(s): %s (enunciado, capítulo 5)
 valgrind headers not found (valgrind/memcheck.h, valgrind-devel package)	cabeceras de valgrind no encontradas (valgrind/memcheck.h, paquete valgrind-devel)
+--reco needs a real terminal	--reco necesita una terminal real
+\n  %s%sEverything is clean. Run the tester in a real terminal to open the menu and spend your Octets.%s\n\n	\n  %s%sTodo está limpio. Lanza el tester en una terminal real para abrir el menú y gastar tus Octets.%s\n\n
+cannot link the tester with your lib: no test could run	no se puede enlazar el tester con tu lib: no se pudo ejecutar ningún test

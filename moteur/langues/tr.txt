@@ -2842,3 +2842,6 @@ required by the subject; the tester does not judge the content	konu tarafından 
 README.md: Description, Instructions, Resources sections	README.md: Description, Instructions, Resources bölümleri
 missing: %s (subject chapter 5)	eksik: %s (konu, bölüm 5)
 valgrind headers not found (valgrind/memcheck.h, valgrind-devel package)	valgrind başlık dosyaları bulunamadı (valgrind/memcheck.h, valgrind-devel paketi)
+--reco needs a real terminal	--reco gerçek bir terminal gerektirir
+\n  %s%sEverything is clean. Run the tester in a real terminal to open the menu and spend your Octets.%s\n\n	\n  %s%sHer şey temiz. Menüyü açıp Octets'lerini harcamak için tester'ı gerçek bir terminalde başlat.%s\n\n
+cannot link the tester with your lib: no test could run	tester kütüphanene bağlanamıyor: hiçbir test çalışamadı

@@ -74,11 +74,9 @@ usage : ./run.sh [options]
   -v                détaille tous les KO / avertissements
   --aide N          0 : le cas fautif seulement, 1 : + la ligne de ton code,
                     2 : + un conseil général (défaut : réglage du menu, sinon 2)
-  --no-lore         les tests seuls, sans boss, sans animation, sans lore
-                    (synonyme : --lore-off)
-  --fast            sans animation ni cinématique (synonyme : --no-anim)
 
-Dans le menu : Q, Échap ou Ctrl+C arrêtent un run ; Ctrl+C deux fois quitte tout.
+Histoire et animations : dans le menu, Paramètres › Réglages.
+Dans le menu : Échap ou Ctrl+C arrêtent un run ; Ctrl+C deux fois quitte tout.
 EOF
 	exit "${1:-0}"
 }
@@ -440,7 +438,7 @@ printf "$(tt "\n%s  ── Contrôles statiques ──%s\n" "\n%s  ── Static
 MK_LOG="$BUILD/make.log"
 if ! ( cd "$COPY" && make ) >"$MK_LOG" 2>&1; then
 	line KO "$(tt "Makefile : 'make' échoue" "Makefile: 'make' fails")"
-	tail -n 15 "$MK_LOG" | sed 's/^/      /'
+	while IFS= read -r l; do detail "$l"; done < <(tail -n 15 "$MK_LOG")
 	exit 1
 fi
 if [ ! -f "$COPY/libftprintf.a" ]; then
@@ -801,8 +799,9 @@ build_runner() {
 		-I"$RUNNER_SRC" "$RUNNER_SRC"/*.c "$1" $LINK_WRAP -ldl -o "$2" 2>"$BUILD/runner_build.log"
 }
 if ! build_runner "$BUILD/lib_m.a" "$BUILD/tdf_runner"; then
-	printf "$(tt "  %sKO%s impossible de lier le testeur avec ta lib :\n" "  %sKO%s cannot link the tester with your lib:\n")" "$R" "$N"
-	grep -v '^$' "$BUILD/runner_build.log" | cut -c1-200 | head -n 14 | sed 's/^/      /'
+	line KO "$(tt "impossible de lier le testeur avec ta lib : aucun test n'a pu tourner" "cannot link the tester with your lib: no test could run")"
+	while IFS= read -r l; do detail "$l"; done < <(grep -v '^$' "$BUILD/runner_build.log" | cut -c1-200 | head -n 14)
+	[ -n "$MACHINE" ] && printf 'T\t%s\t0\t1\t0\n' "$MODE" >> "$MACHINE"
 	exit 1
 fi
 if [ $HAS_BONUS -eq 1 ]; then

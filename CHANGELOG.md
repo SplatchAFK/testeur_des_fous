@@ -7,6 +7,8 @@ Le numéro de version est dans `moteur/version.h`.
 - ft_printf : le mode valgrind (et le passage 2/2 du debug avancé) ne casse plus tous les tests quand valgrind est installé sans ses en-têtes (`valgrind/memcheck.h`, paquet valgrind-devel, souvent absent des postes 42). Avant, le testeur ne se liait plus : 0 test, et rien dans les Stats. Maintenant il le dit et teste avec ASan + UBSan à la place ; en debug avancé, le passage 2/2 est sauté.
 - ft_printf : Échap ou Ctrl+C pendant les tests ramène au menu principal du testeur, au lieu d'ouvrir l'ancien menu propre à ft_printf.
 - Libft : l'écran des combats des boss reste centré quand on agrandit la fenêtre en cours de route, et son fond ne déborde plus jusqu'au bord droit du terminal.
+- ft_printf : quand le testeur ne peut pas se lier à ta lib (fonction manquante, symbole en double…), l'écran des résultats affiche une ligne KO « aucun test n'a pu tourner », sélectionnée, avec l'erreur du lieur dans « Voir le détail ». Avant, l'écran montrait « 0 OK · 0 KO » et seulement des OK, comme si le souci venait du README. Même chose quand `make` échoue : son message est dans le détail.
+- Libft : en mode texte, le message de fin ne conseille plus l'option `--ci`, retirée en 3.6.0. Les aides des modules Libft et ft_printf ne citent plus les options retirées ni la touche Q.
 
 ## 3.6.5 · 2026-12-02
 
