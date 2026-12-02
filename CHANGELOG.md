@@ -16,6 +16,8 @@ Le numéro de version est dans `moteur/version.h`.
 - Banque : un exercice d'exam corrigé avec « Corriger mon code » est refusé s'il fuit ou fait une erreur mémoire (ASan, UBSan). Avant, le problème était seulement affiché et l'exercice était validé. Le rapport du sanitizer est dans la trace. L'exam blanc ne change pas.
 - Mode debug : l'écran d'avancement s'efface et se recentre quand on change la taille de la fenêtre (moitié d'écran, plein écran…). Avant, les anciennes copies restaient affichées les unes sur les autres. Le titre et la barre s'adaptent aussi à une fenêtre étroite.
 - Banque : `tdf banque` (ou `bash run.sh banque`) ouvre la même banque graphique que le menu principal. Avant, il ouvrait une ancienne liste qui ne suivait pas la taille de la fenêtre et se quittait avec q.
+- Exam : dans les réglages et le choix de la langue, on quitte avec Échap et non plus avec q ; q sert maintenant de flèche gauche, comme z, s et d (ZQSD).
+- Les messages d'erreur de la ligne de commande (« fonction inconnue », « option inconnue », « sauvegarde introuvable »…) sont traduits dans les 8 langues.
 
 ## 3.6.5 · 2026-12-02
 

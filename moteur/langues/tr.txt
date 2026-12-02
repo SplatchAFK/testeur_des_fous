@@ -2852,3 +2852,12 @@ no Makefile at the root of the folder: no test could run	klasörün kökünde Ma
 Clone the tester next to your ft_printf folder, or use --projet.	Tester'ı ft_printf klasörünün yanına klonla ya da --projet kullan.
 %d test(s) with a memory error, a leak or undefined behaviour (ASan, UBSan, leaks): exercise refused\n\n%.2400s	%d testte bellek hatası, sızıntı veya tanımsız davranış (ASan, UBSan, sızıntılar): alıştırma reddedildi\n\n%.2400s
   %smemory: %d test(s) with a memory error, a leak or undefined behaviour: exercise refused%s\n	  %sbellek: %d testte bellek hatası, sızıntı veya tanımsız davranış: alıştırma reddedildi%s\n
+\n  %s↑ ↓ pick   ◀ ▶ change   Enter confirm   Esc quit%s\n	\n  %s↑ ↓ seç   ◀ ▶ değiştir   Enter onayla   Esc çık%s\n
+\n  %s↑ ↓ pick   ◀ ▶ All, Exam, Libft, printf   Enter open   Esc quit%s\n	\n  %s↑ ↓ seç   ◀ ▶ Tümü, Exam, Libft, printf   Enter aç   Esc çık%s\n
+\n  %s↑ ↓ pick   ◀ ▶ change the language   Enter confirm   Esc back%s\n	\n  %s↑ ↓ seç   ◀ ▶ dili değiştir   Enter onayla   Esc geri%s\n
+unknown option: %s (see --help)	bilinmeyen seçenek: %s (bkz. --help)
+--timeout: a number of seconds	--timeout: saniye cinsinden bir sayı
+save file not found: %s	kayıt dosyası bulunamadı: %s
+--aide: 0, 1 or 2	--aide: 0, 1 veya 2
+unknown function: ft_%s	bilinmeyen fonksiyon: ft_%s
+unknown option: %s	bilinmeyen seçenek: %s

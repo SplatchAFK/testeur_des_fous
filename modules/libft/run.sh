@@ -100,18 +100,18 @@ while [ $# -gt 0 ]; do
 		--aide) CFG_AIDE="$1"; shift ;;
 		-h|--help) usage; exit 0 ;;
 		-V|--version) echo "Le testeur des fous v$VERSION"; exit 0 ;;
-		-*) echo "option inconnue : $a (voir --help)"; exit 2 ;;
+		-*) tl "option inconnue : %s (voir --help)" "unknown option: %s (see --help)" "$a"; exit 2 ;;
 		*) a="${a%.c}"; SELECT+=("${a#ft_}") ;;
 	esac
 done
-case "$TMO_CLI" in '') ;; *[!0-9]*|0) echo "--timeout : un nombre de secondes"; exit 2 ;; *) TMO="$TMO_CLI" ;; esac
+case "$TMO_CLI" in '') ;; *[!0-9]*|0) echo "$(tt "--timeout : un nombre de secondes" "--timeout: a number of seconds")"; exit 2 ;; *) TMO="$TMO_CLI" ;; esac
 if [ -n "$RECO" ]; then
 	case "$RECO" in "~"|"~/"*) RECO="$HOME${RECO#"~"}" ;; esac
-	[ -f "$RECO" ] || { echo "sauvegarde introuvable : $RECO"; exit 2; }
+	[ -f "$RECO" ] || { tl "sauvegarde introuvable : %s" "save file not found: %s" "$RECO"; exit 2; }
 	RECO="$(cd "$(dirname "$RECO")" && pwd)/$(basename "$RECO")"
 fi
 [ -n "$EXO" ] || { [ -t 0 ] && [ -t 1 ]; } || CI=1
-case "$CFG_AIDE" in 0|1|2) ;; *) echo "--aide : 0, 1 ou 2"; exit 2 ;; esac
+case "$CFG_AIDE" in 0|1|2) ;; *) echo "$(tt "--aide : 0, 1 ou 2" "--aide: 0, 1 or 2")"; exit 2 ;; esac
 [ "$DEBUG" = 1 ] && CFG_AIDE=2
 if [ "$CI" = 1 ] && [ "$CFG_AIDE" = 0 ] && [ -z "${TDF_FILTRE:-}" ] && [ -z "$EXO" ]; then
 	TDF_FILTRE=1 bash "$0" ${ORIG_ARGS[@]+"${ORIG_ARGS[@]}"} | sed -E 's/(\.c):[0-9]+(:[0-9]+)?/\1/g'
@@ -131,7 +131,7 @@ PART3="lstnew lstadd_front lstsize lstlast lstadd_back lstdelone lstclear
 lstiter lstmap"
 ALL=" $(echo $PART1 $PART2 $PART3) "
 for s in ${SELECT[@]+"${SELECT[@]}"}; do
-	case "$ALL" in *" $s "*) ;; *) echo "fonction inconnue : ft_$s"; exit 2 ;; esac
+	case "$ALL" in *" $s "*) ;; *) tl "fonction inconnue : ft_%s" "unknown function: ft_%s" "$s"; exit 2 ;; esac
 done
 
 proto_of() {

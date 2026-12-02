@@ -2852,3 +2852,12 @@ no Makefile at the root of the folder: no test could run	no hay Makefile en la r
 Clone the tester next to your ft_printf folder, or use --projet.	Clona el tester junto a tu carpeta ft_printf, o usa --projet.
 %d test(s) with a memory error, a leak or undefined behaviour (ASan, UBSan, leaks): exercise refused\n\n%.2400s	%d prueba(s) con un error de memoria, una fuga o un comportamiento indefinido (ASan, UBSan, fugas): ejercicio rechazado\n\n%.2400s
   %smemory: %d test(s) with a memory error, a leak or undefined behaviour: exercise refused%s\n	  %smemoria: %d prueba(s) con un error de memoria, una fuga o un comportamiento indefinido: ejercicio rechazado%s\n
+\n  %s↑ ↓ pick   ◀ ▶ change   Enter confirm   Esc quit%s\n	\n  %s↑ ↓ elegir   ◀ ▶ cambiar   Intro confirmar   Esc salir%s\n
+\n  %s↑ ↓ pick   ◀ ▶ All, Exam, Libft, printf   Enter open   Esc quit%s\n	\n  %s↑ ↓ elegir   ◀ ▶ Todo, Exam, Libft, printf   Intro abrir   Esc salir%s\n
+\n  %s↑ ↓ pick   ◀ ▶ change the language   Enter confirm   Esc back%s\n	\n  %s↑ ↓ elegir   ◀ ▶ cambiar el idioma   Intro confirmar   Esc volver%s\n
+unknown option: %s (see --help)	opción desconocida: %s (ver --help)
+--timeout: a number of seconds	--timeout: un número de segundos
+save file not found: %s	archivo de guardado no encontrado: %s
+--aide: 0, 1 or 2	--aide: 0, 1 o 2
+unknown function: ft_%s	función desconocida: ft_%s
+unknown option: %s	opción desconocida: %s

@@ -112,7 +112,7 @@ while [ $# -gt 0 ]; do
 		--reco) shift; RECO="${1:-}" ;;
 		--version|-V) sed -n 's/^# *define TDF_VERSION "\(.*\)"/Le testeur des fous printf v\1/p' "$MOT/version.h"; exit 0 ;;
 		-h|--help) usage 0 ;;
-		*) echo "option inconnue : $1"; usage 2 ;;
+		*) tl "option inconnue : %s" "unknown option: %s" "$1"; usage 2 ;;
 	esac
 	shift
 done

@@ -2106,7 +2106,7 @@ static int	touche(int haut, long t0)
 			k = 1001;
 		else if (k == 'd' || k == 'l')
 			k = 1002;
-		else if (k == 'a' || k == 'h')
+		else if (k == 'a' || k == 'q' || k == 'h')
 			k = 1003;
 	}
 	if (k == 1000 || k == 1001)
@@ -2248,9 +2248,9 @@ static int	reglages_fleches(void)
 		printf("\n  %s%s%s\n", C_D, desc, C_R);
 		if (g_cfg.real && sel < n && id[sel] != 8)
 			printf(L("  %sconditions réelles : ce réglage est verrouillé%s\n", "  %sreal conditions: this setting is locked%s\n"), C_WN, C_R);
-		printf(L("\n  %s↑ ↓ choisir   ◀ ▶ changer   Entrée valider   q quitter%s\n", "\n  %s↑ ↓ pick   ◀ ▶ change   Enter confirm   q quit%s\n"), C_D, C_R);
+		printf(L("\n  %s↑ ↓ choisir   ◀ ▶ changer   Entrée valider   Échap quitter%s\n", "\n  %s↑ ↓ pick   ◀ ▶ change   Enter confirm   Esc quit%s\n"), C_D, C_R);
 		k = touche(haut, t0);
-		if (k < 0 || k == 'q' || k == 'Q' || (k == 27))
+		if (k < 0 || k == 27)
 			return (0);
 		if (k == 1000)
 			sel = ((sel - g_nrep) % (n + 2) + (n + 2)) % (n + 2);
@@ -2978,10 +2978,10 @@ static int	b_choisir(int *onglet, int *sel, int *top)
 		}
 		if (g_nvue > h)
 			printf(L("  %s%d-%d sur %d%s\n", "  %s%d-%d of %d%s\n"), C_D, *top + 1, i, g_nvue, C_R);
-		printf(L("\n  %s↑ ↓ choisir   ◀ ▶ Tout, Exam, Libft, printf   Entrée ouvrir   q quitter%s\n",
-				"\n  %s↑ ↓ pick   ◀ ▶ All, Exam, Libft, printf   Enter open   q quit%s\n"), C_D, C_R);
+		printf(L("\n  %s↑ ↓ choisir   ◀ ▶ Tout, Exam, Libft, printf   Entrée ouvrir   Échap quitter%s\n",
+				"\n  %s↑ ↓ pick   ◀ ▶ All, Exam, Libft, printf   Enter open   Esc quit%s\n"), C_D, C_R);
 		k = touche(0, 0);
-		if (k < 0 || k == 'q' || k == 'Q' || k == 27)
+		if (k < 0 || k == 27)
 			return (-1);
 		if (k == 1000 && g_nvue)
 			*sel = ((*sel - g_nrep) % g_nvue + g_nvue) % g_nvue;
@@ -3030,10 +3030,10 @@ static void	b_exercice(int k)
 				printf("   %s◀ %s ▶%s", C_B, langue_nom(g_blang), C_R);
 			printf("\n");
 		}
-		printf(L("\n  %s↑ ↓ choisir   ◀ ▶ changer la langue   Entrée valider   q retour%s\n",
-				"\n  %s↑ ↓ pick   ◀ ▶ change the language   Enter confirm   q back%s\n"), C_D, C_R);
+		printf(L("\n  %s↑ ↓ choisir   ◀ ▶ changer la langue   Entrée valider   Échap retour%s\n",
+				"\n  %s↑ ↓ pick   ◀ ▶ change the language   Enter confirm   Esc back%s\n"), C_D, C_R);
 		key = touche(0, 0);
-		if (key < 0 || key == 'q' || key == 'Q' || key == 27)
+		if (key < 0 || key == 27)
 			return ;
 		if (key == 1000)
 			sel = ((sel - g_nrep) % 3 + 3) % 3;
