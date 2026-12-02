@@ -285,7 +285,15 @@ int	main(int ac, char **av)
 		story_printf_intro();
 	}
 	if (results && pf_scan(results, pid))
+	{
 		results = NULL;
+		if (tdf_menu_unique())
+		{
+			save_write();
+			term_end();
+			return (0);
+		}
+	}
 	if (results)
 	{
 		memcpy(dlc0, g_pf.dlc, sizeof(dlc0));

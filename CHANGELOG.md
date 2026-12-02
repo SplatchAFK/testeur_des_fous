@@ -5,6 +5,7 @@ Le numéro de version est dans `moteur/version.h`.
 ## 3.6.6 · 2026-12-02
 
 - ft_printf : le mode valgrind (et le passage 2/2 du debug avancé) ne casse plus tous les tests quand valgrind est installé sans ses en-têtes (`valgrind/memcheck.h`, paquet valgrind-devel, souvent absent des postes 42). Avant, le testeur ne se liait plus : 0 test, et rien dans les Stats. Maintenant il le dit et teste avec ASan + UBSan à la place ; en debug avancé, le passage 2/2 est sauté.
+- ft_printf : Échap ou Ctrl+C pendant les tests ramène au menu principal du testeur, au lieu d'ouvrir l'ancien menu propre à ft_printf.
 - Libft : l'écran des combats des boss reste centré quand on agrandit la fenêtre en cours de route, et son fond ne déborde plus jusqu'au bord droit du terminal.
 
 ## 3.6.5 · 2026-12-02
