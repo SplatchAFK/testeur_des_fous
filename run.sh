@@ -255,7 +255,7 @@ attente_ligne() {
 }
 
 attente_module() {
-	local pid="$1" f="$2" cle="$3" titre="$4" t0 e est h w y x pct plein i barre vide etape info code tour=0 lb=30
+	local pid="$1" f="$2" cle="$3" titre="$4" t0 e est h w y x pct plein i barre vide etape info code tour=0 lb=30 taille=""
 	mkdir -p "$DOSSIER/durees"
 	est="$(cat "$DOSSIER/durees/$cle" 2>/dev/null)"
 	case "$est" in ''|*[!0-9]*) est=0 ;; esac
@@ -272,7 +272,12 @@ attente_module() {
 		h=24; w=80
 		read -r h w < <(stty size 2>/dev/null </dev/tty) || true
 		case "$h$w" in *[!0-9]*|'') h=24; w=80 ;; esac
+		if [ "$h $w" != "$taille" ]; then
+			printf '\033[H\033[2J\033[3J'
+			taille="$h $w"
+		fi
 		e=$(( ($(tdf_ms) - t0) / 1000 ))
+		lb=30
 		[ "$w" -lt 48 ] && lb=$(( w - 18 ))
 		[ "$lb" -lt 8 ] && lb=8
 		barre=""; vide=""
@@ -300,7 +305,10 @@ attente_module() {
 		etape="${etape:0:$(( w - 8 ))}"
 		y=$(( h / 2 - 3 )); [ "$y" -lt 1 ] && y=1
 		x=$(( (w - lb - 8) / 2 )); [ "$x" -lt 2 ] && x=2
-		attente_ligne "$y" "$x" "$(printf '\033[1;38;5;213m%s\033[0m' "$titre")"
+		[ "$x" -gt $(( w - ${#titre} - 1 )) ] && x=$(( w - ${#titre} - 1 ))
+		[ "$x" -lt 2 ] && x=2
+		info="${info:0:$(( w - x - 1 ))}"
+		attente_ligne "$y" "$x" "$(printf '\033[1;38;5;213m%s\033[0m' "${titre:0:$(( w - x - 1 ))}")"
 		attente_ligne $((y + 2)) "$x" "$(printf '\033[38;5;117m%s\033[38;5;239m%s\033[0m %s' "$barre" "$vide" "$pct")"
 		attente_ligne $((y + 3)) "$x" "$(printf '\033[2m%s\033[0m' "$info")"
 		attente_ligne $((y + 5)) "$x" "$(printf '\033[38;5;250m%s\033[0m' "$etape")"
