@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/ioctl.h>
 #include <sys/mman.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -395,12 +396,35 @@ static void	compose(long t)
 	text_row(23, g_flash_red > t ? rgb(255, 90, 100) : theme()->dim, g_log);
 }
 
+static void	recentre(void)
+{
+	struct winsize	w;
+	int				ox;
+	int				oy;
+
+	if (ioctl(1, TIOCGWINSZ, &w) != 0 || w.ws_col == 0 || w.ws_row == 0)
+		return ;
+	ox = ((int)w.ws_col - CW) / 2;
+	oy = ((int)w.ws_row - ROWS) / 2;
+	if (ox < 0)
+		ox = 0;
+	if (oy < 0)
+		oy = 0;
+	if (ox == g_ox && oy == g_oy)
+		return ;
+	g_ox = ox;
+	g_oy = oy;
+	FT(putstr_fd, "\033[0m\033[2J", 1);
+	FT(bzero, g_prev, sizeof(g_prev));
+}
+
 static void	present(void)
 {
 	char	mv[48];
 	char	bgs[48];
 	int		y;
 
+	recentre();
 	for (y = 0; y < ROWS; y++)
 	{
 		if (g_cur[y].n == g_prev[y].n
@@ -410,7 +434,8 @@ static void	present(void)
 		color_seq(bgs, theme()->bg, 1);
 		FT(putstr_fd, mv, 1);
 		FT(putstr_fd, bgs, 1);
-		FT(putstr_fd, "\033[K", 1);
+		snprintf(mv, sizeof(mv), "\033[%dX", CW);
+		FT(putstr_fd, mv, 1);
 		FT(putstr_fd, g_cur[y].s, 1);
 		FT(memcpy, g_prev[y].s, g_cur[y].s, g_cur[y].n + 1);
 		g_prev[y].n = g_cur[y].n;
@@ -528,12 +553,8 @@ int	scene_child(int boss, int replay)
 	(void)replay;
 	srand(now_ms() ^ boss);
 	g_boss = boss;
-	g_ox = (term_cols() - CW) / 2;
-	g_oy = (term_rows() - ROWS) / 2;
-	if (g_ox < 0)
-		g_ox = 0;
-	if (g_oy < 0)
-		g_oy = 0;
+	g_ox = -1;
+	g_oy = -1;
 	cv_init(&g_cv, CW, CH);
 	sky_init();
 	FT(bzero, g_prev, sizeof(g_prev));

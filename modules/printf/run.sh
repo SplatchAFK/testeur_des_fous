@@ -10,6 +10,23 @@ TDF_JOURNAL_MOD="printf"
 . "$MOT/chargement.sh"
 . "$MOT/langue.sh"
 . "$MOT/conformite.sh"
+PF_VG_INC=""
+pf_valgrind_pret() {
+	local vg base i
+	tdf_valgrind_pret || return 1
+	vg="$(command -v valgrind)"
+	base="$(cd "$(dirname "$(readlink -f "$vg" 2>/dev/null || echo "$vg")")/.." 2>/dev/null && pwd)"
+	for i in "" "$base/include" "$HOME/.local/include"; do
+		case "$i" in *" "*) continue ;; esac
+		if printf '#include <valgrind/valgrind.h>\n#include <valgrind/memcheck.h>\nint main(void){return (VALGRIND_COUNT_ERRORS);}\n' \
+			| LC_ALL=C cc ${i:+-I"$i"} -x c - -o /dev/null >/dev/null 2>&1; then
+			PF_VG_INC="${i:+-I$i}"
+			return 0
+		fi
+	done
+	TDF_VG_RAISON="$(tt "en-têtes de valgrind introuvables (valgrind/memcheck.h, paquet valgrind-devel)" "valgrind headers not found (valgrind/memcheck.h, valgrind-devel package)")"
+	return 1
+}
 [ -t 0 ] && [ -t 1 ] && [ "${TDF_INTERFACE:-graphique}" != texte ] && { tdf_scene_bin "$MOT" >/dev/null 2>&1 || true; }
 MENU_SEUL=0
 MODE="asan+ubsan"
@@ -325,7 +342,7 @@ if [ "$DEBUG" = 1 ]; then
 	printf "$(tt "\n%s  DEBUG AVANCÉ · passage 1/2 : ASan + UBSan, tout le détail%s\n" "\n%s  ADVANCED DEBUG · pass 1/2: ASan + UBSan, every detail%s\n")" "$B" "$N"
 	bash "$TDF_DIR/run.sh" "${PASS[@]}"
 	rc=$?
-	if tdf_valgrind_pret; then
+	if pf_valgrind_pret; then
 		printf "$(tt "\n%s  DEBUG AVANCÉ · passage 2/2 : valgrind (fuites de toutes sortes, lectures non initialisées)%s\n" "\n%s  ADVANCED DEBUG · pass 2/2: valgrind (every kind of leak, uninitialised reads)%s\n")" "$B" "$N"
 		bash "$TDF_DIR/run.sh" "${PASS[@]}" --valgrind --stress 300 --no-norm || rc=1
 	else
@@ -702,7 +719,9 @@ case "$MODE" in
 	none) SAN="-DTDF_GUARD=1" ;;
 	valgrind)
 		SAN="-DTDF_VALGRIND=1"
-		if ! tdf_valgrind_pret; then
+		if pf_valgrind_pret; then
+			SAN="-DTDF_VALGRIND=1 $PF_VG_INC"
+		else
 			printf "$(tt "  %s⚠ %s : tests lancés avec ASan + UBSan à la place%s\n" "  %s⚠ %s: tests run with ASan + UBSan instead%s\n")" "$Y" "$TDF_VG_RAISON" "$N"
 			MODE="asan+ubsan"
 			SAN="-fsanitize=address,undefined -fno-sanitize-recover=all"

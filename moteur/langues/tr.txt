@@ -2841,3 +2841,4 @@ required by the subject; the tester does not judge the content	konu tarafından 
 (subject v1.3; the moulinette also declares unsigned int ft_lstsize(t_list *begin): with int, its build fails)	(konu v1.3; moulinette da unsigned int ft_lstsize(t_list *begin) bildirir: int ile derlemesi başarısız olur)
 README.md: Description, Instructions, Resources sections	README.md: Description, Instructions, Resources bölümleri
 missing: %s (subject chapter 5)	eksik: %s (konu, bölüm 5)
+valgrind headers not found (valgrind/memcheck.h, valgrind-devel package)	valgrind başlık dosyaları bulunamadı (valgrind/memcheck.h, valgrind-devel paketi)

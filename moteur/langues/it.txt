@@ -2841,3 +2841,4 @@ required by the subject; the tester does not judge the content	richiesta dal sog
 (subject v1.3; the moulinette also declares unsigned int ft_lstsize(t_list *begin): with int, its build fails)	(soggetto v1.3; anche la moulinette dichiara unsigned int ft_lstsize(t_list *begin): con int, la sua compilazione fallisce)
 README.md: Description, Instructions, Resources sections	README.md: sezioni Description, Instructions, Resources
 missing: %s (subject chapter 5)	mancante/i: %s (soggetto, capitolo 5)
+valgrind headers not found (valgrind/memcheck.h, valgrind-devel package)	header di valgrind non trovati (valgrind/memcheck.h, pacchetto valgrind-devel)

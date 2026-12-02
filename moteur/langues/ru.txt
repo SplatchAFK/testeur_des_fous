@@ -2841,3 +2841,4 @@ required by the subject; the tester does not judge the content	требуетс�
 (subject v1.3; the moulinette also declares unsigned int ft_lstsize(t_list *begin): with int, its build fails)	(задание v1.3; moulinette тоже объявляет unsigned int ft_lstsize(t_list *begin): с int её сборка не проходит)
 README.md: Description, Instructions, Resources sections	README.md: разделы Description, Instructions, Resources
 missing: %s (subject chapter 5)	отсутствует: %s (задание, глава 5)
+valgrind headers not found (valgrind/memcheck.h, valgrind-devel package)	заголовки valgrind не найдены (valgrind/memcheck.h, пакет valgrind-devel)

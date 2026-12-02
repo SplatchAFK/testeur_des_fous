@@ -2841,3 +2841,4 @@ required by the subject; the tester does not judge the content	exigida por el en
 (subject v1.3; the moulinette also declares unsigned int ft_lstsize(t_list *begin): with int, its build fails)	(enunciado v1.3; la moulinette también declara unsigned int ft_lstsize(t_list *begin): con int, su compilación falla)
 README.md: Description, Instructions, Resources sections	README.md: secciones Description, Instructions, Resources
 missing: %s (subject chapter 5)	ausente(s): %s (enunciado, capítulo 5)
+valgrind headers not found (valgrind/memcheck.h, valgrind-devel package)	cabeceras de valgrind no encontradas (valgrind/memcheck.h, paquete valgrind-devel)
