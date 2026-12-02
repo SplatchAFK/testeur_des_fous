@@ -450,8 +450,8 @@ static void	ctype_bool(const char *n, int (*mine)(int), int (*real)(int))
 		setcase("%s(%d)", n, c);
 		a = mine(c);
 		b = real(c);
-		check((a != 0) == (b != 0), "%s(%d) = %d, la libc dit %s", n, c, a,
-			b ? "vrai (non nul)" : "faux (0)");
+		check(a == (b != 0), "%s(%d) = %d, attendu %d : le sujet v1.3 exige 1 pour vrai et 0 pour faux",
+			n, c, a, b != 0);
 	}
 }
 
@@ -1101,10 +1101,8 @@ static void	run_test(void)
 	{
 		setcase("calloc(%zu, %zu)", zeros[k][0], zeros[k][1]);
 		p = ft_calloc(zeros[k][0], zeros[k][1]);
-		if (p == NULL)
-			warn("calloc(%zu, %zu) renvoie NULL : autorisé par POSIX, mais la"
-				" libc de Linux renvoie un pointeur libérable", zeros[k][0],
-				zeros[k][1]);
+		check(p != NULL, "calloc(%zu, %zu) renvoie NULL : le sujet v1.3 exige un pointeur"
+			" unique, libérable avec free", zeros[k][0], zeros[k][1]);
 		free(p);
 	}
 	expect_null(SIZE_MAX, 2, "SIZE_MAX, 2");

@@ -2835,3 +2835,9 @@ validated by the testeur des fous	validado pelo testeur des fous
 to test again	voltar a testar
 Exercise bank|All 95 exercises of the tester (exam, Libft, printf): search, open, grademe.	Banco de exercícios|Os 95 exercícios do tester (exame, Libft, printf): procura, abre, grademe.
 The bank: 95 exercises, in any order you like.	O banco: 95 exercícios, pela ordem que quiseres.
+README.md: 1st line, Description, Instructions, Resources	README.md: 1.ª linha, Description, Instructions, Resources
+README.md: explanation of the algorithm not found	README.md: explicação do algoritmo não encontrada
+required by the subject; the tester does not judge the content	exigida pelo enunciado; o testeur não julga o conteúdo
+(subject v1.3; the moulinette also declares unsigned int ft_lstsize(t_list *begin): with int, its build fails)	(enunciado v1.3; a moulinette também declara unsigned int ft_lstsize(t_list *begin): com int, a compilação dela falha)
+README.md: Description, Instructions, Resources sections	README.md: secções Description, Instructions, Resources
+missing: %s (subject chapter 5)	em falta: %s (enunciado, capítulo 5)

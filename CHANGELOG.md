@@ -2,6 +2,16 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.6.4 · 2026-12-02
+
+Mise à jour d'après les sujets actuels (Libft v1.3, ft_printf v1.1, get_next_line v1.3) :
+- Libft : isalpha, isdigit, isalnum, isascii et isprint doivent renvoyer exactement 1 (vrai) ou 0 (faux) ; une autre valeur non nulle est maintenant FAUX.
+- Libft : ft_calloc(0, …) doit renvoyer un pointeur libérable avec free ; NULL est maintenant FAUX (avant, une simple remarque).
+- Libft : README vérifié comme pour ft_printf et get_next_line (sections Description, Instructions, Resources et usage de l'IA), en remarque.
+- get_next_line : l'explication de l'algorithme absente du README devient une remarque, comme pour ft_printf (le testeur ne juge pas le fond).
+- README des trois projets : la section « Ressources » (en français) est acceptée, le sujet autorisant la langue du campus.
+- Libft : le message de ft_lstsize suit le sujet v1.3, qui écrit unsigned int.
+
 ## 3.6.3 · 2026-12-02
 
 Corrections signalées pendant une correction :

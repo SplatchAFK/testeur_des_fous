@@ -213,14 +213,14 @@ else
 	head -1 "$RM" | grep -q "This activity has been created as part of the 42 curriculum by" || pb="1re ligne en italique imposée"
 	head -1 "$RM" | grep -Eq '^[*_].*[*_][[:space:]]*$' || pb="${pb:+$pb, }1re ligne pas en italique"
 	for t in Description Instructions Resources; do
-		grep -qiE "^#+[[:space:]]*$t" "$RM" || pb="${pb:+$pb, }section $t absente"
+		grep -qiE "^#+[[:space:]]*${t/Resources/Ress?ources}" "$RM" || pb="${pb:+$pb, }section $t absente"
 	done
-	grep -qiE 'algorithm|algorithme' "$RM" || pb="${pb:+$pb, }explication de l'algorithme introuvable"
 	if [ -z "$pb" ]; then
-		ligne OK "$(tt "README.md : 1re ligne, Description, Instructions, Resources, algorithme" "README.md: 1st line, Description, Instructions, Resources, algorithm")"
+		ligne OK "$(tt "README.md : 1re ligne, Description, Instructions, Resources" "README.md: 1st line, Description, Instructions, Resources")"
 	else
-		ligne KO "$(tt "README.md : 1re ligne, Description, Instructions, Resources, algorithme" "README.md: 1st line, Description, Instructions, Resources, algorithm")" "$pb"
+		ligne KO "$(tt "README.md : 1re ligne, Description, Instructions, Resources" "README.md: 1st line, Description, Instructions, Resources")" "$pb"
 	fi
+	grep -qiE 'algorithm|algorithme' "$RM" || ligne NOTE "$(tt "README.md : explication de l'algorithme introuvable" "README.md: explanation of the algorithm not found")" "$(tt "exigée par le sujet ; le testeur ne juge pas le fond" "required by the subject; the tester does not judge the content")"
 fi
 PARAS="$(tdf_parasites gnl "$PROJET")"
 if [ -z "$PARAS" ]; then

@@ -551,9 +551,9 @@ if want readme || want makefile; then
 			*) RD_PB+=("$(tt "1re ligne : en italique, « This activity has been created as part of the 42 curriculum by <login> »" "1st line: in italics, \"This activity has been created as part of the 42 curriculum by <login>\"")") ;;
 		esac
 		for sec in Description Instructions Resources; do
-			grep -Eqi "^#+[[:space:]]*$sec" "$RD" || RD_PB+=("section « $sec » absente")
+			grep -Eqi "^#+[[:space:]]*${sec/Resources/Ress?ources}" "$RD" || RD_PB+=("section « $sec » absente")
 		done
-		RES=$(sed -n '/^#\{1,\}[[:space:]]*[Rr]esources/,$p' "$RD")
+		RES=$(sed -n '/^#\{1,\}[[:space:]]*[Rr]ess*ources/,$p' "$RD")
 		{ echo "$RES" | grep -Eqiw 'ai|ia|llm|chatgpt|gpt|claude|copilot|mistral|gemini' \
 			|| echo "$RES" | grep -qi 'intelligence'; } \
 			|| RD_PB+=("$(tt "Resources : décris comment l'IA a été utilisée (ou qu'elle ne l'a pas été)" "Resources: describe how AI was used (or that it was not)")")

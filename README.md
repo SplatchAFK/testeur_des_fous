@@ -1,6 +1,6 @@
 # Le testeur des fous
 
-> **Version 3.6.3** · [nouveautés](docs/nouveautes/3.6.md) · [historique](CHANGELOG.md) · créé et vibe-codé par **Splatch** (`romasant`) pour les étudiants de 42 Next · projet étudiant non officiel.
+> **Version 3.6.4** · [nouveautés](docs/nouveautes/3.6.md) · [historique](CHANGELOG.md) · créé et vibe-codé par **Splatch** (`romasant`) pour les étudiants de 42 Next · projet étudiant non officiel.
 
 **Un seul testeur pour Libft, ft_printf et get_next_line, un examshell en C, une banque d'exercices et un mode correction.** Il teste comme la moulinette, ne contient aucune solution et n'écrit rien à ta place : il casse ton code et te montre où regarder. Tout se fait aux flèches, dans un seul menu.
 
@@ -35,12 +35,12 @@ Après chaque mise à jour, Paramètres › « Nouveautés » montre ce qui a ch
 
 | Projet | Ce qui est vérifié |
 |---|---|
-| Libft | 43 fonctions, prototypes comparés au sujet (.h et .c), includes, fuites et erreurs mémoire (ASan, UBSan, valgrind en option), Norme, Makefile (règles, relink, flags), fichiers parasites, fonctions interdites |
-| ft_printf | chaque conversion, valeur de retour, `write` et `malloc` qui échouent, stress aléatoire, trace au format de la moulinette |
-| get_next_line | 7 BUFFER_SIZE et sans `-D`, entrée standard, fd invalides, `read` et `malloc` qui échouent, fuites, Norme |
+| Libft | 43 fonctions selon le sujet v1.3 (is* qui renvoient 1, calloc(0) libérable), prototypes comparés au sujet (.h et .c), includes, fuites et erreurs mémoire (ASan, UBSan, valgrind en option), Norme, Makefile (règles, relink, flags), fichiers parasites, fonctions interdites |
+| ft_printf | sujet v1.1 (sans bonus) : chaque conversion, valeur de retour, `write` et `malloc` qui échouent, stress aléatoire, trace au format de la moulinette |
+| get_next_line | sujet v1.3 (sans bonus) : 7 BUFFER_SIZE et sans `-D`, entrée standard, fd invalides, `read` et `malloc` qui échouent, fuites, Norme |
 | push_swap | plus tard |
 
-Le testeur compile ton projet comme la moulinette (`CFLAGS` imposés compris) et repère les fichiers qu'un `git add .` enverrait en trop.
+Le testeur compile ton projet comme la moulinette (`CFLAGS` imposés compris), repère les fichiers qu'un `git add .` enverrait en trop et vérifie le README demandé par les sujets (1re ligne, Description, Instructions, Resources, en anglais ou en français).
 
 **Options du test** (sous la liste des dossiers) : mode debug, audit complet, valgrind en plus, sans cinématiques, sans animations. Le mode debug affiche tous les rapports détaillés, avec une barre d'avancement et le temps restant.
 

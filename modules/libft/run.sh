@@ -169,7 +169,7 @@ proto_of() {
 		putnbr_fd) echo "void ft_putnbr_fd(int n, int fd);" ;;
 		lstnew) echo "t_list *ft_lstnew(void *content);" ;;
 		lstadd_front) echo "void ft_lstadd_front(t_list **lst, t_list *new);" ;;
-		lstsize) echo "unsigned int ft_lstsize(t_list *lst); $(tt "(le sujet écrit int, mais la moulinette déclare unsigned int ft_lstsize(t_list *begin) : avec int, sa compilation échoue)" "(the subject says int, but the moulinette declares unsigned int ft_lstsize(t_list *begin): with int, its build fails)")" ;;
+		lstsize) echo "unsigned int ft_lstsize(t_list *lst); $(tt "(sujet v1.3 ; la moulinette déclare aussi unsigned int ft_lstsize(t_list *begin) : avec int, sa compilation échoue)" "(subject v1.3; the moulinette also declares unsigned int ft_lstsize(t_list *begin): with int, its build fails)")" ;;
 		lstlast) echo "t_list *ft_lstlast(t_list *lst);" ;;
 		lstadd_back) echo "void ft_lstadd_back(t_list **lst, t_list *new);" ;;
 		lstdelone) echo "void ft_lstdelone(t_list *lst, void (*del)(void *));" ;;
@@ -819,6 +819,19 @@ run_audit() {
 		audit_line ok "$(tt "README.md : 1re ligne imposée par le sujet" "README.md: 1st line required by the subject")"
 	else
 		audit_line warn "$(tt "README.md : 1re ligne imposée par le sujet" "README.md: 1st line required by the subject")" "$(tt "attendu : *This activity has been created as part of the 42 curriculum by <login>.*" "expected: *This activity has been created as part of the 42 curriculum by <login>.*")"
+	fi
+	if [ -f "$ROOT/README.md" ]; then
+		local manque="" t
+		for t in Description Instructions Resources; do
+			grep -qiE "^#+[[:space:]]*${t/Resources/Ress?ources}" "$ROOT/README.md" || manque="${manque:+$manque, }$t"
+		done
+		if [ -n "$manque" ]; then
+			audit_line warn "$(tt "README.md : sections Description, Instructions, Resources" "README.md: Description, Instructions, Resources sections")" "$(printf "$(tt "absente(s) : %s (sujet chapitre 5)" "missing: %s (subject chapter 5)")" "$manque")"
+		elif ! sed -n '/^#\{1,\}[[:space:]]*[Rr]ess*ources/,$p' "$ROOT/README.md" | grep -Eqiw 'ai|ia|llm|chatgpt|gpt|claude|copilot|mistral|gemini|intelligence'; then
+			audit_line warn "$(tt "README.md : sections Description, Instructions, Resources" "README.md: Description, Instructions, Resources sections")" "$(tt "Resources : décris comment l'IA a été utilisée (ou qu'elle ne l'a pas été)" "Resources: describe how AI was used (or that it was not)")"
+		else
+			audit_line ok "$(tt "README.md : sections Description, Instructions, Resources" "README.md: Description, Instructions, Resources sections")"
+		fi
 	fi
 	emit "AD"
 }
