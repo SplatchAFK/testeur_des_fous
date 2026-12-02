@@ -577,6 +577,29 @@ static int	holy_etat(int k)
 	return (2);
 }
 
+static int	holy_teste(int k)
+{
+	if (k < 0)
+		return (-1);
+	if (k == 3)
+		return (g_pv[3].legacy);
+	return (g_pv[k].ok && g_pv[k].tests && g_pv[k].meme == 1);
+}
+
+static void	holy_pastille(int k)
+{
+	int	t;
+
+	t = holy_teste(k);
+	if (t < 0)
+	{
+		outf("  ");
+		return ;
+	}
+	fg(t ? holy_vert() : rgb(255, 85, 85));
+	outf("● ");
+}
+
 static const char	*holy_libelle(int k)
 {
 	int	s;
@@ -715,6 +738,14 @@ static void	holy_panneau(int x, int y, int j, int p)
 	k = mod_idx(g_jal[j].mod[p]);
 	snprintf(tmp, sizeof(tmp), L("PREUVES · %s", "PROOFS · %s"), g_jal[j].proj[p]);
 	text_clip(x, y++, theme()->accent2, tmp, 38);
+	if (k >= 0)
+	{
+		at(x, y);
+		holy_pastille(k);
+		text_clip(x + 2, y++, holy_teste(k) ? holy_vert() : rgb(255, 85, 85), holy_teste(k)
+			? L("Validé par le testeur des fous", "Validated by the testeur des fous")
+			: L("À retester avec le testeur des fous", "To test again with the testeur des fous"), 36);
+	}
 	if (k < 0)
 	{
 		text_wrap(x, y, y + 5, 38, theme()->dim, L("Pas encore de testeur des fous pour ce projet. Il arrivera avec l'avancée des créateurs du testeur.",
@@ -787,6 +818,15 @@ static void	holy_legende(int x, int y)
 		fg(theme()->dim);
 		outf("%s   ", lb[i]);
 	}
+	at(x, y + 1);
+	fg(holy_vert());
+	outf("● ");
+	fg(theme()->dim);
+	outf("%s   ", L("validé par le testeur des fous", "validated by the testeur des fous"));
+	fg(rgb(255, 85, 85));
+	outf("● ");
+	fg(theme()->dim);
+	outf("%s", L("à retester", "to test again"));
 }
 
 static void	holy_declarer(int k, const char *nom)
@@ -877,7 +917,8 @@ void	screen_holy(void)
 			if (i == p)
 				bgc(mix(theme()->bg, holy_col(holy_etat(k)), 0.25));
 			fg(holy_col(holy_etat(k)));
-			outf(" %s %s %-16.16s", i == p ? "▶" : " ", holy_etat(k) >= 3 ? "◆" : "◇", g_jal[j].proj[i]);
+			outf(" %s %s %-14.14s ", i == p ? "▶" : " ", holy_etat(k) >= 3 ? "◆" : "◇", g_jal[j].proj[i]);
+			holy_pastille(k);
 			bgc(theme()->bg);
 			text_clip(x + 22, y++, holy_col(holy_etat(k)), holy_libelle(k), 16);
 		}

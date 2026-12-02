@@ -1,6 +1,6 @@
 # Le testeur des fous
 
-> **Version 3.6.0** · [nouveautés](docs/nouveautes/3.6.md) · [historique](CHANGELOG.md) · créé et vibe-codé par **Splatch** (`romasant`) pour les étudiants de 42 Next · projet étudiant non officiel.
+> **Version 3.6.1** · [nouveautés](docs/nouveautes/3.6.md) · [historique](CHANGELOG.md) · créé et vibe-codé par **Splatch** (`romasant`) pour les étudiants de 42 Next · projet étudiant non officiel.
 
 **Un seul testeur pour Libft, ft_printf et get_next_line, un examshell en C, une banque d'exercices et un mode correction.** Il teste comme la moulinette, ne contient aucune solution et n'écrit rien à ta place : il casse ton code et te montre où regarder. Tout se fait aux flèches, dans un seul menu.
 
@@ -106,7 +106,7 @@ Serveur 42 Next Global (non officiel) · entraide, bugs, idées : [discord.gg/Sw
 ## Crédits et licence
 
 - Créé et vibe-codé par Splatch (`romasant`). Licence MIT, voir [LICENSE](LICENSE). Projet étudiant, sans lien officiel avec l'Association 42.
-- Exam : la liste des 57 exercices vient de [42exam.net](https://42exam.net/) (rang 02) et de [Don't Panic](https://code-dontpanic.lovable.app/). Les énoncés sont réécrits avec nos mots. Idée de départ et première version de l'examshell : [exam_shell](https://github.com/Sam-Sepi00l/exam_shell) de Sam-Sepi00l, avec son accord.
+- Exam : la liste des 57 exercices vient de [42exam.net](https://42exam.net/) (rang 02) et de [Don't Panic](https://code-dontpanic.lovable.app/). Les énoncés sont réécrits avec nos mots. Idée de départ et première version de l'examshell : exam_shell de [Sam-Sepi00l](https://github.com/Sam-Sepi00l) (dépôt qui n'est plus public), avec son accord.
 - Mode série de l'exam et commande `tdf` : inspirés de [42-cli](https://github.com/brunogo25/42-cli) de Bruno Gomez.
-- Tests Libft, ft_printf et get_next_line : inspirés des testeurs de [Tripouille](https://github.com/Tripouille) ([libftTester](https://github.com/Tripouille/libftTester), [gnlTester](https://github.com/Tripouille/gnlTester), [printfTester](https://github.com/Tripouille/printfTester)) et de [francinette](https://github.com/xicodomingues/francinette) de xicodomingues.
+- Tests Libft, ft_printf et get_next_line : inspirés des testeurs de [Tripouille](https://github.com/Tripouille) ([libftTester](https://github.com/Tripouille/libftTester), [gnlTester](https://github.com/Tripouille/gnlTester), [printfTester](https://github.com/Tripouille/printfTester)) et de [francinette](https://github.com/xicodomingues/francinette) de xicodomingues (archivé).
 - Moulinette, la vraie, est une chatte grise et libre.

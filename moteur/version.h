@@ -1,7 +1,7 @@
 #ifndef TDF_VERSION_H
 # define TDF_VERSION_H
 
-# define TDF_VERSION "3.6.0"
+# define TDF_VERSION "3.6.1"
 # define TDF_DATE "2026-12-02"
 # define TDF_NEW_ACTIFS " 3.4 3.5 3.6 "
 
