@@ -408,7 +408,7 @@ rm -rf "$BUILD"
 mkdir -p "$COPY" "$BUILD/obj" "$BUILD/obj_bonus" "$BUILD/vg"
 EXCL=()
 case "$TDF_DIR/" in "$PROJECT/"*) EXCL+=(--exclude="./${TDF_DIR#$PROJECT/}");; esac
-tar -C "$PROJECT" "${EXCL[@]}" --exclude=./.git --exclude='testeur_des_fous*' --exclude='francinette' \
+tar -C "$PROJECT" ${EXCL[@]+"${EXCL[@]}"} --exclude=./.git --exclude='testeur_des_fous*' --exclude='francinette' \
 	--exclude='printfTester*' --exclude='ft_printf_tester*' --exclude='printf-tester*' --exclude='.build*' \
 	-cf - . 2>/dev/null | tar -C "$COPY" -xf -
 ( cd "$COPY" && make fclean >/dev/null 2>&1 )
@@ -486,17 +486,23 @@ mk_audit() {
 		fi
 	fi
 	HDR=$(student_find -name 'ft_printf.h' | head -1)
+	HINC=()
+	while IFS= read -r d; do
+		[ -n "$d" ] && HINC+=(-I "$d")
+	done <<EOF_HINC
+$(student_find -name '*.h' | while IFS= read -r f; do dirname "$f"; done | sort -u)
+EOF_HINC
 	if [ -z "$HDR" ]; then
 		line KO "$(tt "ft_printf.h introuvable" "ft_printf.h not found")"
 	elif ! printf '#include "%s"\n_Static_assert(_Generic(&ft_printf, int (*)(const char *, ...): 1, default: 0), "proto");\n' "$HDR" \
-		| ${CC:-cc} -fsyntax-only -w -I "$(dirname "$HDR")" -x c - >/dev/null 2>&1; then
+		| ${CC:-cc} -fsyntax-only -w -I "$(dirname "$HDR")" -I "$COPY" ${HINC[@]+"${HINC[@]}"} -x c - >/dev/null 2>&1; then
 		line KO "$(tt "ft_printf.h : prototype 'int ft_printf(const char *, ...);' introuvable" "ft_printf.h: prototype 'int ft_printf(const char *, ...);' not found")"
 	else
 		line OK "$(tt "ft_printf.h et prototype" "ft_printf.h and prototype")"
 	fi
 	DEF="$(student_find -name '*.c' | while IFS= read -r f; do grep -lE '^int[[:space:]]+ft_printf[[:space:]]*\(' "$f"; done | head -1)"
 	if [ -n "$HDR" ] && [ -n "$DEF" ] && tdf_inc_garde "$HDR" && printf '#include "%s"\n#include "%s"\n' "$HDR" "$DEF" \
-		| LC_ALL=C ${CC:-cc} -fsyntax-only -w -I "$(dirname "$HDR")" -x c - 2>&1 | grep -qE "conflicting types for '?ft_printf'?"; then
+		| LC_ALL=C ${CC:-cc} -fsyntax-only -w -I "$(dirname "$HDR")" -I "$COPY" ${HINC[@]+"${HINC[@]}"} -x c - 2>&1 | grep -qE "conflicting types for '?ft_printf'?"; then
 		line KO "$(printf "$(tt "%s : ft_printf y est défini autrement que dans ft_printf.h" "%s: ft_printf is defined there differently than in ft_printf.h")" "${DEF#"$COPY"/}")" "$(grep -m1 -E '^int[[:space:]]+ft_printf' "$DEF" | tr -s '\t ' ' ')"
 	fi
 	INC_FS=()

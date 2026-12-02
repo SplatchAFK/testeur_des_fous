@@ -2,6 +2,13 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.6.3 · 2026-12-02
+
+Corrections signalées pendant une correction :
+- Libft : un prototype écrit sur plusieurs lignes dans libft.h (ft_lstmap coupé pour la Norme, par exemple) n'affiche plus de fausse remarque « noms des paramètres différents du sujet ». Un vrai nom différent reste signalé.
+- ft_printf : quand ft_printf.h inclut « libft.h » et que le Makefile le trouve avec -I, le prototype n'est plus déclaré faux à tort. Un vrai mauvais prototype reste KO.
+- macOS : le test de ft_printf ne s'arrête plus dès le départ avec le bash 3.2 du Mac (« EXCL[@]: unbound variable »).
+
 ## 3.6.2 · 2026-12-02
 
 - Exam en C et Banque : nouvel exercice `options` (niveau 4), pour suivre la liste actuelle de 42exam.net (58 exercices). Énoncé écrit avec nos mots dans les 8 langues, 16 tests (mode d'emploi, `-h` n'importe où, option invalide, arguments ignorés, options répétées).

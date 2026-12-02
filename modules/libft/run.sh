@@ -411,7 +411,7 @@ check_proto() {
 	fi
 	want="$(proto_of "$n")"
 	out="$($CC -fsyntax-only -DF_"$n" -I "$ROOT" "$SRC/protos.c" 2>&1)"
-	decl="$(grep -m1 -E "ft_$n[[:space:]]*\(" "$ROOT/libft.h" | tr -s '\t ' ' ' | sed 's/^ //')"
+	decl="$(awk -v f="ft_$n" '!m && $0 ~ ("(^|[^A-Za-z0-9_])" f "[ \t]*[(]") { m = 1 } m { s = s " " $0; if (index($0, ";")) { print s; exit } }' "$ROOT/libft.h" | tr -s '\t ' ' ' | sed 's/^ //')"
 	if echo "$out" | grep -qE "undeclared|implicit"; then
 		echo "missing	absent de libft.h, attendu : $want" > "$BUILD/proto/$n"; return
 	elif [ -n "$out" ]; then
