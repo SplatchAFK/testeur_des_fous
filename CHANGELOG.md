@@ -15,6 +15,7 @@ Le numéro de version est dans `moteur/version.h`.
 - Libft : les pistes des fiches (« ta fonction appelle… qui manque », « prototype absent de libft.h ? », « pendant : … ») sont traduites dans les 8 langues.
 - Banque : un exercice d'exam corrigé avec « Corriger mon code » est refusé s'il fuit ou fait une erreur mémoire (ASan, UBSan). Avant, le problème était seulement affiché et l'exercice était validé. Le rapport du sanitizer est dans la trace. L'exam blanc ne change pas.
 - Mode debug : l'écran d'avancement s'efface et se recentre quand on change la taille de la fenêtre (moitié d'écran, plein écran…). Avant, les anciennes copies restaient affichées les unes sur les autres. Le titre et la barre s'adaptent aussi à une fenêtre étroite.
+- Banque : `tdf banque` (ou `bash run.sh banque`) ouvre la même banque graphique que le menu principal. Avant, il ouvrait une ancienne liste qui ne suivait pas la taille de la fenêtre et se quittait avec q.
 
 ## 3.6.5 · 2026-12-02
 

@@ -350,6 +350,11 @@ voir_rapport() {
 	TDF_ECRAN=rapport TDF_RAPPORT="$1" TDF_RAPPORT_TITRE="$2" TDF_PROJET="" bash "$TDF_RACINE/modules/libft/run.sh" --menu
 }
 
+voir_banque() {
+	[ -t 0 ] && [ -t 1 ] || return 1
+	TDF_MENU_UNIQUE=1 TDF_ECRAN=banque TDF_PROJET="" bash "$TDF_RACINE/modules/libft/run.sh" --menu
+}
+
 voir_gnl() {
 	TDF_ECRAN=gnl TDF_PROJET="" bash "$TDF_RACINE/modules/libft/run.sh" --menu
 }
@@ -545,7 +550,10 @@ choisir_au_menu() {
 		lore_printf) TDF_ECRAN=lore TDF_PROJET="" bash "$TDF_RACINE/modules/printf/run.sh" --menu; return 1 ;;
 		lore_gnl|lore_exam|lore_fin) lore_scene "$a"; return 1 ;;
 		exam) MODULE=exam; PROJET="" ;;
-		banque) MODULE=exam; PROJET=""; SUITE+=(--banque) ;;
+		banque)
+			voir_banque && return 1
+			MODULE=exam; PROJET=""; SUITE+=(--banque)
+			;;
 		autre)
 			PROJET="$p"
 			if est_printf "$PROJET"; then MODULE=printf
@@ -860,6 +868,10 @@ while [ $# -gt 0 ]; do
 			;;
 	esac
 done
+
+if [ "$MODULE" = exam ] && [ "${SUITE[*]:-}" = "--banque" ] && [ "$MENU" != 1 ] && voir_banque; then
+	exit 0
+fi
 
 if [ "$MENU" = 1 ] && [ "$MODULE" != exam ]; then
 	detecter
