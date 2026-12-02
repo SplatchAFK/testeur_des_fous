@@ -37,8 +37,8 @@ while [ $# -gt 0 ]; do
 		-k) GARDER=1 ;;
 		--tailles) shift; TAILLES="${1:-$TAILLES}" ;;
 		--projet|--dir) shift; PROJET="$(cd "${1:-.}" && pwd)" ;;
-		--no-lore|--lore-off|--ci) SANS_LORE=1 ;;
-		--fast|--no-anim|--no-update|--menu) ;;
+		--no-lore) SANS_LORE=1 ;;
+		--fast|--menu) ;;
 		*) tl "option inconnue : %s (voir --help)" "unknown option: %s (see --help)" "$1"; exit 2 ;;
 	esac
 	shift

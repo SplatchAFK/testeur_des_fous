@@ -123,8 +123,6 @@ void	tdf_child_end(int ret);
 void	tdf_finish(void);
 const char	*tdf_edge(const char *fmt);
 
-void	tdf_result(int ko, int warn, const char *file, int line, const char *desc,
-			const char *fmt, ...);
 void	tdf_ok(void);
 
 typedef struct s_run
@@ -160,7 +158,6 @@ void	tdf_quit_check(pid_t child);
 void	tdf_in_child(void);
 void	tdf_progress(const char *label, int cur, int total, int end);
 const char	*tdf_cur_desc(void);
-void	tdf_cur_where(const char **file, int *line);
 void	tdf_symbolize(uintptr_t off, char *dst, size_t n);
 void	tdf_memreport(t_buf *msg, int *ko, int *warn);
 

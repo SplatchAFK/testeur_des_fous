@@ -841,11 +841,15 @@ while [ $# -gt 0 ]; do
 			fi
 			mkdir -p "$DOSSIER" && printf '%s\n' "$c" > "$DOSSIER/correction.txt"
 			;;
-		--projet|--dir|projet)
+		--projet)
 			[ $# -gt 0 ] || { tl "%s : il manque le chemin du projet" "%s: the project path is missing" "$a"; exit 2; }
 			[ -d "$1" ] || { tl "%s : dossier introuvable : %s" "%s: folder not found: %s" "$a" "$1"; exit 2; }
 			PROJET="$(cd "$1" && pwd -P)"
 			shift
+			;;
+		--dir|projet)
+			tl "%s : écris plutôt --projet CHEMIN" "%s: write --projet PATH instead" "$a"
+			exit 2
 			;;
 		-a|--fast|--no-anim|--anim)
 			tl "Les animations se règlent maintenant dans le menu : Paramètres › Réglages › Animations." "Animations are now set in the menu: Settings › Settings › Animations."

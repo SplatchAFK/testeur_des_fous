@@ -2861,3 +2861,4 @@ save file not found: %s	файл сохранения не найден: %s
 --aide: 0, 1 or 2	--aide: 0, 1 или 2
 unknown function: ft_%s	неизвестная функция: ft_%s
 unknown option: %s	неизвестный параметр: %s
+%s: write --projet PATH instead	%s: пиши вместо этого --projet ПУТЬ

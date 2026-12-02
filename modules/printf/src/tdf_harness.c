@@ -951,25 +951,6 @@ void	tdf_ok(void)
 	record(0, 0, NULL, 0, NULL, NULL);
 }
 
-void	tdf_result(int ko, int warn, const char *file, int line, const char *desc,
-			const char *fmt, ...)
-{
-	t_buf	msg;
-	char	tmp[4096];
-	va_list	ap;
-
-	memset(&msg, 0, sizeof(msg));
-	if (fmt && *fmt)
-	{
-		va_start(ap, fmt);
-		vsnprintf(tmp, sizeof(tmp), fmt, ap);
-		va_end(ap);
-		bprintf(&msg, "          %s\n", tmp);
-	}
-	record(ko, warn, file, line, desc, &msg);
-	free(msg.p);
-}
-
 static int	mktmp(void)
 {
 	FILE	*f;
@@ -1139,12 +1120,6 @@ int	tdf_begin(const char *file, int line, const char *fmt, const char *args,
 const char	*tdf_cur_desc(void)
 {
 	return (g_cur_desc);
-}
-
-void	tdf_cur_where(const char **file, int *line)
-{
-	*file = g_cur_file;
-	*line = g_cur_line;
 }
 
 void	tdf_exp_start(void)

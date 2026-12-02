@@ -18,6 +18,7 @@ Le numéro de version est dans `moteur/version.h`.
 - Banque : `tdf banque` (ou `bash run.sh banque`) ouvre la même banque graphique que le menu principal. Avant, il ouvrait une ancienne liste qui ne suivait pas la taille de la fenêtre et se quittait avec q.
 - Exam : dans les réglages et le choix de la langue, on quitte avec Échap et non plus avec q ; q sert maintenant de flèche gauche, comme z, s et d (ZQSD).
 - Les messages d'erreur de la ligne de commande (« fonction inconnue », « option inconnue », « sauvegarde introuvable »…) sont traduits dans les 8 langues.
+- Nettoyage : `--dir` et `projet` renvoient à `--projet` ; les modules n'acceptent plus les anciennes options que plus rien n'envoie (`--update`, `--no-update`, `--lore-off`, `--no-anim`) ; 4 fonctions jamais appelées, une constante, une variable et une image inutilisées retirées ; l'outil `gen_dispatch.py` écrit de nouveau au bon endroit.
 
 ## 3.6.5 · 2026-12-02
 

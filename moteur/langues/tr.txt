@@ -2861,3 +2861,4 @@ save file not found: %s	kayıt dosyası bulunamadı: %s
 --aide: 0, 1 or 2	--aide: 0, 1 veya 2
 unknown function: ft_%s	bilinmeyen fonksiyon: ft_%s
 unknown option: %s	bilinmeyen seçenek: %s
+%s: write --projet PATH instead	%s: bunun yerine --projet YOL yaz

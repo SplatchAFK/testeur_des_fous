@@ -85,15 +85,13 @@ while [ $# -gt 0 ]; do
 		-k) KEEP=1 ;;
 		--audit) FORCEAUDIT=1 ;;
 		--ci) CI=1 ;;
-		--fast|--no-anim) FAST=1 ;;
+		--fast) FAST=1 ;;
 		--timeout) TMO_CLI="$1"; shift ;;
-		--no-update) ;;
-		--update) shift ;;
 		--valgrind) VALG=1 ;;
 		--exo) EXO="$1"; shift ;;
 		--out) EXO_OUT="$1"; shift ;;
 		--reco) RECO="$1"; shift ;;
-		--no-lore|--lore-off) NOLORE=1; CI=1 ;;
+		--no-lore) NOLORE=1; CI=1 ;;
 		--debug) DEBUG=1; CI=1; VERBOSE=1; VALG=1; FORCEAUDIT=1 ;;
 		--rendu) RENDU=1; CI=1; FORCEAUDIT=1 ;;
 		--menu) MENU_SEUL=1 ;;

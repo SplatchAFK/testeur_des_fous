@@ -28,7 +28,7 @@ SUITE=()
 while [ $# -gt 0 ]; do
 	case "$1" in
 		-h|--help) usage; exit 0 ;;
-		--fast|--no-anim|--no-lore|--lore-off|--no-update) ;;
+		--fast|--no-lore) ;;
 		*) SUITE+=("$1") ;;
 	esac
 	shift

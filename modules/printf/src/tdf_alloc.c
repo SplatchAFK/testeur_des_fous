@@ -20,7 +20,6 @@ void	*__real_calloc(size_t a, size_t b);
 void	*__real_realloc(void *p, size_t n);
 
 #define MAXB 16384
-#define GUARD 32
 #define FILL 0xA5
 #define GUARDB 0xC3
 #define KEY ((uintptr_t)0xA5A5000000000000ULL ^ (uintptr_t)0x5A5A5A5A5A5AULL)

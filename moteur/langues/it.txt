@@ -2861,3 +2861,4 @@ save file not found: %s	salvataggio non trovato: %s
 --aide: 0, 1 or 2	--aide: 0, 1 o 2
 unknown function: ft_%s	funzione sconosciuta: ft_%s
 unknown option: %s	opzione sconosciuta: %s
+%s: write --projet PATH instead	%s: scrivi invece --projet PERCORSO

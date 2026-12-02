@@ -100,10 +100,8 @@ while [ $# -gt 0 ]; do
 		-v) VERBOSE="-v" ;;
 		--aide) shift; AIDE="${1:-2}" ;;
 		--machine) shift; MACHINE="${1:-}" ;;
-		--no-lore|--lore-off) NOLORE=1 ;;
-		--fast|--no-anim) FAST=1 ;;
-		--no-update) ;;
-		--update) shift ;;
+		--no-lore) NOLORE=1 ;;
+		--fast) FAST=1 ;;
 		--debug) DEBUG=1 ;;
 		--rendu) ONLY="makefile,nm,norme"; NOLORE=1 ;;
 		--menu) MENU_SEUL=1 ;;

@@ -2210,11 +2210,6 @@ void	tdf_conseil(int force)
 	page(L("CONSEILS D'AFFICHAGE", "DISPLAY TIPS"), texte, items, 1, &sel);
 }
 
-void	tdf_conseil_plein_ecran(void)
-{
-	tdf_conseil(0);
-}
-
 static int	rapport_lire(const char *path, char lignes[][400], int max)
 {
 	FILE	*f;

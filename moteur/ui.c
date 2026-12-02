@@ -1692,16 +1692,6 @@ void	tdf_look_collection(int c, t_look *lk)
 		coll_look(c, 0, lk);
 }
 
-int	item_par_id(const char *id)
-{
-	int	i;
-
-	for (i = 0; i < g_nitems; i++)
-		if (!strcmp(g_items[i].id, id))
-			return (i);
-	return (-1);
-}
-
 void	tdf_boutique(int onglet)
 {
 	g_onglet_depart = onglet;

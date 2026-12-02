@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
-"""Régénère src/tdf_dispatch.c : appelle printf/ft_printf avec 0 à 4 arguments
-typés (int, unsigned int, char *, void *) sans comportement indéfini de type."""
 import itertools, os
 
 K = ['v[%d].i', 'v[%d].u', 'v[%d].s', 'v[%d].p']
-out = ['/* Le testeur des fous · version printf - généré par tools/gen_dispatch.py : NE PAS ÉDITER */',
-       '#include "tdf.h"', '',
+out = ['#include "tdf.h"', '',
        'static int\td0(t_pf f, const char *s)\n{\n\treturn (f(s));\n}', '']
 for n in range(1, 5):
     out.append('static int\td%d(t_pf f, const char *s, int id, const t_val *v)\n{\n\tswitch (id)\n\t{' % n)
@@ -36,5 +33,5 @@ out.append('''int	tdf_dispatch(t_pf fn, const char *fmt, int n, const int *k, co
 	return (d0(fn, fmt));
 }
 ''')
-dst = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'tdf_dispatch.c')
-open(dst, 'w').write('\n'.join(out))
+dst = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'modules', 'printf', 'src', 'tdf_dispatch.c')
+open(dst, 'w', newline='\n').write('\n'.join(out))
