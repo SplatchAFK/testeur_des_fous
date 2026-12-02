@@ -1711,10 +1711,12 @@ void	tdf_boutique(int onglet)
 static void	perso_apercu(int tab, int id, int x, const t_look *lk, int title, long t)
 {
 	const char	*lignes[3];
-	double		ph;
 	t_rgb		c;
 	int			cat;
 	int			i;
+#ifndef TDF_PRINTF
+	double		ph;
+#endif
 
 	if (tab != TAB_PERSO || id < 0 || g_perso[id].cat == PC_TEINTURE || g_perso[id].cat == PC_TENUE)
 	{
@@ -1754,11 +1756,15 @@ static void	perso_apercu(int tab, int id, int x, const t_look *lk, int title, lo
 	}
 	else
 	{
+#ifndef TDF_PRINTF
 		ph = g_phase;
 		g_phase = x + fmod(t / 22.0, 80.0) - 25.0;
 		titre_bloc(x, 3, "FOUS", t);
 		fou_petit(x, 9);
 		g_phase = ph;
+#else
+		avatar_panel(x, 3, lk, title, t);
+#endif
 	}
 	perso_essai(-1);
 }

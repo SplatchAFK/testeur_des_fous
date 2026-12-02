@@ -2,6 +2,10 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.6.5 · 2026-12-02
+
+- ft_printf : l'interface graphique compile de nouveau. Depuis la 3.6.0, elle ne compilait plus (aperçu de la Personnalisation), le testeur passait en mode texte et revenait aussitôt à l'écran d'accueil. Dans la version ft_printf, l'aperçu du titre et du fou montre le chevalier.
+
 ## 3.6.4 · 2026-12-02
 
 Mise à jour d'après les sujets actuels (Libft v1.3, ft_printf v1.1, get_next_line v1.3) :
