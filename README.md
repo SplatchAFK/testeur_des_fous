@@ -29,7 +29,7 @@ Après chaque mise à jour, Paramètres › « Nouveautés » montre ce qui a ch
 
 ## Tester ton projet
 
-« Tester mon projet », puis « . » pour le dossier où tu es, Tab pour parcourir comme dans zsh, ou un des projets trouvés. Les résultats s'affichent tout de suite : Entrée sur une fonction ouvre un petit menu (fiche, norminette, audit de la moulinette, relancer les tests). « Revoir la dernière tentative » les rouvre plus tard.
+« Tester mon projet », puis « . » pour le dossier où tu es, Tab pour parcourir comme dans zsh, ou un des projets trouvés. Les résultats s'affichent tout de suite : Entrée sur une fonction ouvre un petit menu (fiche, norminette, audit de la moulinette, relancer les tests). « Revoir la dernière tentative » les rouvre plus tard, et « Tout voir » montre tout le détail : chaque test ligne par ligne, la norminette complète, ce que le module a affiché et le journal.
 
 <p align="center"><img src="docs/captures/libft.png" width="720" alt="Résultats Libft : une case par fonction, Entrée ouvre la fiche, la norminette, l'audit ou la relance"></p>
 
@@ -43,6 +43,13 @@ Après chaque mise à jour, Paramètres › « Nouveautés » montre ce qui a ch
 Le testeur compile ton projet comme la moulinette (`CFLAGS` imposés compris) et repère les fichiers qu'un `git add .` enverrait en trop.
 
 **Options du test** (sous la liste des dossiers) : mode debug, audit complet, valgrind en plus, sans cinématiques, sans animations. Le mode debug affiche tous les rapports détaillés, avec une barre d'avancement et le temps restant.
+
+## Holygraph 42 Next
+
+Stats › Badges et holygraph : les 8 milestones du Common Core avec tes dates (J-x), et pour chaque projet ses preuves : tests complets, rendu, norminette, commit poussé, code identique à celui testé. Une pastille verte quand le testeur des fous a validé ton code actuel, rouge quand il faut retester, et la marche à suivre pour ce qui manque. L'exam de la milestone 2 se prépare avec l'examen blanc de l'examshell.
+
+<p align="center"><img src="docs/captures/holygraph.png" width="720" alt="Le holygraph : les 8 milestones et les preuves de Libft"></p>
+
 ## Mode correction
 
 Tu corriges quelqu'un ? Le bouton bleu « Mode correction » du menu, ou directement :
@@ -55,9 +62,11 @@ Le testeur ne s'occupe plus que du dossier du corrigé, avec son login en haut d
 
 - **Tester tout le projet** : tous ses tests, sans cinématiques ni animations ;
 - **Vérifs de rendu** : fichiers en trop, norminette, Makefile, fonctions interdites, en un seul écran ;
-- **Lancer un test précis** : une fonction Libft, une catégorie ft_printf ou un BUFFER_SIZE, relancé seul avec tout le détail (pour la Libft, chaque cas testé).
+- **Lancer un test précis** : une fonction Libft, une catégorie ft_printf ou un BUFFER_SIZE, relancé seul avec tout le détail (pour la Libft, chaque cas testé) ;
+- **Parchemin de correction** : à gauche, ce que le testeur a déjà vérifié se coche tout seul, et tu coches à la main les points propres au projet (memmove, va_arg, la variable statique…) et ton retour écrit ;
+- **Tout voir** : ce qui a échoué, sans code, à recopier dans ton retour de correction.
 
-Ses résultats ne comptent pas dans ta progression. Échap ramène au testeur normal.
+Un chrono discret compte la durée de la correction. Ses résultats ne comptent pas dans ta progression. Échap ramène au testeur normal.
 
 <p align="center"><img src="docs/captures/correction.png" width="640" alt="Le mode correction"></p>
 
@@ -74,9 +83,10 @@ La correction compile avec `cc -Wall -Wextra -Werror`, refuse les fonctions non 
 ## La banque d'exercices
 
 95 exercices au choix, en 8 langues : 58 pour l'exam, 21 d'entraînement Libft, 16 d'entraînement printf. ◀ ▶ change d'onglet, Entrée ouvre le sujet, puis « Corriger mon code ».
+
 ## Ta progression
 
-Chaque test réussi rapporte de l'expérience et des Octets. Dépense-les dans la boutique : 17 collections de tenues (dont le voyageur galactique) à essayer en entier, une recherche par nom (touche /), et un rayon Personnalisation qui change le testeur lui-même (couleurs du menu, curseur, emblème, teintures). Habille ton chevalier dans la garde-robe (il est animé, ça se coupe dans Paramètres › Réglages › Animations) et exporte-le en image SVG animée avec la touche E pour ton profil GitHub, suis tes courbes dans Stats, et découvre l'histoire de « la Cité qui compile » en pixel art (c'est un testeur, pas un jeu vidéo : tout se coupe dans les options).
+Chaque test réussi rapporte de l'expérience et des Octets. Dépense-les dans la boutique : 17 collections de tenues (dont le voyageur galactique) à essayer en entier, une recherche par nom (touche /), et un rayon Personnalisation qui change le testeur lui-même (couleurs du menu, curseur, emblème, teintures), avec un aperçu avant l'achat. Habille ton chevalier dans la garde-robe (il est animé, ça se coupe dans Paramètres › Réglages › Animations) et exporte-le en image SVG animée avec la touche E pour ton profil GitHub, suis tes courbes dans Stats (par tentative, par jour ou par semaine, touche t) et tes compétences (chaînes, mémoire, listes chaînées…), et découvre l'histoire de « la Cité qui compile » en pixel art (c'est un testeur, pas un jeu vidéo : tout se coupe dans les options).
 
 <p align="center"><img src="docs/captures/boutique.png" width="720" alt="La boutique : chaque collection s'essaie en entier sur ton chevalier avant l'achat"></p>
 
@@ -93,7 +103,7 @@ Ta sauvegarde est dans `~/.testeur_des_fous/`, hors du dossier du testeur : tu p
 | C | teindre l'objet porté (avec une teinture achetée) |
 | Échap | revenir |
 
-Langues : français, anglais, espagnol, allemand, italien, portugais, turc, russe (Paramètres › Réglages).
+Langues : français, anglais, espagnol, allemand, italien, portugais, turc, russe (Paramètres › Réglages). Le lien Discord, en bas du menu principal, s'ouvre d'un clic.
 
 ## Un problème ?
 
