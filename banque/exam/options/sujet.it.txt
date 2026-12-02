@@ -1,0 +1,36 @@
+Esercizio           : options
+File attesi         : options.c
+Funzioni consentite : write
+--------------------------------------------------------------
+
+Scrivi un programma che legge i suoi argomenti come opzioni e mostra sullo
+standard output lo stato di queste opzioni sotto forma di bit, seguito da un
+a capo.
+
+Un'opzione è un argomento che inizia con '-'. Ogni lettera dopo il '-'
+attiva un'opzione, da 'a' a 'z'. Gli argomenti che non iniziano con '-'
+vengono ignorati. La stessa opzione può essere data più volte.
+
+Le 26 opzioni stanno in un intero a 32 bit: 'a' è il bit più basso, poi 'b',
+e così via fino a 'z'. Mostra i 32 bit, dal più alto al più basso, in 4
+gruppi da 8 separati da uno spazio.
+
+Gli argomenti si leggono in ordine:
+- se compare una lettera 'h', il programma mostra il suo uso e si ferma;
+- se compare un carattere che non è una lettera minuscola, mostra
+  "Invalid Option" e si ferma.
+Senza alcun argomento, mostra anche l'uso.
+
+Esempi:
+
+$> ./options | cat -e
+options: abcdefghijklmnopqrstuvwxyz$
+$> ./options -abc -ijk | cat -e
+00000000 00000000 00000111 00000111$
+$> ./options -xyz rien -mn | cat -e
+00000011 10000000 00110000 00000000$
+$> ./options -abc -h -lol | cat -e
+options: abcdefghijklmnopqrstuvwxyz$
+$> ./options -l -T | cat -e
+Invalid Option$
+$>

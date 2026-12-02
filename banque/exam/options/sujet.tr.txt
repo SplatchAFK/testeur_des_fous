@@ -1,0 +1,35 @@
+Alıştırma                 : options
+Beklenen dosyalar         : options.c
+İzin verilen fonksiyonlar : write
+--------------------------------------------------------------
+
+Argümanlarını seçenek olarak okuyan ve bu seçeneklerin durumunu bitler
+hâlinde standart çıktıya, ardından bir satır sonu ile yazan bir program yaz.
+
+Seçenek, '-' ile başlayan bir argümandır. '-' işaretinden sonraki her harf
+'a'dan 'z'ye bir seçeneği açar. '-' ile başlamayan argümanlar yok sayılır.
+Aynı seçenek birden çok kez verilebilir.
+
+26 seçenek 32 bitlik bir tamsayıya sığar: 'a' en düşük bittir, sonra 'b',
+ve 'z'ye kadar böyle devam eder. 32 biti en yüksekten en düşüğe, bir
+boşlukla ayrılmış 8'li 4 grup hâlinde yaz.
+
+Argümanlar sırayla okunur:
+- bir 'h' harfi görülürse program kullanımını yazar ve durur;
+- küçük harf olmayan bir karakter görülürse "Invalid Option" yazar ve
+  durur.
+Hiç argüman yoksa da kullanımını yazar.
+
+Örnekler:
+
+$> ./options | cat -e
+options: abcdefghijklmnopqrstuvwxyz$
+$> ./options -abc -ijk | cat -e
+00000000 00000000 00000111 00000111$
+$> ./options -xyz rien -mn | cat -e
+00000011 10000000 00110000 00000000$
+$> ./options -abc -h -lol | cat -e
+options: abcdefghijklmnopqrstuvwxyz$
+$> ./options -l -T | cat -e
+Invalid Option$
+$>

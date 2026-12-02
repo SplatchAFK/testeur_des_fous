@@ -2,6 +2,10 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.6.2 · 2026-12-02
+
+- Exam en C et Banque : nouvel exercice `options` (niveau 4), pour suivre la liste actuelle de 42exam.net (58 exercices). Énoncé écrit avec nos mots dans les 8 langues, 16 tests (mode d'emploi, `-h` n'importe où, option invalide, arguments ignorés, options répétées).
+
 ## 3.6.1 · 2026-12-02
 
 - Holygraph : une pastille de plus pour chaque projet, verte s'il est validé par le testeur des fous sur le code actuel (tests complets sans échec, même code), rouge s'il faut le retester (jamais testé, échec, code modifié depuis, ou test fait avant la 3.6). La même ligne en tête des preuves, et dans la légende.

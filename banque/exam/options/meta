@@ -1,0 +1,4 @@
+niveau=4
+type=programme
+fichiers=options.c
+autorise=write

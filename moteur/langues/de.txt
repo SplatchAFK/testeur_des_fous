@@ -2833,3 +2833,5 @@ Validated by the testeur des fous	Vom testeur des fous bestätigt
 To test again with the testeur des fous	Erneut mit dem testeur des fous testen
 validated by the testeur des fous	vom testeur des fous bestätigt
 to test again	erneut testen
+Exercise bank|All 95 exercises of the tester (exam, Libft, printf): search, open, grademe.	Übungsbank|Alle 95 Übungen des Testers (Prüfung, Libft, printf): suchen, öffnen, grademe.
+The bank: 95 exercises, in any order you like.	Die Bank: 95 Aufgaben, in beliebiger Reihenfolge.

@@ -549,7 +549,7 @@ static const char	*astuce(int i)
 		case 25:
 			return (L("« Conditions réelles » : 3 h, attente après échec, aucun cheat, comme le vrai exam.", "'Real conditions': 3 h, wait after failure, no cheats, like the real exam."));
 		case 26:
-			return (L("La banque : 94 exercices, à faire dans l'ordre que tu veux.", "The bank: 94 exercises, in any order you like."));
+			return (L("La banque : 95 exercices, à faire dans l'ordre que tu veux.", "The bank: 95 exercises, in any order you like."));
 		case 27:
 			return (L("Dans la banque, ◀ ▶ change de catégorie : Exam, Libft, printf.", "In the bank, ◀ ▶ switches category: Exam, Libft, printf."));
 		case 28:

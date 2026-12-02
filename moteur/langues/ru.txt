@@ -2833,3 +2833,5 @@ Validated by the testeur des fous	Подтверждено testeur des fous
 To test again with the testeur des fous	Проверить снова в testeur des fous
 validated by the testeur des fous	подтверждено testeur des fous
 to test again	проверить снова
+Exercise bank|All 95 exercises of the tester (exam, Libft, printf): search, open, grademe.	Банк упражнений|Все 95 упражнения тестера (экзамен, Libft, printf): поиск, открыть, grademe.
+The bank: 95 exercises, in any order you like.	Банк: 95 упражнения, в любом порядке.

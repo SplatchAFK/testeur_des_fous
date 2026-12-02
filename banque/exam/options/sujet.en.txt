@@ -1,0 +1,35 @@
+Assignment name    : options
+Expected files     : options.c
+Allowed functions  : write
+--------------------------------------------------------------
+
+Write a program that reads its arguments as options and displays on the
+standard output the state of those options as bits, followed by a newline.
+
+An option is an argument that starts with '-'. Each letter after the '-'
+turns an option on, from 'a' to 'z'. Arguments that do not start with '-'
+are ignored. The same option can be given several times.
+
+The 26 options fit in a 32-bit integer: 'a' is the lowest bit, then 'b', and
+so on up to 'z'. Display the 32 bits, from the highest to the lowest, in 4
+groups of 8 separated by a space.
+
+The arguments are read in order:
+- if a letter 'h' shows up, the program displays its usage and stops;
+- if a character that is not a lowercase letter shows up, it displays
+  "Invalid Option" and stops.
+With no argument at all, it also displays the usage.
+
+Examples:
+
+$> ./options | cat -e
+options: abcdefghijklmnopqrstuvwxyz$
+$> ./options -abc -ijk | cat -e
+00000000 00000000 00000111 00000111$
+$> ./options -xyz rien -mn | cat -e
+00000011 10000000 00110000 00000000$
+$> ./options -abc -h -lol | cat -e
+options: abcdefghijklmnopqrstuvwxyz$
+$> ./options -l -T | cat -e
+Invalid Option$
+$>

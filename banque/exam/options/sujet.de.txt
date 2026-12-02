@@ -1,0 +1,36 @@
+Aufgabe             : options
+Erwartete Dateien   : options.c
+Erlaubte Funktionen : write
+--------------------------------------------------------------
+
+Schreibe ein Programm, das seine Argumente als Optionen liest und auf der
+Standardausgabe den Zustand dieser Optionen als Bits anzeigt, gefolgt von
+einem Zeilenumbruch.
+
+Eine Option ist ein Argument, das mit '-' beginnt. Jeder Buchstabe nach dem
+'-' schaltet eine Option ein, von 'a' bis 'z'. Argumente, die nicht mit '-'
+beginnen, werden ignoriert. Dieselbe Option darf mehrmals vorkommen.
+
+Die 26 Optionen passen in eine 32-Bit-Ganzzahl: 'a' ist das niedrigste Bit,
+dann 'b' und so weiter bis 'z'. Zeige die 32 Bits vom höchsten zum
+niedrigsten an, in 4 Gruppen zu 8, getrennt durch ein Leerzeichen.
+
+Die Argumente werden der Reihe nach gelesen:
+- taucht ein 'h' auf, zeigt das Programm seine Benutzung an und hält an;
+- taucht ein Zeichen auf, das kein Kleinbuchstabe ist, zeigt es
+  "Invalid Option" an und hält an.
+Ohne Argument zeigt es ebenfalls die Benutzung an.
+
+Beispiele:
+
+$> ./options | cat -e
+options: abcdefghijklmnopqrstuvwxyz$
+$> ./options -abc -ijk | cat -e
+00000000 00000000 00000111 00000111$
+$> ./options -xyz rien -mn | cat -e
+00000011 10000000 00110000 00000000$
+$> ./options -abc -h -lol | cat -e
+options: abcdefghijklmnopqrstuvwxyz$
+$> ./options -l -T | cat -e
+Invalid Option$
+$>

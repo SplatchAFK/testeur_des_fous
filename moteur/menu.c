@@ -204,8 +204,8 @@ int	tdf_menu_tester(const char *train, const char *other, const char *other_labe
 	items[2] = train;
 	items[3] = sw;
 	items[4] = L("Exam en C|L'exam de la milestone 2 en ligne de commande, comme le vrai : grademe, 4 niveaux, 3 h.", "C exam|The milestone 2 exam on the command line, like the real one: grademe, 4 levels, 3 h.");
-	items[5] = L("Banque d'exercices|Les 94 exercices du testeur (exam, Libft, printf) : cherche, ouvre, grademe.",
-			"Exercise bank|All 94 exercises of the tester (exam, Libft, printf): search, open, grademe.");
+	items[5] = L("Banque d'exercices|Les 95 exercices du testeur (exam, Libft, printf) : cherche, ouvre, grademe.",
+			"Exercise bank|All 95 exercises of the tester (exam, Libft, printf): search, open, grademe.");
 	items[6] = module_dispo("gnl")
 		? L("get_next_line|Teste ton get_next_line avec 7 BUFFER_SIZE, stdin, tubes, erreurs de read et de malloc.",
 			"get_next_line|Tests your get_next_line with 7 BUFFER_SIZE values, stdin, pipes, read and malloc errors.")

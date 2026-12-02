@@ -2833,3 +2833,5 @@ Validated by the testeur des fous	testeur des fous tarafından onaylandı
 To test again with the testeur des fous	testeur des fous ile yeniden test et
 validated by the testeur des fous	testeur des fous onayladı
 to test again	yeniden test et
+Exercise bank|All 95 exercises of the tester (exam, Libft, printf): search, open, grademe.	Alıştırma bankası|Tester'ın 95 alıştırması (sınav, Libft, printf): ara, aç, grademe.
+The bank: 95 exercises, in any order you like.	Banka: 95 alıştırma, istediğin sırayla.

@@ -1,0 +1,37 @@
+Exercice           : options
+Fichiers attendus  : options.c
+Fonctions permises : write
+--------------------------------------------------------------
+
+Écris un programme qui lit ses arguments comme des options et affiche sur la
+sortie standard l'état de ces options sous forme de bits, suivi d'un retour à
+la ligne.
+
+Une option est un argument qui commence par '-'. Chaque lettre qui suit le
+'-' active une option, de 'a' à 'z'. Les arguments qui ne commencent pas par
+'-' sont ignorés. Une même option peut être donnée plusieurs fois.
+
+Les 26 options tiennent dans un entier de 32 bits : 'a' est le bit le plus
+faible, puis 'b', et ainsi de suite jusqu'à 'z'. Affiche les 32 bits, du plus
+fort au plus faible, en 4 groupes de 8 séparés par un espace.
+
+Les arguments sont lus dans l'ordre :
+- si une lettre 'h' apparaît, le programme affiche son mode d'emploi et
+  s'arrête ;
+- si un caractère qui n'est pas une lettre minuscule apparaît, il affiche
+  "Invalid Option" et s'arrête.
+Sans aucun argument, il affiche aussi le mode d'emploi.
+
+Exemples :
+
+$> ./options | cat -e
+options: abcdefghijklmnopqrstuvwxyz$
+$> ./options -abc -ijk | cat -e
+00000000 00000000 00000111 00000111$
+$> ./options -xyz rien -mn | cat -e
+00000011 10000000 00110000 00000000$
+$> ./options -abc -h -lol | cat -e
+options: abcdefghijklmnopqrstuvwxyz$
+$> ./options -l -T | cat -e
+Invalid Option$
+$>
