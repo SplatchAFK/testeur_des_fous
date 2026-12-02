@@ -2850,3 +2850,5 @@ hint: prototype missing from libft.h?	ipucu: prototip libft.h içinde yok mu?
 during: %s	sırasında: %s
 no Makefile at the root of the folder: no test could run	klasörün kökünde Makefile yok: hiçbir test çalışamadı
 Clone the tester next to your ft_printf folder, or use --projet.	Tester'ı ft_printf klasörünün yanına klonla ya da --projet kullan.
+%d test(s) with a memory error, a leak or undefined behaviour (ASan, UBSan, leaks): exercise refused\n\n%.2400s	%d testte bellek hatası, sızıntı veya tanımsız davranış (ASan, UBSan, sızıntılar): alıştırma reddedildi\n\n%.2400s
+  %smemory: %d test(s) with a memory error, a leak or undefined behaviour: exercise refused%s\n	  %sbellek: %d testte bellek hatası, sızıntı veya tanımsız davranış: alıştırma reddedildi%s\n

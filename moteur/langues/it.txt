@@ -2850,3 +2850,5 @@ hint: prototype missing from libft.h?	indizio: prototipo assente da libft.h?
 during: %s	durante: %s
 no Makefile at the root of the folder: no test could run	nessun Makefile nella radice della cartella: nessun test è stato eseguito
 Clone the tester next to your ft_printf folder, or use --projet.	Clona il tester accanto alla tua cartella ft_printf, oppure usa --projet.
+%d test(s) with a memory error, a leak or undefined behaviour (ASan, UBSan, leaks): exercise refused\n\n%.2400s	%d test con un errore di memoria, un leak o un comportamento indefinito (ASan, UBSan, leak): esercizio rifiutato\n\n%.2400s
+  %smemory: %d test(s) with a memory error, a leak or undefined behaviour: exercise refused%s\n	  %smemoria: %d test con un errore di memoria, un leak o un comportamento indefinito: esercizio rifiutato%s\n

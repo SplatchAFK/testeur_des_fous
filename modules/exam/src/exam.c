@@ -1172,6 +1172,9 @@ static int	expected_next(const char **p, const char *end, const char **data, siz
 	return (1);
 }
 
+static int	g_mem_strict;
+static int	g_mem_premier;
+
 static int	memory_bonus(const t_xexo *x, const char *srcdir, char **argv[XMAXTEST], int ntests)
 {
 	static char	out[XOUT];
@@ -1191,10 +1194,18 @@ static int	memory_bonus(const t_xexo *x, const char *srcdir, char **argv[XMAXTES
 	setenv("UBSAN_OPTIONS", "exitcode=77:halt_on_error=1", 1);
 	setenv("LSAN_OPTIONS", "exitcode=77", 1);
 	bad = 0;
+	g_mem_premier = -1;
 	for (i = 0; i < ntests; i++)
 	{
 		r = run_bin(bin, argv[i], out, sizeof(out), &len, log);
-		bad += (r == 77 || r >= 1000);
+		if (r != 77 && r < 1000)
+			continue ;
+		if (bad++ == 0)
+		{
+			g_mem_premier = i;
+			snprintf(why, sizeof(why), "%s/san_premier.log", g_build);
+			rename(log, why);
+		}
 	}
 	return (bad);
 }
@@ -1345,6 +1356,18 @@ static int	grade(const t_xexo *x, const char *srcdir, int generate)
 		i = memory_bonus(x, srcdir, argv, ntests);
 		if (i == 0)
 			printf(L("  %smémoire : propre (ASan, UBSan, fuites)%s\n", "  %smemory: clean (ASan, UBSan, leaks)%s\n"), C_D, C_R);
+		else if (i > 0 && g_mem_strict)
+		{
+			r = 1;
+			snprintf(path, sizeof(path), "%s/san_premier.log", g_build);
+			data = slurp(path, &len);
+			snprintf(why, sizeof(why), L("%d test(s) avec une erreur mémoire, une fuite ou un comportement indéfini (ASan, UBSan, fuites) : exercice refusé\n\n%.2400s",
+					"%d test(s) with a memory error, a leak or undefined behaviour (ASan, UBSan, leaks): exercise refused\n\n%.2400s"), i, data ? data : "");
+			free((char *)data);
+			trace_write(x, L("erreur mémoire", "memory error"), g_mem_premier >= 0 && x->prog ? argv[g_mem_premier] : NULL, NULL, 0, NULL, 0, why);
+			printf(L("  %smémoire : %d test(s) avec une erreur mémoire, une fuite ou un comportement indéfini : exercice refusé%s\n",
+					"  %smemory: %d test(s) with a memory error, a leak or undefined behaviour: exercise refused%s\n"), C_KO, i, C_R);
+		}
 		else if (i > 0)
 		{
 			printf(L("  %smémoire : %d test(s) avec une erreur mémoire, une fuite ou un comportement indéfini%s\n",
@@ -2411,6 +2434,7 @@ static int	check(const char *soldir, int ac, char **av)
 
 	bad = 0;
 	g_st.trace = 2;
+	g_mem_strict = 1;
 	for (i = 0; i < g_nbank; i++)
 	{
 		for (k = 0; k < ac; k++)
@@ -2837,7 +2861,9 @@ static void	b_grademe(void)
 		b_workdir(b, src, sizeof(src));
 		g_st.trace = 2;
 		g_st.exo = b->ex;
+		g_mem_strict = 1;
 		ok = b->ex >= 0 && grade(&g_bank[b->ex], src, 0) == 0;
+		g_mem_strict = 0;
 		if (!ok)
 			trace_show(&g_bank[b->ex]);
 	}

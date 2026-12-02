@@ -82,7 +82,7 @@ La correction compile avec `cc -Wall -Wextra -Werror`, refuse les fonctions non 
 
 ## La banque d'exercices
 
-95 exercices au choix, en 8 langues : 58 pour l'exam, 21 d'entraînement Libft, 16 d'entraînement printf. ◀ ▶ change d'onglet, Entrée ouvre le sujet, puis « Corriger mon code ».
+95 exercices au choix, en 8 langues : 58 pour l'exam, 21 d'entraînement Libft, 16 d'entraînement printf. ◀ ▶ change d'onglet, Entrée ouvre le sujet, puis « Corriger mon code ». Un exercice qui fuit ou qui a une erreur mémoire (ASan, UBSan) est refusé, avec le rapport dans la trace.
 
 ## Ta progression
 

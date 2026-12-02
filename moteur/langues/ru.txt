@@ -2850,3 +2850,5 @@ hint: prototype missing from libft.h?	подсказка: нет прототи�
 during: %s	во время: %s
 no Makefile at the root of the folder: no test could run	в корне папки нет Makefile: ни один тест не запустился
 Clone the tester next to your ft_printf folder, or use --projet.	Клонируй тестер рядом с папкой ft_printf или используй --projet.
+%d test(s) with a memory error, a leak or undefined behaviour (ASan, UBSan, leaks): exercise refused\n\n%.2400s	%d тест(ов) с ошибкой памяти, утечкой или неопределённым поведением (ASan, UBSan, утечки): упражнение отклонено\n\n%.2400s
+  %smemory: %d test(s) with a memory error, a leak or undefined behaviour: exercise refused%s\n	  %sпамять: %d тест(ов) с ошибкой памяти, утечкой или неопределённым поведением: упражнение отклонено%s\n

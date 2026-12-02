@@ -13,6 +13,7 @@ Le numéro de version est dans `moteur/version.h`.
 - ft_printf : un dossier sans Makefile affiche une ligne KO claire dans les résultats (avant : « 0 OK · 0 KO » et « Aucun résultat »). Quand les tests s'arrêtent avant de commencer, l'en-tête indique le mode et « 1 KO ».
 - ft_printf : depuis le menu unique, l'ancien menu propre à ft_printf ne peut plus s'ouvrir.
 - Libft : les pistes des fiches (« ta fonction appelle… qui manque », « prototype absent de libft.h ? », « pendant : … ») sont traduites dans les 8 langues.
+- Banque : un exercice d'exam corrigé avec « Corriger mon code » est refusé s'il fuit ou fait une erreur mémoire (ASan, UBSan). Avant, le problème était seulement affiché et l'exercice était validé. Le rapport du sanitizer est dans la trace. L'exam blanc ne change pas.
 
 ## 3.6.5 · 2026-12-02
 
