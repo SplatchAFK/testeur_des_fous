@@ -779,6 +779,8 @@ static int	mu_ecran(t_mu *m, int *sel)
 		{
 			tdf_correction_titre(tmp, sizeof(tmp));
 			center(haut, theme()->accent2, tmp);
+			center(haut + 1, theme()->dim, L("Un doute sur une compétence ? Mieux vaut « non acquis » qu'une validation erronée.",
+					"Unsure about a skill? Better 'not acquired' than a wrong validation."));
 		}
 		else if (haut)
 			center(haut, theme()->dim, tmp);

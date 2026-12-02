@@ -203,7 +203,7 @@ int	tdf_menu_tester(const char *train, const char *other, const char *other_labe
 	items[1] = L("Résultats détaillés|Chaque fonction ou catégorie, avec le cas qui échoue et une piste.", "Detailed results|Every function or category, with the failing case and a hint.");
 	items[2] = train;
 	items[3] = sw;
-	items[4] = L("Exam en C|L'exam du rang 02 en ligne de commande, comme le vrai : grademe, 4 niveaux, 3 h.", "C exam|The rank 02 exam on the command line, like the real one: grademe, 4 levels, 3 h.");
+	items[4] = L("Exam en C|L'exam de la milestone 2 en ligne de commande, comme le vrai : grademe, 4 niveaux, 3 h.", "C exam|The milestone 2 exam on the command line, like the real one: grademe, 4 levels, 3 h.");
 	items[5] = L("Banque d'exercices|Les 94 exercices du testeur (exam, Libft, printf) : cherche, ouvre, grademe.",
 			"Exercise bank|All 94 exercises of the tester (exam, Libft, printf): search, open, grademe.");
 	items[6] = module_dispo("gnl")
@@ -1618,19 +1618,95 @@ int	tdf_bulles(void)
 	return (g_bulles);
 }
 
+static void	ech_vies(int *v, int *reprise)
+{
+	char	p[700];
+	FILE	*f;
+
+	*v = 3;
+	*reprise = 0;
+	snprintf(p, sizeof(p), "%s/vies.txt", g_savedir);
+	f = fopen(p, "r");
+	if (!f)
+		return ;
+	if (fscanf(f, "%d %d", v, reprise) < 1 || *v < 0 || *v > 3)
+		*v = 3;
+	if (*reprise < 0 || *reprise > 2)
+		*reprise = 0;
+	fclose(f);
+}
+
+static void	ech_vies_ecrire(int v, int reprise)
+{
+	char	p[700];
+	FILE	*f;
+
+	snprintf(p, sizeof(p), "%s/vies.txt", g_savedir);
+	f = fopen(p, "w");
+	if (!f)
+		return ;
+	fprintf(f, "%d %d\n", v, reprise);
+	fclose(f);
+}
+
+static void	ech_decaler(char *iso, size_t n, long jours)
+{
+	struct tm	t;
+
+	memset(&t, 0, sizeof(t));
+	if (sscanf(iso, "%d-%d-%d", &t.tm_year, &t.tm_mon, &t.tm_mday) != 3)
+		return ;
+	t.tm_year -= 1900;
+	t.tm_mon -= 1;
+	t.tm_mday += (int)jours;
+	t.tm_hour = 12;
+	t.tm_isdst = -1;
+	if (mktime(&t) == (time_t)-1)
+		return ;
+	snprintf(iso, n, "%04d-%02d-%02d", t.tm_year + 1900, t.tm_mon + 1, t.tm_mday);
+}
+
 static void	ech_modifier(t_ech *e, int *n, int k)
 {
-	const char	*it[3];
+	static char	lt[200];
+	static char	lv[200];
+	const char	*it[5];
+	int			act[5];
 	char		buf[100];
 	char		iso[12];
+	long		reste;
+	int			v;
+	int			reprise;
+	int			m;
 	int			sel;
 	int			r;
 
-	it[0] = L("Changer la date|AAAA-MM-JJ ou JJ/MM/AAAA.", "Change the date|YYYY-MM-DD or DD/MM/YYYY.");
-	it[1] = L("Renommer|", "Rename|");
-	it[2] = L("Supprimer|", "Delete|");
+	ech_vies(&v, &reprise);
+	reste = e[k].jours < 0 ? 0 : e[k].jours;
+	m = 0;
+	act[m] = 0;
+	it[m++] = L("Changer la date|AAAA-MM-JJ ou JJ/MM/AAAA.", "Change the date|YYYY-MM-DD or DD/MM/YYYY.");
+	act[m] = 1;
+	it[m++] = L("Renommer|", "Rename|");
+	act[m] = 3;
+	snprintf(lt, sizeof(lt), k + 1 < *n ? L("!Terminée en avance|Time to Learn : les %ld jour(s) restant(s) s'ajoutent à l'échéance suivante.",
+			"!Finished early|Time to Learn: the %ld day(s) left are added to the next deadline.")
+		: L("!Terminée|Elle disparaît de la liste (%ld jour(s) restant(s)).", "!Finished|It leaves the list (%ld day(s) left)."), reste);
+	it[m++] = lt;
+	if (v > 0)
+	{
+		act[m] = 4;
+		snprintf(lv, sizeof(lv), L("!Utiliser une Extra Life|+10 jours sur cette échéance. Il t'en reste %d sur 3.",
+				"!Use an Extra Life|+10 days on this deadline. You have %d of 3 left."), v);
+		it[m++] = lv;
+	}
+	act[m] = 2;
+	it[m++] = L("Supprimer|", "Delete|");
 	sel = 0;
-	r = tdf_list_menu(e[k].nom, it, 3, &sel, NULL);
+	r = tdf_list_menu(e[k].nom, it, m, &sel, NULL);
+	if (r < 0)
+		return ;
+	r = act[r];
 	if (r == 0)
 	{
 		snprintf(buf, sizeof(buf), "%s", e[k].date);
@@ -1650,22 +1726,32 @@ static void	ech_modifier(t_ech *e, int *n, int k)
 		if (tdf_saisir(L("Nom de l'échéance", "Deadline name"), "", buf, sizeof(buf), 60, 0, 1) && buf[0])
 			snprintf(e[k].nom, sizeof(e[k].nom), "%s", buf);
 	}
-	else if (r == 2)
+	else if (r == 4)
 	{
+		ech_decaler(e[k].date, sizeof(e[k].date), 10);
+		ech_vies_ecrire(v - 1, 1);
+	}
+	else if (r == 2 || r == 3)
+	{
+		if (r == 3 && k + 1 < *n)
+			ech_decaler(e[k + 1].date, sizeof(e[k + 1].date), reste);
+		if (r == 3)
+			ech_vies_ecrire(reprise == 2 && reste >= 10 && v < 3 ? v + 1 : v, reprise == 1 ? 2 : 0);
 		memmove(e + k, e + k + 1, sizeof(t_ech) * (*n - k - 1));
 		(*n)--;
 	}
-	if (r >= 0)
-		tdf_echeances_ecrire(e, *n);
+	tdf_echeances_ecrire(e, *n);
 }
 
 static void	ecran_echeances(void)
 {
-	static char	lab[13][200];
-	const char	*it[13];
+	static char	lab[14][200];
+	const char	*it[14];
 	t_ech		e[12];
 	int			n;
 	int			i;
+	int			v;
+	int			reprise;
 	int			sel;
 	int			r;
 
@@ -1673,23 +1759,29 @@ static void	ecran_echeances(void)
 	while (1)
 	{
 		n = tdf_echeances(e, 12);
+		ech_vies(&v, &reprise);
 		for (i = 0; i < n; i++)
 		{
-			snprintf(lab[i], sizeof(lab[i]), L("%s · %.2s/%.2s/%.4s|%ld jour(s) restant(s). Entrée : changer la date, renommer ou supprimer.",
-					"%s · %.2s/%.2s/%.4s|%ld day(s) left. Enter: change the date, rename or delete."),
+			snprintf(lab[i], sizeof(lab[i]), L("%s · %.2s/%.2s/%.4s|%ld jour(s) restant(s). Entrée : terminer, Extra Life, changer la date, renommer ou supprimer.",
+					"%s · %.2s/%.2s/%.4s|%ld day(s) left. Enter: finish, Extra Life, change the date, rename or delete."),
 				e[i].nom, e[i].date + 8, e[i].date + 5, e[i].date, e[i].jours < 0 ? 0 : e[i].jours);
 			it[i] = lab[i];
 		}
 		snprintf(lab[n], sizeof(lab[n]), "%s", L("＋ Ajouter une échéance|Un nom et une date.", "＋ Add a deadline|A name and a date."));
 		it[n] = lab[n];
-		if (sel > n)
-			sel = n;
-		r = tdf_list_menu(L("ÉCHÉANCES", "DEADLINES"), it, n + 1, &sel,
-				L("Les dates dépendent de ta promo et de ton campus : vérifie-les sur l'intra. Inscriptions aux exams : le vendredi vers 18h42 (42 Paris).",
-					"Dates depend on your cohort and campus: check them on the intra. Exam sign-ups: Friday around 6:42 pm (42 Paris)."));
+		snprintf(lab[n + 1], sizeof(lab[n + 1]), L("!Extra Life : %d sur 3|3 au plus sur tout le Common Core, +10 jours chacune. Récupérée si la milestone suivante finit 10 jours en avance. Entrée : corriger le nombre.",
+				"!Extra Life: %d of 3|3 at most for the whole Common Core, +10 days each. Won back if the next milestone ends 10 days early. Enter: fix the number."), v);
+		it[n + 1] = lab[n + 1];
+		if (sel > n + 1)
+			sel = n + 1;
+		r = tdf_list_menu(L("ÉCHÉANCES", "DEADLINES"), it, n + 2, &sel,
+				L("Time to Learn : 700 jours au plus pour le Common Core, les jours gagnés passent à la milestone suivante. Les dates dépendent de ta rentrée : vérifie-les sur l'intra.",
+					"Time to Learn: 700 days at most for the Common Core, days saved move to the next milestone. Dates depend on your intake: check them on the intra."));
 		if (r < 0)
 			return ;
-		if (r == n && n < 12)
+		if (r == n + 1)
+			ech_vies_ecrire(v > 0 ? v - 1 : 3, v > 0 ? reprise : 0);
+		else if (r == n && n < 12)
 		{
 			snprintf(e[n].nom, sizeof(e[n].nom), "%s", L("Nouvelle échéance", "New deadline"));
 			snprintf(e[n].date, sizeof(e[n].date), "2027-01-27");
@@ -2171,8 +2263,8 @@ void	tdf_menu_params(void (*credits)(void))
 					"Summary to share|Your last attempt in a few lines, without your code or paths, to paste on Discord to ask for help.");
 		}
 		act[n] = 9;
-		items[n++] = tdf_nouveau("3.4") ? L("!Échéances|Les dates de tes milestones, affichées dans Stats (J-22…).", "!Deadlines|The dates of your milestones, shown in Stats (D-22…).")
-			: L("Échéances|Les dates de tes milestones, affichées dans Stats (J-22…).", "Deadlines|The dates of your milestones, shown in Stats (D-22…).");
+		items[n++] = tdf_nouveau("3.5") ? L("!Échéances|Tes milestones avec Time to Learn : jours reportés et Extra Life, affichées dans Stats (J-22…).", "!Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).")
+			: L("Échéances|Tes milestones avec Time to Learn : jours reportés et Extra Life, affichées dans Stats (J-22…).", "Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).");
 		act[n] = 1;
 		items[n++] = L("Sauvegarde et connexion|Exporter ta progression ou la retrouver sur un autre poste.", "Save and login|Export your progress or get it back on another computer.");
 		act[n] = 2;

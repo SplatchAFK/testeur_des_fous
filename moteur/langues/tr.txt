@@ -2639,3 +2639,13 @@ Inspirations	İlham kaynakları
 Tripouille's testers: libftTester, gnlTester, printfTester	Tripouille'un test araçları: libftTester, gnlTester, printfTester
 francinette, by xicodomingues	francinette, xicodomingues tarafından
 exam_shell by Sam-Sepi00l · 42-cli by Bruno Gomez	Sam-Sepi00l'den exam_shell · Bruno Gomez'den 42-cli
+C exam|The milestone 2 exam on the command line, like the real one: grademe, 4 levels, 3 h.	C sınavı|Milestone 2 sınavı komut satırında, gerçeği gibi: grademe, 4 seviye, 3 saat.
+!Finished early|Time to Learn: the %ld day(s) left are added to the next deadline.	!Erken bitti|Time to Learn: kalan %ld gün bir sonraki son tarihe eklenir.
+!Finished|It leaves the list (%ld day(s) left).	!Bitti|Listeden çıkar (kalan %ld gün).
+!Use an Extra Life|+10 days on this deadline. You have %d of 3 left.	!Bir Extra Life kullan|Bu son tarihe +10 gün. 3 hakkından %d tane kaldı.
+%s · %.2s/%.2s/%.4s|%ld day(s) left. Enter: finish, Extra Life, change the date, rename or delete.	%s · %.2s/%.2s/%.4s|Kalan %ld gün. Enter: bitir, Extra Life, tarihi değiştir, yeniden adlandır veya sil.
+!Extra Life: %d of 3|3 at most for the whole Common Core, +10 days each. Won back if the next milestone ends 10 days early. Enter: fix the number.	!Extra Life: 3 hakkın %d tanesi|Tüm Common Core için en fazla 3, her biri +10 gün. Sonraki milestone 10 gün erken biterse geri kazanılır. Enter: sayıyı düzelt.
+Time to Learn: 700 days at most for the Common Core, days saved move to the next milestone. Dates depend on your intake: check them on the intra.	Time to Learn: Common Core için en fazla 700 gün, kazanılan günler sonraki milestone'a geçer. Tarihler dönemine bağlı: intra'dan kontrol et.
+!Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).	!Son tarihler|Time to Learn ile milestone'ların: aktarılan günler ve Extra Life, Stats'ta gösterilir (G-22…).
+Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).	Son tarihler|Time to Learn ile milestone'ların: aktarılan günler ve Extra Life, Stats'ta gösterilir (G-22…).
+Unsure about a skill? Better 'not acquired' than a wrong validation.	Bir yetkinlikten emin değil misin? Yanlış bir onaydansa «kazanılmadı» daha iyi.

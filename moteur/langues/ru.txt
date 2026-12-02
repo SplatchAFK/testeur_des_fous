@@ -2639,3 +2639,13 @@ Inspirations	Источники вдохновения
 Tripouille's testers: libftTester, gnlTester, printfTester	тестеры Tripouille: libftTester, gnlTester, printfTester
 francinette, by xicodomingues	francinette от xicodomingues
 exam_shell by Sam-Sepi00l · 42-cli by Bruno Gomez	exam_shell от Sam-Sepi00l · 42-cli от Bruno Gomez
+C exam|The milestone 2 exam on the command line, like the real one: grademe, 4 levels, 3 h.	Экзамен по C|Экзамен milestone 2 в командной строке, как настоящий: grademe, 4 уровня, 3 ч.
+!Finished early|Time to Learn: the %ld day(s) left are added to the next deadline.	!Завершено досрочно|Time to Learn: оставшиеся дни (%ld) добавляются к следующему сроку.
+!Finished|It leaves the list (%ld day(s) left).	!Завершено|Срок уходит из списка (осталось дней: %ld).
+!Use an Extra Life|+10 days on this deadline. You have %d of 3 left.	!Использовать Extra Life|+10 дней к этому сроку. Осталось %d из 3.
+%s · %.2s/%.2s/%.4s|%ld day(s) left. Enter: finish, Extra Life, change the date, rename or delete.	%s · %.2s/%.2s/%.4s|Осталось дней: %ld. Enter: завершить, Extra Life, сменить дату, переименовать или удалить.
+!Extra Life: %d of 3|3 at most for the whole Common Core, +10 days each. Won back if the next milestone ends 10 days early. Enter: fix the number.	!Extra Life: %d из 3|Не больше 3 на весь Common Core, по +10 дней. Возвращается, если следующая milestone закончена на 10 дней раньше. Enter: исправить число.
+Time to Learn: 700 days at most for the Common Core, days saved move to the next milestone. Dates depend on your intake: check them on the intra.	Time to Learn: не больше 700 дней на Common Core, сэкономленные дни переходят на следующую milestone. Даты зависят от твоего набора: проверь их в интре.
+!Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).	!Сроки|Твои milestones с Time to Learn: перенесённые дни и Extra Life, видны в Stats (Д-22…).
+Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).	Сроки|Твои milestones с Time to Learn: перенесённые дни и Extra Life, видны в Stats (Д-22…).
+Unsure about a skill? Better 'not acquired' than a wrong validation.	Сомневаешься в навыке? Лучше «не освоено», чем ошибочная валидация.

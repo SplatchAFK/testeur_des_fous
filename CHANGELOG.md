@@ -2,6 +2,12 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.5.6 · 2026-12-02
+
+- Paramètres › Échéances (Time to Learn de 42 Next) : « Terminée en avance » reporte les jours restants sur l'échéance suivante ; « Utiliser une Extra Life » ajoute 10 jours ; compteur d'Extra Life (3 au plus), rendue si la milestone suivante finit 10 jours en avance.
+- Mode correction : un rappel sous le titre, « Un doute sur une compétence ? Mieux vaut « non acquis » qu'une validation erronée. »
+- Exam en C : présenté comme l'exam de la milestone 2 (les exams sont désormais rattachés aux milestones).
+
 ## 3.5.5 · 2026-12-01
 
 - macOS : le menu graphique compile avec Apple clang (les en-têtes du Mac transformaient memcpy, memmove, bzero, strlcpy et strlcat en macros).

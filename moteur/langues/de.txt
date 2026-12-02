@@ -2639,3 +2639,13 @@ Inspirations	Inspirationen
 Tripouille's testers: libftTester, gnlTester, printfTester	die Tester von Tripouille: libftTester, gnlTester, printfTester
 francinette, by xicodomingues	francinette, von xicodomingues
 exam_shell by Sam-Sepi00l · 42-cli by Bruno Gomez	exam_shell von Sam-Sepi00l · 42-cli von Bruno Gomez
+C exam|The milestone 2 exam on the command line, like the real one: grademe, 4 levels, 3 h.	C-Prüfung|Die Prüfung der Milestone 2 auf der Kommandozeile, wie die echte: grademe, 4 Stufen, 3 Std.
+!Finished early|Time to Learn: the %ld day(s) left are added to the next deadline.	!Früher fertig|Time to Learn: die %ld verbleibenden Tag(e) kommen zur nächsten Frist hinzu.
+!Finished|It leaves the list (%ld day(s) left).	!Fertig|Sie verschwindet aus der Liste (%ld Tag(e) übrig).
+!Use an Extra Life|+10 days on this deadline. You have %d of 3 left.	!Ein Extra Life nutzen|+10 Tage für diese Frist. Dir bleiben %d von 3.
+%s · %.2s/%.2s/%.4s|%ld day(s) left. Enter: finish, Extra Life, change the date, rename or delete.	%s · %.2s/%.2s/%.4s|%ld Tag(e) übrig. Enter: abschließen, Extra Life, Datum ändern, umbenennen oder löschen.
+!Extra Life: %d of 3|3 at most for the whole Common Core, +10 days each. Won back if the next milestone ends 10 days early. Enter: fix the number.	!Extra Life: %d von 3|Höchstens 3 für den ganzen Common Core, je +10 Tage. Zurückgewonnen, wenn die nächste Milestone 10 Tage früher endet. Enter: Zahl korrigieren.
+Time to Learn: 700 days at most for the Common Core, days saved move to the next milestone. Dates depend on your intake: check them on the intra.	Time to Learn: höchstens 700 Tage für den Common Core, gesparte Tage gehen auf die nächste Milestone über. Die Daten hängen von deinem Jahrgang ab: prüfe sie im Intra.
+!Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).	!Fristen|Deine Milestones mit Time to Learn: übertragene Tage und Extra Life, in Stats angezeigt (T-22…).
+Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).	Fristen|Deine Milestones mit Time to Learn: übertragene Tage und Extra Life, in Stats angezeigt (T-22…).
+Unsure about a skill? Better 'not acquired' than a wrong validation.	Zweifel an einer Kompetenz? Lieber „nicht erworben“ als eine falsche Validierung.
