@@ -413,10 +413,17 @@ printf "$(tt "%s   Le testeur des fous · version printf v%s   %smode : %s%s%s\n
 printf "%s ═══════════════════════════════════════════════════════════════%s\n" "$B" "$N"
 printf "$(tt "  projet : %s\n  OS : %s   graine du stress : %s   aide : %s/2\n" "  project: %s\n  OS: %s   stress seed: %s   help: %s/2\n")" "$PROJECT" "$OS" "$SEED" "$AIDE"
 
-if [ ! -f "$PROJECT/Makefile" ]; then
-	printf "$(tt "\n  %sKO%s pas de Makefile dans %s\n" "\n  %sKO%s no Makefile in %s\n")" "$R" "$N" "$PROJECT"
-	printf "$(tt "     Clone le testeur à côté de ton dossier ft_printf, ou utilise --projet.\n\n" "     Clone the tester next to your ft_printf folder, or use --projet.\n\n")"
+arret_statique() {
+	[ -n "$MACHINE" ] && printf 'T\t%s\t0\t1\t0\n' "$MODE" >> "$MACHINE"
 	exit 1
+}
+
+if [ ! -f "$PROJECT/Makefile" ]; then
+	printf '\n'
+	line KO "$(tt "pas de Makefile à la racine du dossier : aucun test n'a pu tourner" "no Makefile at the root of the folder: no test could run")"
+	detail "$PROJECT"
+	detail "$(tt "Clone le testeur à côté de ton dossier ft_printf, ou utilise --projet." "Clone the tester next to your ft_printf folder, or use --projet.")"
+	arret_statique
 fi
 
 rm -rf "$BUILD"
@@ -439,11 +446,11 @@ MK_LOG="$BUILD/make.log"
 if ! ( cd "$COPY" && make ) >"$MK_LOG" 2>&1; then
 	line KO "$(tt "Makefile : 'make' échoue" "Makefile: 'make' fails")"
 	while IFS= read -r l; do detail "$l"; done < <(tail -n 15 "$MK_LOG")
-	exit 1
+	arret_statique
 fi
 if [ ! -f "$COPY/libftprintf.a" ]; then
 	line KO "$(tt "Makefile : libftprintf.a absent à la racine du dépôt" "Makefile: libftprintf.a missing at the root of the repository")"
-	exit 1
+	arret_statique
 fi
 
 mk_audit() {
@@ -801,8 +808,7 @@ build_runner() {
 if ! build_runner "$BUILD/lib_m.a" "$BUILD/tdf_runner"; then
 	line KO "$(tt "impossible de lier le testeur avec ta lib : aucun test n'a pu tourner" "cannot link the tester with your lib: no test could run")"
 	while IFS= read -r l; do detail "$l"; done < <(grep -v '^$' "$BUILD/runner_build.log" | cut -c1-200 | head -n 14)
-	[ -n "$MACHINE" ] && printf 'T\t%s\t0\t1\t0\n' "$MODE" >> "$MACHINE"
-	exit 1
+	arret_statique
 fi
 if [ $HAS_BONUS -eq 1 ]; then
 	build_lib "$SRCS_B" "$BUILD/obj_bonus" "$BUILD/lib_b.a" "$BUILD/student_bonus.a" || true

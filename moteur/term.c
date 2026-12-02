@@ -804,6 +804,7 @@ static int	read_byte(int timeout_ms)
 	fd_set			s;
 	struct timeval	tv;
 	unsigned char	c;
+	ssize_t			r;
 
 	FD_ZERO(&s);
 	FD_SET(0, &s);
@@ -811,7 +812,14 @@ static int	read_byte(int timeout_ms)
 	tv.tv_usec = (timeout_ms % 1000) * 1000;
 	if (select(1, &s, NULL, NULL, &tv) <= 0)
 		return (-1);
-	if (read(0, &c, 1) != 1)
+	r = read(0, &c, 1);
+	if (r == 0 || (r < 0 && errno != EINTR && errno != EAGAIN))
+	{
+		if (!g_quit_requested)
+			g_quit_requested = SIGHUP;
+		return (-1);
+	}
+	if (r != 1)
 		return (-1);
 	return (c);
 }

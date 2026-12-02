@@ -308,7 +308,7 @@ int	main(int ac, char **av)
 		code = 42;
 	if (results && tdf_menu_unique())
 		tdf_derniere_ecrire("printf", results);
-	if (code != 42 && !(results && getenv("TDF_MENU_UNIQUE")))
+	if (code != 42 && !tdf_menu_unique())
 		code = menu_loop();
 	save_write();
 	term_end();

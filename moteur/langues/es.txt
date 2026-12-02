@@ -2845,3 +2845,8 @@ valgrind headers not found (valgrind/memcheck.h, valgrind-devel package)	cabecer
 --reco needs a real terminal	--reco necesita una terminal real
 \n  %s%sEverything is clean. Run the tester in a real terminal to open the menu and spend your Octets.%s\n\n	\n  %s%sTodo está limpio. Lanza el tester en una terminal real para abrir el menú y gastar tus Octets.%s\n\n
 cannot link the tester with your lib: no test could run	no se puede enlazar el tester con tu lib: no se pudo ejecutar ningún test
+your function calls %swhich is missing or does not compile	tu función llama a %sque falta o no compila
+hint: prototype missing from libft.h?	pista: ¿falta el prototipo en libft.h?
+during: %s	durante: %s
+no Makefile at the root of the folder: no test could run	no hay Makefile en la raíz de la carpeta: no se pudo ejecutar ningún test
+Clone the tester next to your ft_printf folder, or use --projet.	Clona el tester junto a tu carpeta ft_printf, o usa --projet.

@@ -520,9 +520,9 @@ run_one() {
 	fi
 	if [ ! -f "$bin" ]; then
 		dep="$(grep -oE "undefined (reference|symbol)[^\`']*[\`']_?ft_[a-z_0-9]+" "$BUILD/bin/$n.err" | grep -oE 'ft_[a-z_0-9]+' | sort -u | tr '\n' ' ')"
-		[ -n "$dep" ] && det "ta fonction appelle ${dep}qui manque ou ne compile pas"
+		[ -n "$dep" ] && det "$(printf "$(tt "ta fonction appelle %squi manque ou ne compile pas" "your function calls %swhich is missing or does not compile")" "$dep")"
 		while IFS= read -r l; do det "$l"; done < <(grep -E 'error|multiple definition|first defined|cannot find' "$BUILD/bin/$n.err" | grep -v 'ld returned' | sed -E 's/^.*\/(ft_|libft\.h)/\1/' | head -3)
-		grep -q 'implicit' "$BUILD/bin/$n.err" && det "piste : prototype absent de libft.h ?"
+		grep -q 'implicit' "$BUILD/bin/$n.err" && det "$(tt "piste : prototype absent de libft.h ?" "hint: prototype missing from libft.h?")"
 		report build "$n" "" 0; n_bad=$((n_bad + 1)); return
 	fi
 
@@ -542,15 +542,15 @@ run_one() {
 
 	if [ "$code" = 124 ] || [ -n "$caset" ]; then
 		det "$(printf "$(tt "aucune réponse après %s s : boucle infinie ?" "no answer after %s s: infinite loop?")" "$TMO")"
-		[ -n "$caset" ] && det "pendant : $caset"
+		[ -n "$caset" ] && det "$(printf "$(tt "pendant : %s" "during: %s")" "$caset")"
 		report time "$n" "" "$((TMO * 1000))"; n_bad=$((n_bad + 1))
 	elif grep -q 'runtime error' "$san"; then
 		while IFS= read -r l; do det "$l"; done < <(grep -m1 'runtime error' "$san" | sed -E 's/^.*\/(ft_)/\1/')
-		[ -n "$casec" ] && det "pendant : $casec"
+		[ -n "$casec" ] && det "$(printf "$(tt "pendant : %s" "during: %s")" "$casec")"
 		report ub "$n" "$checks" "$ms"; n_bad=$((n_bad + 1)); fullreport "$san"
 	elif grep -q 'ERROR: AddressSanitizer' "$san"; then
 		det "$(grep -m1 'ERROR: AddressSanitizer' "$san" | sed -E 's/.*AddressSanitizer: ([^ ]+).*/\1/')"
-		[ -n "$casec" ] && det "pendant : $casec"
+		[ -n "$casec" ] && det "$(printf "$(tt "pendant : %s" "during: %s")" "$casec")"
 		while IFS= read -r l; do det "$l"; done < <(where "$san")
 		while IFS= read -r l; do det "$l"; done < <(grep -m1 -E 'is located .* (after|before|inside)' "$san" | sed -E 's/^ *//')
 		report crash "$n" "$checks" "$ms"; n_bad=$((n_bad + 1)); fullreport "$san"

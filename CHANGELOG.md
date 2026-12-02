@@ -9,6 +9,10 @@ Le numéro de version est dans `moteur/version.h`.
 - Libft : l'écran des combats des boss reste centré quand on agrandit la fenêtre en cours de route, et son fond ne déborde plus jusqu'au bord droit du terminal.
 - ft_printf : quand le testeur ne peut pas se lier à ta lib (fonction manquante, symbole en double…), l'écran des résultats affiche une ligne KO « aucun test n'a pu tourner », sélectionnée, avec l'erreur du lieur dans « Voir le détail ». Avant, l'écran montrait « 0 OK · 0 KO » et seulement des OK, comme si le souci venait du README. Même chose quand `make` échoue : son message est dans le détail.
 - Libft : en mode texte, le message de fin ne conseille plus l'option `--ci`, retirée en 3.6.0. Les aides des modules Libft et ft_printf ne citent plus les options retirées ni la touche Q.
+- Fermer la fenêtre du terminal pendant que le testeur est ouvert l'arrête vraiment. Avant, l'interface restait en arrière-plan et occupait tout un cœur du processeur, sans fin.
+- ft_printf : un dossier sans Makefile affiche une ligne KO claire dans les résultats (avant : « 0 OK · 0 KO » et « Aucun résultat »). Quand les tests s'arrêtent avant de commencer, l'en-tête indique le mode et « 1 KO ».
+- ft_printf : depuis le menu unique, l'ancien menu propre à ft_printf ne peut plus s'ouvrir.
+- Libft : les pistes des fiches (« ta fonction appelle… qui manque », « prototype absent de libft.h ? », « pendant : … ») sont traduites dans les 8 langues.
 
 ## 3.6.5 · 2026-12-02
 

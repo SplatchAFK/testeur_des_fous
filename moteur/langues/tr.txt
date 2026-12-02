@@ -2845,3 +2845,8 @@ valgrind headers not found (valgrind/memcheck.h, valgrind-devel package)	valgrin
 --reco needs a real terminal	--reco gerçek bir terminal gerektirir
 \n  %s%sEverything is clean. Run the tester in a real terminal to open the menu and spend your Octets.%s\n\n	\n  %s%sHer şey temiz. Menüyü açıp Octets'lerini harcamak için tester'ı gerçek bir terminalde başlat.%s\n\n
 cannot link the tester with your lib: no test could run	tester kütüphanene bağlanamıyor: hiçbir test çalışamadı
+your function calls %swhich is missing or does not compile	fonksiyonun %sçağırıyor, eksik ya da derlenmiyor
+hint: prototype missing from libft.h?	ipucu: prototip libft.h içinde yok mu?
+during: %s	sırasında: %s
+no Makefile at the root of the folder: no test could run	klasörün kökünde Makefile yok: hiçbir test çalışamadı
+Clone the tester next to your ft_printf folder, or use --projet.	Tester'ı ft_printf klasörünün yanına klonla ya da --projet kullan.
