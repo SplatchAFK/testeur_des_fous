@@ -1424,6 +1424,8 @@ static void	finish(int timeout)
 		for (i = g_st.points / XPOINTS + 1; i <= XLEVELS; i++)
 			tdf_stats_fail(i == g_st.level ? g_bank[g_st.exo].name : "niveau", "ECHEC");
 		tdf_stats_end(g_st.points / XPOINTS, XLEVELS);
+		if (g_st.points == 100 && !g_st.cheats)
+			tdf_stats_marquer("examblanc");
 	}
 	else if (g_st.mode == 2)
 	{

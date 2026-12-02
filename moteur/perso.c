@@ -69,6 +69,13 @@ void	perso_acheter(int i)
 		g_save.perso[i] = '1';
 }
 
+static int	g_essai = -1;
+
+void	perso_essai(int i)
+{
+	g_essai = i;
+}
+
 int	perso_val(int cat)
 {
 	char	c;
@@ -76,6 +83,8 @@ int	perso_val(int cat)
 
 	if (cat < 0 || cat >= NPC)
 		return (0);
+	if (g_essai >= 0 && g_essai < g_nperso && g_perso[g_essai].cat == cat)
+		return (g_perso[g_essai].val);
 	c = g_save.perso_sel[cat];
 	if (c < '1' || c > '9')
 		return (0);

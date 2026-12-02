@@ -418,7 +418,8 @@ void	tdf_menu_stats(void)
 	int			i;
 
 	items[0] = L("Mes stats|Ta progression, ce qui échoue le plus, ton historique. ◀ ▶ pour changer de page.", "My stats|Your progress, what fails most, your history. ◀ ▶ to change page.");
-	items[1] = L("Badges et holygraph 42 Next|Tes badges et les projets du Common Core, avec ce qui manque.", "Badges and 42 Next holygraph|Your badges and the Common Core projects, with what is missing.");
+	items[1] = tdf_nouveau("3.6") ? L("!Badges et holygraph 42 Next|Les 8 milestones, les preuves de chaque projet et ce qui manque pour le rendre.", "!Badges and 42 Next holygraph|The 8 milestones, each project's proofs and what is missing to submit it.")
+		: L("Badges et holygraph 42 Next|Les 8 milestones, les preuves de chaque projet et ce qui manque pour le rendre.", "Badges and 42 Next holygraph|The 8 milestones, each project's proofs and what is missing to submit it.");
 	while (1)
 	{
 		i = tdf_list_menu(L("STATS", "STATS"), items, 2, &sel, NULL);
@@ -726,7 +727,6 @@ static int	news_page(const t_news *p, int k, int np, const char **items, int n, 
 
 void	tdf_nouveautes(void)
 {
-	static char		hist[1400];
 	static char		discord[400];
 	t_news			p[8];
 	const char		*items[3];
@@ -735,36 +735,31 @@ void	tdf_nouveautes(void)
 	int				n;
 	int				r;
 	int				sel;
-	int				h;
 
-	h = item_par_id("casque_moulinette");
-	snprintf(hist, sizeof(hist), "%s\n\n%s\n« %s »",
-		L("Chaque objet a maintenant son histoire, affichée sous la liste dans la boutique et la garde-robe. Toutes se passent pendant le Long Silence, avant l'arrivée de ton chevalier.",
-			"Every item now has its story, shown under the list in the shop and the wardrobe. They all take place during the Long Silence, before your knight arrived."),
-		L("Celle du casque moulinette :", "The moulinette helmet's one:"),
-		h >= 0 ? item_histoire(h) : "");
 	snprintf(discord, sizeof(discord), "%s\n\n%s\n\n" TDF_DISCORD,
 		L("Merci d'utiliser le testeur des fous. Une idée, un bug, une question ?", "Thanks for using the testeur des fous. An idea, a bug, a question?"),
-		L("Viens sur le serveur Discord (Ctrl + clic sur le lien) :", "Join the Discord server (Ctrl + click on the link):"));
+		L("Viens sur le serveur Discord, le lien est aussi en bas du menu principal :", "Join the Discord server, the link is also at the bottom of the main menu:"));
 	p[0] = (t_news){L("Bienvenue", "Welcome"),
-		L("Cette mise à jour habille ton chevalier, le fait bouger, et rend le testeur plus simple à utiliser.\n\nAu programme :\n• l'édition du voyageur galactique et le casque moulinette\n• 16 collections complètes et la recherche par nom\n• une histoire pour chaque objet\n• le rayon Personnalisation, pour dépenser tes Octets autrement\n• un chevalier animé\n• un testeur plus simple à utiliser\n\n◀ ▶ pour tourner les pages.",
-			"This update dresses your knight, makes it move, and makes the tester easier to use.\n\nInside:\n• the galactic traveller edition and the moulinette helmet\n• 16 full collections and search by name\n• a story for every item\n• the Personalisation aisle, to spend your Octets another way\n• an animated knight\n• an easier tester\n\n◀ ▶ to turn the pages."), 1, 1, 0};
-	p[1] = (t_news){L("Le voyageur galactique", "The galactic traveller"),
-		L("Une édition rare de 11 pièces, de la bulle au familier, à 2 500 ◈ chacune. Et un objet unique : le casque moulinette, à 10 000 ◈.\n\nPour y aller :\n1. Menu principal › Chevalier › Boutique\n2. ◀ ▶ jusqu'au rayon « Collections »\n3. Choisis « Le voyageur galactique » : la tenue complète s'affiche sur ton chevalier\n4. Entrée : « Acheter les pièces manquantes » ou « Porter toute la tenue »",
-			"A rare edition of 11 pieces, from the bubble to the familiar, at 2,500 ◈ each. And a unique item: the moulinette helmet, at 10,000 ◈.\n\nTo get there:\n1. Main menu › Knight › Shop\n2. ◀ ▶ to the 'Collections' aisle\n3. Pick 'The galactic traveller': the full outfit shows on your knight\n4. Enter: 'Buy the missing pieces' or 'Wear the whole outfit'"), 1, 1, 1};
-	p[2] = (t_news){L("16 collections et la recherche", "16 collections and search"),
-		L("Astronaute, Néon, Cyberpunk, le Fou, Carnaval, Cirque, Savant fou, Chapelier, Clown triste, Cuisinier, Pyjama, Canard en caoutchouc, Fruits, Carton et scotch, Mauvaise idée, Déguisement raté : 11 pièces chacune.\n\nDans le rayon « Collections », chaque tenue s'essaie en entier sur ton chevalier avant d'acheter.\n\nPour trouver un objet : appuie sur / dans la boutique ou la garde-robe, puis tape une partie de son nom (« casque m », « neon »). Les accents ne comptent pas.",
-			"Astronaut, Neon, Cyberpunk, the Fool, Carnival, Circus, Mad scientist, Hatter, Sad clown, Cook, Pyjamas, Rubber duck, Fruits, Cardboard and tape, Bad idea, Failed costume: 11 pieces each.\n\nIn the 'Collections' aisle, every outfit can be tried on your knight before buying.\n\nTo find an item: press / in the shop or the wardrobe, then type part of its name ('moulinette', 'neon'). Accents do not matter."), 3, 0, 1};
-	p[3] = (t_news){L("Une histoire par objet", "A story for every item"), hist, 1, 5, 0};
-	p[4] = (t_news){L("Personnalisation", "Personalisation"),
-		L("Un nouveau rayon de la boutique, pour changer le testeur lui-même :\n• la couleur de la vague de lumière du menu\n• le style du grand titre\n• le costume du fou\n• le cadre des bulles « Le savais-tu ? »\n• le curseur de sélection\n• un emblème et un cadre autour de ton profil\n• des teintures : touche C sur un objet porté\n• jusqu'à 10 emplacements de tenues\n\nPour y aller : Chevalier › Boutique › rayon « Personnalisation ». Entrée achète, puis Entrée choisit.",
-			"A new shop aisle, to change the tester itself:\n• the colour of the menu's light wave\n• the style of the big title\n• the fool's costume\n• the frame of the 'Did you know?' bubbles\n• the selection cursor\n• an emblem and a frame around your profile\n• dyes: key C on a worn item\n• up to 10 outfit slots\n\nTo get there: Knight › Shop › 'Personalisation' aisle. Enter buys, then Enter picks."), 2, 0, 2};
-	p[5] = (t_news){L("Ton chevalier est animé", "Your knight is animated"),
-		L("Dans le menu, la garde-robe et la boutique, ton chevalier respire, sa cape ondule, ses yeux clignent et son familier flotte.\n\nC'est léger : 5 images par seconde au plus, et seules les cases qui changent sont redessinées.\n\nPour couper les animations : Paramètres › Réglages › Animations › « aucune ».",
-			"In the menu, the wardrobe and the shop, your knight breathes, its cape waves, its eyes blink and its familiar floats.\n\nIt is light: 5 frames per second at most, and only the cells that change are redrawn.\n\nTo turn animations off: Settings › Options › Animations › 'none'."), 1, 0, 0};
-	p[6] = (t_news){L("Plus simple à utiliser", "Easier to use"),
-		L("• Résultats Libft et ft_printf : Entrée ouvre un petit menu près de la fonction (fiche, norminette, audit, relancer).\n• Paramètres tient en entier dans un terminal de 80x24.\n• La touche q ne quitte plus par erreur : Échap revient en arrière partout.\n• La commande tdf ne marche plus après un nouveau clone ? Paramètres › « Réinstaller la commande tdf ».\n• Un fou s'est glissé dans les bulles « Le savais-tu ? ». Ouvre l'œil.",
-			"• Libft and ft_printf results: Enter opens a small menu next to the function (sheet, norminette, audit, run again).\n• Settings fits whole in an 80x24 terminal.\n• The q key no longer quits by mistake: Esc goes back everywhere.\n• The tdf command stopped working after a new clone? Settings › 'Reinstall the tdf command'.\n• A fool slipped into the 'Did you know?' bubbles. Keep your eyes open."), 1, 0, 0};
+		L("Cette mise à jour suit le nouveau 42 Next : les 8 milestones, Time to Learn et les exams rattachés aux milestones.\n\nAu programme :\n• un holygraph en 8 milestones, avec les preuves de chaque projet\n• l'examen blanc pour préparer l'exam de la milestone 2\n• « Tout voir » : le détail complet de chaque test\n• le parchemin de correction et son chrono\n• des courbes refaites et tes compétences\n• les aperçus de la Personnalisation et le lien Discord dans le menu\n\n◀ ▶ pour tourner les pages.",
+			"This update follows the new 42 Next: the 8 milestones, Time to Learn and the exams tied to milestones.\n\nInside:\n• a holygraph in 8 milestones, with the proofs of each project\n• the mock exam to prepare the milestone 2 exam\n• 'See everything': the full detail of every test\n• the grading scroll and its timer\n• redone charts and your skills\n• Personalisation previews and the Discord link in the menu\n\n◀ ▶ to turn the pages."), 1, 0, 0};
+	p[1] = (t_news){L("Le holygraph en 8 milestones", "The holygraph in 8 milestones"),
+		L("Stats › Badges et holygraph : un chemin M1 → M8 avec les dates de ta rentrée (J-x).\n\nPour chaque projet, la liste de ses preuves : tests complets, rendu, norminette, commit poussé, code identique à celui testé. Vert : prêt à rendre. Orange : il manque quelque chose, le testeur te dit quoi.\n\nSi ton code change après le test, il repasse en orange « à revérifier ».\n\nEntrée sur un projet : le déclarer validé sur l'intra.",
+			"Stats › Badges and holygraph: a path M1 → M8 with the dates of your intake (D-x).\n\nFor each project, the list of its proofs: full tests, submission, norminette, pushed commit, same code as the tested one. Green: ready to submit. Orange: something is missing, the tester tells you what.\n\nIf your code changes after the test, it turns orange again, 'to check again'.\n\nEnter on a project: declare it validated on the intra."), 1, 0, 0};
+	p[2] = (t_news){L("L'exam de la milestone 2", "The milestone 2 exam"),
+		L("Depuis 42 Next, une milestone se valide avec ses projets et son exam.\n\nDans le holygraph, la milestone 2 a maintenant une ligne « Exam ». Pour la préparer : menu › Exam en C › examen blanc de 3 h. Réussis les 4 niveaux sans aide (100/100) : la preuve se coche toute seule.\n\nEnsuite, passe le vrai exam sur l'intra et déclare-le avec Entrée.",
+			"Since 42 Next, a milestone is validated with its projects and its exam.\n\nIn the holygraph, milestone 2 now has an 'Exam' line. To prepare: menu › C exam › 3-hour mock exam. Pass the 4 levels with no help (100/100): the proof ticks itself.\n\nThen take the real exam on the intra and declare it with Enter."), 1, 0, 0};
+	p[3] = (t_news){L("Tout voir", "See everything"),
+		L("Une nouvelle entrée du menu, sous « Revoir la dernière tentative ».\n\nElle montre tout : chaque test ligne par ligne, la sortie complète de la norminette, ce que le module a affiché, ton environnement et le journal de la session.\n\nEn mode correction, elle ajoute ce qui a échoué, sans code, à recopier dans ton retour de correction.",
+			"A new menu entry, under 'Review the last attempt'.\n\nIt shows everything: every test line by line, the full norminette output, what the module printed, your environment and the session log.\n\nIn grading mode, it adds what failed, without code, to copy into your grading feedback."), 1, 0, 0};
+	p[4] = (t_news){L("Le parchemin de correction", "The grading scroll"),
+		L("En mode correction, un parchemin remplace le chevalier à gauche du menu.\n\nCe que le testeur voit se coche tout seul : dossier choisi, vérifs de rendu, tous les tests, un test précis, Tout voir.\n\nLe reste se coche à la main, avec des points propres au projet du corrigé (memmove pour Libft, va_arg pour ft_printf, la statique pour get_next_line) et ton retour écrit.\n\nUn chrono discret dans le titre compte la durée de la correction.",
+			"In grading mode, a scroll replaces the knight on the left of the menu.\n\nWhat the tester sees ticks itself: folder picked, submission checks, all the tests, a single test, See everything.\n\nThe rest is ticked by hand, with points specific to the graded project (memmove for Libft, va_arg for ft_printf, the static for get_next_line) and your written feedback.\n\nA discreet timer in the title counts the grading time."), 1, 0, 0};
+	p[5] = (t_news){L("Courbes et compétences", "Charts and skills"),
+		L("Stats › Courbes : 3 pages de courbes (▲ ▼), dont la réussite par projet, les échecs relevés, ton avance sur l'échéance et la durée de tes tentatives.\n\nt change l'axe : par tentative, par jour ou par semaine. Entrée pour explorer : ◀ ▶ choisit un point et son détail s'affiche.\n\nStats › Compétences : caractères, chaînes, mémoire, allocation, listes chaînées, fonctions variadiques… ce que tes tests réussis montrent.",
+			"Stats › Charts: 3 pages of charts (▲ ▼), including success per project, failures found, your pace against the deadline and the duration of your attempts.\n\nt changes the axis: per attempt, per day or per week. Enter to explore: ◀ ▶ picks a point and shows its detail.\n\nStats › Skills: characters, strings, memory, allocation, linked lists, variadic functions… what your passed tests show."), 1, 0, 0};
+	p[6] = (t_news){L("Plus simple et plus clair", "Simpler and clearer"),
+		L("• Personnalisation : chaque objet s'affiche vraiment avant l'achat (titre, fou, bulles, curseur).\n• Le lien Discord est en bas du menu principal : un clic l'ouvre, sans Ctrl.\n• Échéances : les 8 milestones de la rentrée de novembre sont déjà remplies.\n• Les options de ligne de commande en double (--no-lore, -a, --anim…) sont retirées : tout se règle dans le menu.",
+			"• Personalisation: every item really shows before you buy it (title, fool, bubbles, cursor).\n• The Discord link is at the bottom of the main menu: one click opens it, no Ctrl.\n• Deadlines: the 8 milestones of the November intake are already filled in.\n• Duplicate command-line options (--no-lore, -a, --anim…) are removed: everything is set in the menu."), 1, 0, 2};
 	p[7] = (t_news){L("Et maintenant ?", "What now?"), discord, 1, 0, 0};
 	k = 0;
 	sel = 0;
@@ -1523,16 +1518,112 @@ int	tdf_correction(char *chemin, size_t n)
 	return (1);
 }
 
+static void	suivi_chemin(char *p, size_t n)
+{
+	snprintf(p, n, "%s/correction_suivi.txt", g_savedir);
+}
+
+void	tdf_suivi_reset(void)
+{
+	char	p[700];
+	FILE	*f;
+
+	suivi_chemin(p, sizeof(p));
+	f = fopen(p, "w");
+	if (!f)
+		return ;
+	fprintf(f, "debut %ld\n", (long)time(NULL));
+	fclose(f);
+}
+
+int	tdf_suivi_a(const char *k)
+{
+	char	p[700];
+	char	l[100];
+	FILE	*f;
+	int		r;
+
+	suivi_chemin(p, sizeof(p));
+	f = fopen(p, "r");
+	r = 0;
+	while (f && !r && fgets(l, sizeof(l), f))
+	{
+		l[strcspn(l, "\r\n")] = '\0';
+		r = !strcmp(l, k);
+	}
+	if (f)
+		fclose(f);
+	return (r);
+}
+
+void	tdf_suivi_basculer(const char *k, int oui)
+{
+	char	p[700];
+	char	l[100];
+	char	out[2000];
+	size_t	n;
+	FILE	*f;
+
+	suivi_chemin(p, sizeof(p));
+	n = 0;
+	out[0] = '\0';
+	f = fopen(p, "r");
+	while (f && fgets(l, sizeof(l), f))
+	{
+		l[strcspn(l, "\r\n")] = '\0';
+		if (strcmp(l, k) && l[0] && n + strlen(l) + 2 < sizeof(out))
+			n += snprintf(out + n, sizeof(out) - n, "%s\n", l);
+	}
+	if (f)
+		fclose(f);
+	if (oui && n + strlen(k) + 2 < sizeof(out))
+		snprintf(out + n, sizeof(out) - n, "%s\n", k);
+	f = fopen(p, "w");
+	if (!f)
+		return ;
+	fputs(out, f);
+	fclose(f);
+}
+
+long	tdf_suivi_minutes(void)
+{
+	char	p[700];
+	char	l[100];
+	FILE	*f;
+	long	t;
+
+	suivi_chemin(p, sizeof(p));
+	f = fopen(p, "r");
+	t = -1;
+	while (f && t < 0 && fgets(l, sizeof(l), f))
+		if (sscanf(l, "debut %ld", &t) != 1)
+			t = -1;
+	if (f)
+		fclose(f);
+	if (t < 0)
+		return (-1);
+	return (((long)time(NULL) - t) / 60);
+}
+
 void	tdf_correction_ecrire(const char *chemin)
 {
 	FILE	*f;
 	char	path[700];
+	char	avant[1100];
 
 	snprintf(path, sizeof(path), "%s/correction.txt", g_savedir);
 	if (!chemin)
 	{
 		remove(path);
+		suivi_chemin(path, sizeof(path));
+		remove(path);
 		return ;
+	}
+	if (!chemin[0] || !tdf_correction(avant, sizeof(avant)) || strcmp(avant, chemin))
+	{
+		tdf_suivi_reset();
+		if (chemin[0])
+			tdf_suivi_basculer("dossier", 1);
 	}
 	f = fopen(path, "w");
 	if (!f)
@@ -1597,6 +1688,11 @@ void	tdf_correction_titre(char *out, size_t n)
 			snprintf(lg, sizeof(lg), "%.40s", b && b[1] ? b + 1 : ch);
 	}
 	snprintf(out, n, "%s%s%s", L("testeur des fous | mode : correction", "testeur des fous | mode: grading"), lg[0] ? " · " : "", lg);
+	if (tdf_suivi_minutes() >= 0)
+	{
+		b = out + strlen(out);
+		snprintf(b, n - (size_t)(b - out), L(" · %ld min", " · %ld min"), tdf_suivi_minutes());
+	}
 }
 
 void	tdf_bulles_lire(void)
@@ -1860,6 +1956,15 @@ static int	corr_type(const char *d)
 	if (corr_existe(d, "libft.h"))
 		return (1);
 	return (0);
+}
+
+int	tdf_correction_type(void)
+{
+	char	d[1100];
+
+	if (!tdf_correction(d, sizeof(d)) || !d[0])
+		return (0);
+	return (corr_type(d));
 }
 
 int	tdf_choisir_test(const char *dossier, char *out, size_t n)

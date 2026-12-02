@@ -254,6 +254,200 @@ static void	mu_ajouter(t_mu *m, const char *act, const char *lab, const char *ch
 	m->n++;
 }
 
+static void	parch_manuels(const char **lb)
+{
+	int	t;
+
+	t = tdf_correction_type();
+	if (t == 1)
+	{
+		lb[0] = L("memmove et chevauchement", "memmove and overlap");
+		lb[1] = L("Libérations dans split", "Frees in split");
+		lb[2] = L("lstclear sans fuite", "lstclear without leaks");
+	}
+	else if (t == 2)
+	{
+		lb[0] = L("va_start, va_arg, va_end", "va_start, va_arg, va_end");
+		lb[1] = L("%p et le cas NULL", "%p and the NULL case");
+		lb[2] = L("Valeur de retour", "Return value");
+	}
+	else if (t == 3)
+	{
+		lb[0] = L("Rôle de la statique", "Role of the static");
+		lb[1] = L("BUFFER_SIZE 1 et géant", "BUFFER_SIZE 1 and huge");
+		lb[2] = L("Lecture de l'entrée std", "Reading standard input");
+	}
+	else
+	{
+		lb[0] = L("Explications du corrigé", "The student's explanations");
+		lb[1] = L("Cas limites discutés", "Edge cases discussed");
+		lb[2] = L("Choix justifiés", "Choices justified");
+	}
+	lb[3] = L("Retour écrit sur l'intra", "Written feedback on the intra");
+}
+
+static t_rgb	parch_papier(void)
+{
+	return (rgb(196, 168, 118));
+}
+
+static void	parch_rouleau(int x, int y, int w)
+{
+	int	k;
+
+	at(x - 1, y);
+	for (k = -1; k <= w; k++)
+	{
+		if (k == -1 || k == w)
+		{
+			bgc(rgb(60, 38, 20));
+			fg(rgb(105, 70, 38));
+		}
+		else
+		{
+			bgc(mix(rgb(112, 76, 40), rgb(80, 52, 28), (double)k / w));
+			fg(mix(rgb(176, 132, 78), rgb(140, 100, 58), (double)k / w));
+		}
+		out("▀");
+	}
+	bgc(theme()->bg);
+}
+
+static void	parch_fond(int x, int y, int w)
+{
+	int		k;
+	t_rgb	c;
+
+	at(x, y);
+	for (k = 0; k < w; k++)
+	{
+		if ((k == 0 && (y * 5) % 7 == 0) || (k == w - 1 && (y * 3) % 5 == 0))
+			c = theme()->bg;
+		else if (k == 0 || k == w - 1)
+			c = rgb(128, 96, 56);
+		else if (k == 1 || k == w - 2)
+			c = rgb(166, 136, 88);
+		else if ((k * 7 + y * 13) % 19 == 0 || (k * 11 + y * 5) % 23 == 0)
+			c = mix(parch_papier(), rgb(140, 105, 62), 0.45);
+		else
+			c = parch_papier();
+		bgc(c);
+		out(" ");
+	}
+	bgc(theme()->bg);
+}
+
+static void	parch_ligne(int x, int y, int w, int etat, const char *txt)
+{
+	parch_fond(x, y, w);
+	if (!txt)
+		return ;
+	at(x + 2, y);
+	bgc(parch_papier());
+	if (etat >= 0)
+	{
+		fg(etat ? rgb(20, 90, 35) : rgb(98, 72, 42));
+		outf("%s ", etat ? "✓" : "·");
+	}
+	bgc(parch_papier());
+	text_clip(x + (etat >= 0 ? 4 : 2), y, etat < 0 ? rgb(115, 20, 20) : (etat ? rgb(28, 20, 10) : rgb(88, 64, 38)), txt, w - 6);
+	bgc(theme()->bg);
+}
+
+static void	suivi_panneau(int x, int y)
+{
+	static const char	*auto_cle[5] = {"dossier", "rendu", "tout", "test", "voir"};
+	static const char	*man_cle[4] = {"m1", "m2", "m3", "m4"};
+	static const char	*proj[4] = {"", "Libft", "ft_printf", "get_next_line"};
+	const char			*lb[5];
+	const char			*man[4];
+	char				tmp[120];
+	long				mn;
+	int					w;
+	int					i;
+	int					yy;
+	int					t;
+
+	w = 30;
+	lb[0] = L("Dossier choisi", "Folder picked");
+	lb[1] = L("Vérifs de rendu", "Submission checks");
+	lb[2] = L("Tous les tests du projet", "All the project tests");
+	lb[3] = L("Au moins un test précis", "At least one single test");
+	lb[4] = L("Tout voir consulté", "See everything opened");
+	parch_manuels(man);
+	t = tdf_correction_type();
+	parch_rouleau(x, y, w);
+	yy = y + 1;
+	parch_ligne(x, yy, w, -2, NULL);
+	snprintf(tmp, sizeof(tmp), L("PARCHEMIN %s", "SCROLL %s"), t > 0 ? proj[t] : "");
+	bgc(parch_papier());
+	text_clip(x + (w - ulen(tmp)) / 2, yy++, rgb(115, 20, 20), tmp, w - 2);
+	mn = tdf_suivi_minutes();
+	parch_ligne(x, yy, w, -2, NULL);
+	if (mn >= 0)
+	{
+		snprintf(tmp, sizeof(tmp), L("correction · %ld min", "grading · %ld min"), mn);
+		bgc(parch_papier());
+		text_clip(x + (w - ulen(tmp)) / 2, yy, rgb(88, 64, 38), tmp, w - 2);
+	}
+	bgc(theme()->bg);
+	yy++;
+	parch_ligne(x, yy, w, -2, NULL);
+	bgc(parch_papier());
+	text_clip(x + (w - 9) / 2, yy++, rgb(115, 80, 40), "~ · ✦ · ~", w - 2);
+	bgc(theme()->bg);
+	for (i = 0; i < 5; i++)
+		parch_ligne(x, yy++, w, tdf_suivi_a(auto_cle[i]), lb[i]);
+	parch_ligne(x, yy++, w, -2, NULL);
+	parch_ligne(x, yy++, w, -1, L("À cocher à la main :", "To tick by hand:"));
+	for (i = 0; i < 4; i++)
+		parch_ligne(x, yy++, w, tdf_suivi_a(man_cle[i]), man[i]);
+	parch_ligne(x, yy, w, -2, NULL);
+	at(x + w - 5, yy);
+	bgc(parch_papier());
+	fg(rgb(150, 22, 30));
+	out("▄");
+	bgc(rgb(150, 22, 30));
+	fg(rgb(205, 60, 60));
+	out("✦");
+	bgc(parch_papier());
+	fg(rgb(150, 22, 30));
+	out("▄");
+	bgc(theme()->bg);
+	yy++;
+	parch_rouleau(x, yy, w);
+}
+
+static void	liste_corr(void)
+{
+	static const char	*cles[4] = {"m1", "m2", "m3", "m4"};
+	static char			lab[4][200];
+	const char			*it[4];
+	const char			*nom[4];
+	int					sel;
+	int					r;
+	int					i;
+
+	parch_manuels(nom);
+	sel = 0;
+	while (1)
+	{
+		for (i = 0; i < 4; i++)
+		{
+			snprintf(lab[i], sizeof(lab[i]), "%s %s|%s", tdf_suivi_a(cles[i]) ? "✓" : "·", nom[i],
+				L("Entrée : cocher ou décocher.", "Enter: tick or untick."));
+			it[i] = lab[i];
+		}
+		r = tdf_list_menu(L("PARCHEMIN DE CORRECTION", "GRADING SCROLL"), it, 4, &sel,
+				L("Le testeur ne peut pas voir ces points : c'est toi qui les coches. La liste est celle du testeur, pas la grille de 42.",
+					"The tester cannot see these points: you tick them. The list is the tester's, not 42's grading sheet."));
+		if (r < 0)
+			break ;
+		tdf_suivi_basculer(cles[r], !tdf_suivi_a(cles[r]));
+	}
+	cls();
+}
+
 static void	mu_charger(t_mu *m)
 {
 	char	ch[600];
@@ -271,6 +465,9 @@ static void	mu_charger(t_mu *m)
 		mu_ajouter(m, "corr_tout", L("Tester tout le projet|Tous les tests du projet du corrigé, sans cinématiques ni animations.", "Test the whole project|Every test of the graded project, with no cutscenes or animations."), NULL);
 		mu_ajouter(m, "corr_rendu", L("Vérifs de rendu|Fichiers en trop, norminette, Makefile, fonctions interdites : tout en un écran.", "Submission checks|Extra files, norminette, Makefile, forbidden functions: all on one screen."), NULL);
 		mu_ajouter(m, "corr_test", L("Lancer un test précis|Choisis une fonction, une conversion ou un BUFFER_SIZE : il se relance seul, avec tout le détail.", "Run one test|Pick a function, a conversion or a BUFFER_SIZE: it runs alone, with every detail."), NULL);
+		mu_ajouter(m, "liste_corr", L("Parchemin de correction|Coche à la main ce que le testeur ne peut pas voir : les points du projet et ton retour écrit.", "Grading scroll|Tick by hand what the tester cannot see: the project points and your written feedback."), NULL);
+		if (tdf_derniere_existe())
+			mu_ajouter(m, "tout", L("Tout voir|Chaque test du corrigé en détail, la norminette, la compilation, et ce qui a échoué à recopier dans ton retour de correction.", "See everything|Every test of the graded student in detail, the norminette, the build, and what failed to copy into your grading feedback."), NULL);
 		mu_ajouter(m, "corr_fin", L("Quitter le mode correction|Revenir au testeur normal.", "Leave grading mode|Go back to the normal tester."), NULL);
 		mu_ajouter(m, "quitter", L("Quitter|Fermer le testeur.", "Quit|Close the tester."), NULL);
 		return ;
@@ -280,7 +477,10 @@ static void	mu_charger(t_mu *m)
 	mu_ajouter(m, "exam", L("Exam en C|Examen blanc de 3 h, série d'exercices ou entraînement : tout se règle aux flèches", "C exam|3-hour mock exam, exercise series or training: all set with the arrows"), NULL);
 	mu_ajouter(m, "banque", L("Banque d'exercices|Les exercices du testeur au choix : exam, Libft, printf", "Exercise bank|The tester's exercises, your pick: exam, Libft, printf"), NULL);
 	if (tdf_derniere_existe())
+	{
 		mu_ajouter(m, "revoir", L("Revoir la dernière tentative|Tous les tests de ton dernier passage, avec pourquoi ça passe ou non", "Review the last attempt|Every test of your last run, with why it passes or not"), NULL);
+		mu_ajouter(m, "tout", L("Tout voir|Le détail complet de ta dernière tentative : chaque test ligne par ligne, la norminette, la compilation, ton environnement et le journal.", "See everything|The full detail of your last attempt: every test line by line, the norminette, the build, your environment and the log."), NULL);
+	}
 	mu_ajouter(m, "chevalier", L("Chevalier|Ton avatar, la boutique, ton profil et tes succès", "Knight|Your avatar, the shop, your profile and achievements"), NULL);
 	mu_ajouter(m, "lore", L("Lore|Les boss, les cinématiques et la carte de la Cité", "Lore|The bosses, the cutscenes and the map of the City"), NULL);
 	mu_ajouter(m, "stats", L("Stats|Ta progression, tes badges et le holygraph 42 Next", "Stats|Your progress, your badges and the 42 Next holygraph"), NULL);
@@ -721,6 +921,8 @@ static int	mu_echap(t_mu *m)
 	return (m->n - 1);
 }
 
+static long	g_lien_t = -10000;
+
 static int	mu_ecran(t_mu *m, int *sel)
 {
 	char	lab[200];
@@ -741,10 +943,17 @@ static int	mu_ecran(t_mu *m, int *sel)
 	long	prec;
 	t_zone	zones[4];
 	int		nz;
+	int		dq;
+	int		dz;
+	int		dx;
+	int		dw;
+	int		cx;
+	int		cy;
 
 	anim = 0;
 	prec = now_ms();
 	cls();
+	tdf_souris(1);
 	while (1)
 	{
 		cols = term_cols();
@@ -790,13 +999,15 @@ static int	mu_ecran(t_mu *m, int *sel)
 		bx = (cols - ((av ? 32 : 0) + iw)) / 2;
 		if (bx < 1)
 			bx = 1;
-		if (av)
+		if (av && tdf_correction(NULL, 0))
+			suivi_panneau(bx, y);
+		else if (av)
 			avatar_panel(bx, y, &g_save.look, g_save.title, now_ms());
 		ix = bx + (av ? 32 : 0);
 		for (i = 0; i < m->n; i++)
 		{
 			label_of_item(m->items[i], lab, sizeof(lab));
-			at(ix, y + 1 + i * (rows >= y + 2 * m->n + 6 ? 2 : 1));
+			at(ix, y + 1 + i * (rows >= y + 2 * m->n + 10 ? 2 : 1));
 			if (!strcmp(m->act[i], "correction"))
 			{
 				bgc(mix(theme()->bg, rgb(70, 200, 255), i == *sel ? 0.45 : 0.20));
@@ -813,27 +1024,57 @@ static int	mu_ecran(t_mu *m, int *sel)
 			bgc(theme()->bg);
 			if (m->items[i][0] == '!')
 			{
-				at(ix + 4 + ulen(lab), y + 1 + i * (rows >= y + 2 * m->n + 6 ? 2 : 1));
+				at(ix + 4 + ulen(lab), y + 1 + i * (rows >= y + 2 * m->n + 10 ? 2 : 1));
 				tdf_badge_new();
 			}
 		}
 		nz = 0;
 		if (cols - (ix + iw + 3) - 3 >= 22)
-			zones[nz++] = (t_zone){ix + iw + 3, y + 1, y + 1 + m->n * (rows >= y + 2 * m->n + 6 ? 2 : 1), cols - (ix + iw + 3) - 3};
+			zones[nz++] = (t_zone){ix + iw + 3, y + 1, y + 1 + m->n * (rows >= y + 2 * m->n + 10 ? 2 : 1), cols - (ix + iw + 3) - 3};
 		if (bx - 4 >= 22)
-			zones[nz++] = (t_zone){2, y + 1, y + 21 < rows - 3 ? (y + 21 < y + 2 + m->n * (rows >= y + 2 * m->n + 6 ? 2 : 1)
-					? y + 21 : y + 2 + m->n * (rows >= y + 2 * m->n + 6 ? 2 : 1)) : rows - 3, bx - 4};
+			zones[nz++] = (t_zone){2, y + 1, y + 21 < rows - 3 ? (y + 21 < y + 2 + m->n * (rows >= y + 2 * m->n + 10 ? 2 : 1)
+					? y + 21 : y + 2 + m->n * (rows >= y + 2 * m->n + 10 ? 2 : 1)) : rows - 3, bx - 4};
 		if (haut == 16 && x - 6 >= 22)
 			zones[nz++] = (t_zone){3, 2, 14, x - 6};
 		if (haut == 16 && cols - (x + tw + 4 + g_fou_bloc_w) - 6 >= 22)
 			zones[nz++] = (t_zone){x + tw + 4 + g_fou_bloc_w + 3, 2, 14, cols - (x + tw + 4 + g_fou_bloc_w) - 6};
 		if (!tdf_correction(NULL, 0) && tdf_bulles())
 			bulle(zones, nz, anim);
-		i = y + 2 + m->n * (rows >= y + 2 * m->n + 6 ? 2 : 1);
+		i = y + 2 + m->n * (rows >= y + 2 * m->n + 10 ? 2 : 1);
 		if (strchr(m->items[*sel], '|') && i < rows - 2)
 		{
 			fill(ix, i, cols - ix - 1, 2, theme()->bg);
 			text_wrap(ix + 1, i, i + 2, cols - ix - 3 > 60 ? 60 : cols - ix - 3, theme()->accent, strchr(m->items[*sel], '|') + 1);
+		}
+		dq = rows - 2;
+		dz = 0;
+		dx = 0;
+		dw = 0;
+		if (dq > i + 2 && cols >= 60)
+		{
+			snprintf(tmp, sizeof(tmp), " DISCORD    %s   %s   %s ", L("42 Next Global", "42 Next Global"), TDF_DISCORD,
+				L("ouverture du navigateur…", "opening the browser…"));
+			dw = ulen(tmp) + 2;
+			k = (cols - dw) / 2;
+			k = k < 0 ? 0 : k;
+			dx = k;
+			fill(k, dq, dw, 1, mix(theme()->bg, rgb(88, 101, 242), 0.30));
+			k++;
+			at(k, dq);
+			bgc(rgb(88, 101, 242));
+			fg(rgb(255, 255, 255));
+			out(" DISCORD ");
+			bgc(mix(theme()->bg, rgb(88, 101, 242), 0.30));
+			fg(rgb(200, 206, 255));
+			outf("   %s   ", L("42 Next Global", "42 Next Global"));
+			fg(rgb(255, 255, 255));
+			out("[4m");
+			out(TDF_DISCORD);
+			out("[24m");
+			fg(rgb(170, 178, 235));
+			outf("   %s", now_ms() - g_lien_t < 3000 ? L("ouverture du navigateur…", "opening the browser…") : L("clique pour ouvrir", "click to open"));
+			bgc(theme()->bg);
+			dz = 1;
 		}
 		foot_line(bx, L("▲ ▼ choisir   Entrée : ouvrir   Échap : quitter", "▲ ▼ pick   Enter: open   Esc: quit"));
 		flush();
@@ -841,14 +1082,23 @@ static int	mu_ecran(t_mu *m, int *sel)
 		anim += now_ms() - prec;
 		g_phase = fmod(anim / 22.0, cols + 90.0) - 40.0;
 		prec = now_ms();
-		if (k == 1000)
+		if (k == 2000)
+		{
+			tdf_clic(&cx, &cy);
+			if (dz && cy == dq && cx >= dx && cx < dx + dw)
+			{
+				tdf_ouvrir_lien(TDF_DISCORD);
+				g_lien_t = now_ms();
+			}
+		}
+		else if (k == 1000)
 			*sel = ((*sel - tdf_touche_fleche(k)) % m->n + m->n) % m->n;
 		else if (k == 1001)
 			*sel = (*sel + tdf_touche_fleche(k)) % m->n;
 		else if (k == '\r' || k == '\n' || k == ' ')
-			return (cls(), *sel);
+			return (tdf_souris(0), cls(), *sel);
 		else if (key_quit(k))
-			return (cls(), mu_echap(m));
+			return (tdf_souris(0), cls(), mu_echap(m));
 	}
 }
 
@@ -874,8 +1124,10 @@ int	tdf_menu_principal(void (*profile)(void), void (*boss)(void), void (*credits
 			sel = 0;
 		i = mu_ecran(&m, &sel);
 		a = m.act[i];
-		if (!strcmp(a, "exam") || !strcmp(a, "revoir"))
+		if (!strcmp(a, "exam") || !strcmp(a, "revoir") || !strcmp(a, "tout"))
 		{
+			if (!strcmp(a, "tout") && tdf_correction(NULL, 0))
+				tdf_suivi_basculer("voir", 1);
 			tdf_sortie(a, NULL);
 			return (46);
 		}
@@ -912,6 +1164,8 @@ int	tdf_menu_principal(void (*profile)(void), void (*boss)(void), void (*credits
 			tdf_sortie("relancer", NULL);
 			return (46);
 		}
+		else if (!strcmp(a, "liste_corr"))
+			liste_corr();
 		else if (!strncmp(a, "corr_", 5))
 		{
 			tdf_correction(dossier, sizeof(dossier));
@@ -924,6 +1178,7 @@ int	tdf_menu_principal(void (*profile)(void), void (*boss)(void), void (*credits
 				i = (int)strlen(dossier);
 				snprintf(dossier + i, sizeof(dossier) - i, "\t%s", test);
 			}
+			tdf_suivi_basculer(a + 5, 1);
 			tdf_sortie(a, dossier);
 			return (46);
 		}
@@ -1453,6 +1708,61 @@ void	tdf_boutique(int onglet)
 	screen_shop(0);
 }
 
+static void	perso_apercu(int tab, int id, int x, const t_look *lk, int title, long t)
+{
+	const char	*lignes[3];
+	double		ph;
+	t_rgb		c;
+	int			cat;
+	int			i;
+
+	if (tab != TAB_PERSO || id < 0 || g_perso[id].cat == PC_TEINTURE || g_perso[id].cat == PC_TENUE)
+	{
+		avatar_panel(x, 3, lk, title, t);
+		return ;
+	}
+	cat = g_perso[id].cat;
+	perso_essai(id);
+	if (cat == PC_EMBLEME || cat == PC_CADRE)
+		avatar_panel(x, 3, lk, title, t);
+	else if (cat == PC_BULLE)
+	{
+		if (perso_couleur_cadre(PC_BULLE, &c))
+			box(x, 5, 30, 6, c);
+		text_at(x + 8, 6, rgb(255, 190, 70), L("Le savais-tu ?", "Did you know?"));
+		text_at(x + 2, 7, rgb(255, 255, 85), L("La moulinette juge le code,", "The moulinette judges code,"));
+		text_at(x + 2, 8, rgb(255, 255, 85), L("jamais la personne.", "never the person."));
+	}
+	else if (cat == PC_CURSEUR)
+	{
+		lignes[0] = L("Tester mon projet", "Test my project");
+		lignes[1] = L("Mode correction", "Grading mode");
+		lignes[2] = L("Exam en C", "C exam");
+		for (i = 0; i < 3; i++)
+		{
+			at(x, 5 + i * 2);
+			if (i == 0)
+			{
+				bgc(mix(theme()->bg, theme()->accent, 0.22));
+				fg(theme()->accent2);
+			}
+			else
+				fg(theme()->text);
+			outf(" %s %-24s", i == 0 ? tdf_curseur() : " ", lignes[i]);
+			bgc(theme()->bg);
+		}
+	}
+	else
+	{
+		ph = g_phase;
+		g_phase = x + fmod(t / 22.0, 80.0) - 25.0;
+		titre_bloc(x, 3, "FOUS", t);
+		fou_petit(x, 9);
+		g_phase = ph;
+	}
+	perso_essai(-1);
+}
+
 void	screen_shop(int wardrobe)
 {
 	t_shopst	s;
@@ -1614,7 +1924,7 @@ void	screen_shop(int wardrobe)
 		if (!n)
 			text_at(x, y0, theme()->dim, s.q[0] ? L("Aucun objet ne porte ce nom.", "No item has this name.")
 				: L("Rien ici pour l'instant. Passe à la boutique !", "Nothing here yet. Visit the shop!"));
-		avatar_panel(x + 50, 3, &lk, title, t);
+		perso_apercu(s.tab, id, x + 50, &lk, title, t);
 		if (s.tab == NTAB)
 			text_at(x + 50, 24 > term_rows() - 3 ? term_rows() - 3 : 24, apercu ? rgb(255, 200, 80) : rgb(80, 230, 140),
 				apercu ? L("Aperçu de cette tenue", "Preview of this outfit") : L("Ton chevalier, tel qu'il est équipé", "Your knight, as equipped"));

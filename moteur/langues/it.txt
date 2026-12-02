@@ -2649,3 +2649,183 @@ Time to Learn: 700 days at most for the Common Core, days saved move to the next
 !Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).	!Scadenze|Le tue milestone con Time to Learn: giorni riportati ed Extra Life, mostrate in Stats (G-22…).
 Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).	Scadenze|Le tue milestone con Time to Learn: giorni riportati ed Extra Life, mostrate in Stats (G-22…).
 Unsure about a skill? Better 'not acquired' than a wrong validation.	Un dubbio su una competenza? Meglio «non acquisita» che una validazione errata.
+Story, animations, sanitizers, norminette, audit: everything is set in the menu (Settings › Settings, or Test options).	Storia, animazioni, sanitizer, norminette, audit: tutto si regola nel menu (Impostazioni › Impostazioni, o Opzioni del test).
+Animations are now set in the menu: Settings › Settings › Animations.	Le animazioni ora si regolano nel menu: Impostazioni › Impostazioni › Animazioni.
+The story is now turned off in the menu: Settings › Settings › Story and cutscenes.	La storia ora si disattiva nel menu: Impostazioni › Impostazioni › Storia e filmati.
+cases	casi
+SEE EVERYTHING · the full detail of the last attempt	VEDI TUTTO · il dettaglio completo dell'ultimo tentativo
+Grading mode: this is the graded student's attempt.	Modalità correzione: è il tentativo dello studente corretto.
+Norminette, full output	Norminette, output completo
+To copy into your grading feedback (no code)	Da copiare nel tuo feedback di correzione (senza codice)
+What the module printed	Cosa ha stampato il modulo
+Your environment	Il tuo ambiente
+Log	Registro
+See everything	Vedi tutto
+This choice applies to every version of the tester. You can change it anytime in Settings › Settings › Story and cutscenes.	Questa scelta vale per tutte le versioni del tester. Puoi cambiarla quando vuoi in Impostazioni › Impostazioni › Storia e filmati.
+no tester yet	nessun tester
+ready · intra ✓	pronto · intra ✓
+mock passed	prova superata
+to prepare	da preparare
+validated (intra)	validato (intra)
+ready to submit	pronto da consegnare
+not tested yet	non ancora testato
+old test OK	vecchio test OK
+to check again	da ricontrollare
+tests OK	test OK
+in progress	in corso
+Run 'Test my project' again until zero failures.	Rilancia «Testa il mio progetto» fino a zero errori.
+Your code changed since the test: run 'Test my project' again.	Il tuo codice è cambiato dal test: rilancia «Testa il mio progetto».
+Fix the submission: 'Review the last attempt' shows what is wrong.	Correggi la consegna: «Rivedi l'ultimo tentativo» mostra cosa non va.
+Submission not checked: tick the audit in the test options, then run again.	Consegna non verificata: attiva l'audit nelle opzioni del test, poi rilancia.
+Fix the norminette errors, then run again.	Correggi gli errori di norminette, poi rilancia.
+Norminette not found: Settings › Install the norminette.	Norminette non trovata: Impostazioni › Installa la norminette.
+This folder is not a git repository: the moulinette will see nothing.	Questa cartella non è un repository git: la moulinette non vedrà nulla.
+Some files are not committed: git add, git commit, then git push.	Alcuni file non sono committati: git add, git commit, poi git push.
+Your last commit is not pushed: git push.	Il tuo ultimo commit non è stato pushato: git push.
+Cannot compare your code with the tested one.	Impossibile confrontare il tuo codice con quello testato.
+All ready. After the moulinette, Enter: 'validated on the intra'.	Tutto pronto. Dopo la moulinette, Invio: «validato sull'intra».
+PROOFS · %s	PROVE · %s
+No testeur des fous for this project yet. It will come as the tester's creators move forward.	Ancora nessun testeur des fous per questo progetto. Arriverà man mano che i suoi creatori avanzano.
+Mock exam passed (100/100, no help)	Esame di prova superato (100/100, senza aiuto)
+Validated on the intra (Enter)	Validato sull'intra (Invio)
+In the tester: menu › C exam › 3-hour mock exam. Pass the 4 levels with no help: same format as the milestone 2 exam. Then sign up for the real exam on the intra (on Friday) and declare it here with Enter.	Nel tester: menu › Esame in C › esame di prova di 3 h. Supera i 4 livelli senza aiuto: stesso formato dell'esame della milestone 2. Poi iscriviti all'esame vero sull'intra (il venerdì) e dichiaralo qui con Invio.
+Tests OK before 3.6. Run 'Test my project' again to record the proofs (submission, norminette, git, fingerprint).	Test OK prima della 3.6. Rilancia «Testa il mio progetto» per registrare le prove (consegna, norminette, git, impronta).
+Not tested yet: run 'Test my project' on your folder.	Non ancora testato: lancia «Testa il mio progetto» sulla tua cartella.
+Full tests, zero failure	Test completi, zero errori
+Submission not checked	Consegna non verificata
+Submission matches the subject	Consegna conforme al soggetto
+Norminette missing	Norminette assente
+Committed and pushed (%s)	Committato e pushato (%s)
+Committed, not pushed	Committato, non pushato
+Files not committed	File non committati
+Not a git repository	Non è un repository git
+Code changed since the test	Codice cambiato dal test
+Same code as the tested one	Stesso codice di quello testato
+Tested on %02d/%02d at %02d:%02d	Testato il %02d/%02d alle %02d:%02d
+Then the list of proofs shows here.	Poi qui appare l'elenco delle prove.
+not tested	non testato
+in progress or to check	in corso o da ricontrollare
+intra only	solo intra
+Remove|It is no longer marked validated on the intra.	Rimuovi|Non è più segnato come validato sull'intra.
+Yes, validated on the intra|The moulinette and the gradings validated it.	Sì, validato sull'intra|La moulinette e le correzioni l'hanno validato.
+Cancel|	Annulla|
+Only the intra counts: the tester cannot check it, you declare it.	Conta solo l'intra: il tester non può verificarlo, lo dichiari tu.
+Common Core · 8 milestones · ends %.2s/%.2s/%.4s · %d/3 projects ready	Common Core · 8 milestone · termina il %.2s/%.2s/%.4s · %d/3 progetti pronti
+MILESTONE %d · %.2s/%.2s/%.4s	MILESTONE %d · %.2s/%.2s/%.4s
+ · D-%ld	 · G-%ld
+ · past	 · passata
+projects pending the new LMS (12/7)	progetti in attesa del nuovo LMS (7/12)
+Projects pending the new LMS.	Progetti in attesa del nuovo LMS.
+At least one of the two, both are possible.	Almeno uno dei due, entrambi sono possibili.
+The exam is part of the milestone: pick 'Exam' to prepare for it in the tester.	L'esame fa parte della milestone: scegli «Exam» per prepararti nel tester.
+Exam: to pass on the intra. The tester has no mock exam for it yet.	Esame: da superare sull'intra. Il tester non ha ancora un esame di prova per questo.
+No exam in this milestone.	Nessun esame in questa milestone.
+Exam: pending the new LMS.	Esame: in attesa del nuovo LMS.
+◀ ▶ milestone   ▲ ▼ project   Enter: validated on the intra   b: badges   Esc: back	◀ ▶ milestone   ▲ ▼ progetto   Invio: validato sull'intra   b: badge   Esc: indietro
+!Badges and 42 Next holygraph|The 8 milestones, each project's proofs and what is missing to submit it.	!Badge e holygraph di 42 Next|Le 8 milestone, le prove di ogni progetto e cosa manca per consegnarlo.
+Badges and 42 Next holygraph|The 8 milestones, each project's proofs and what is missing to submit it.	Badge e holygraph di 42 Next|Le 8 milestone, le prove di ogni progetto e cosa manca per consegnarlo.
+ · %ld min	 · %ld min
+Milestone 3 · push_swap	Milestone 3 · push_swap
+Milestone 4 · Python	Milestone 4 · Python
+Milestone 5	Milestone 5
+Milestone 6	Milestone 6
+Milestone 7 · Treenity or Agent Smith	Milestone 7 · Treenity o Agent Smith
+Milestone 8 · ft_resume and ft_transcendence	Milestone 8 · ft_resume e ft_transcendence
+End of the Common Core	Fine del Common Core
+SUCCESS (all projects)	RIUSCITA (tutti i progetti)
+SUCCESS · Libft	RIUSCITA · Libft
+SUCCESS · ft_printf	RIUSCITA · ft_printf
+SUCCESS · get_next_line	RIUSCITA · get_next_line
+FAILURES FOUND	ERRORI TROVATI
+PACE AGAINST THE DEADLINE	RITMO RISPETTO ALLA SCADENZA
+ATTEMPT DURATION	DURATA DEI TENTATIVI
+week of %02d/%02d	settimana del %02d/%02d
+%s · %d %% passed · %d attempt(s)	%s · %d %% superato · %d tentativo/i
+several projects	più progetti
+%ld XP · level %d	%ld XP · livello %d
+%d attempt(s)	%d tentativo/i
+%d exercise(s) passed in total	%d esercizio/i superato/i in totale
+%d failure(s) found over %d attempt(s)	%d errore/i su %d tentativo/i
+%d %% done · %d %% of the time gone · %s	%d %% fatto · %d %% del tempo trascorso · %s
+ahead	in anticipo
+behind	in ritardo
+%d s on average · %d attempt(s)	%d s in media · %d tentativo/i
+Recorded from 3.6.0 on: run a test.	Registrata dalla 3.6.0: lancia un test.
+No data yet: run some tests.	Ancora nessun dato: lancia qualche test.
+CHARTS %d/3 · %s (t to change) · %s	GRAFICI %d/3 · %s (t per cambiare) · %s
+◀ ▶ point · ▲ ▼ chart · Esc: leave	◀ ▶ punto · ▲ ▼ grafico · Esc: esci
+▲ ▼ other charts · Enter: explore	▲ ▼ altri grafici · Invio: esplora
+Characters	Caratteri
+test and convert a character (is*, toupper, tolower)	verificare e convertire un carattere (is*, toupper, tolower)
+Strings	Stringhe
+walk, copy, search and cut strings	scorrere, copiare, cercare e tagliare stringhe
+Memory	Memoria
+handle raw bytes, overlap included	gestire byte grezzi, sovrapposizione inclusa
+Allocation	Allocazione
+malloc, exact sizes, free on failure	malloc, dimensioni esatte, liberare in caso di errore
+Conversions	Conversioni
+numbers and text both ways (atoi, itoa)	numeri e testo nei due sensi (atoi, itoa)
+File descriptors	Descrittori
+write to an fd with write (put*_fd)	scrivere su un fd con write (put*_fd)
+Linked lists	Liste concatenate
+create, walk and free nodes	creare, scorrere e liberare nodi
+Variadic functions	Funzioni variadiche
+va_list and the ft_printf conversions	va_list e le conversioni di ft_printf
+Reading and buffers	Lettura e buffer
+read, static variable, BUFFER_SIZE (get_next_line)	read, variabile statica, BUFFER_SIZE (get_next_line)
+Submission and Makefile	Consegna e Makefile
+clean submission and norminette, per project	consegna pulita e norminette, per progetto
+SKILLS	COMPETENZE
+What your passed tests show, skill by skill.	Ciò che mostrano i tuoi test superati, competenza per competenza.
+Skills	Competenze
+◀ ▶ pick a point   ▲ ▼ pick a chart   t: axis   Esc: leave	◀ ▶ scegli un punto   ▲ ▼ scegli un grafico   t: asse   Esc: esci
+memmove and overlap	memmove e sovrapposizione
+Frees in split	Liberazioni in split
+lstclear without leaks	lstclear senza leak
+va_start, va_arg, va_end	va_start, va_arg, va_end
+%p and the NULL case	%p e il caso NULL
+Return value	Valore di ritorno
+Role of the static	Ruolo della statica
+BUFFER_SIZE 1 and huge	BUFFER_SIZE 1 ed enorme
+Reading standard input	Lettura dello standard input
+The student's explanations	Spiegazioni dello studente
+Edge cases discussed	Casi limite discussi
+Choices justified	Scelte motivate
+Written feedback on the intra	Feedback scritto sull'intra
+Folder picked	Cartella scelta
+All the project tests	Tutti i test del progetto
+At least one single test	Almeno un test preciso
+See everything opened	«Vedi tutto» aperto
+SCROLL %s	PERGAMENA %s
+grading · %ld min	correzione · %ld min
+To tick by hand:	Da spuntare a mano:
+Enter: tick or untick.	Invio: spunta o togli.
+GRADING SCROLL	PERGAMENA DI CORREZIONE
+The tester cannot see these points: you tick them. The list is the tester's, not 42's grading sheet.	Il tester non può vedere questi punti: li spunti tu. L'elenco è del tester, non la griglia di correzione di 42.
+Grading scroll|Tick by hand what the tester cannot see: the project points and your written feedback.	Pergamena di correzione|Spunta a mano ciò che il tester non può vedere: i punti del progetto e il tuo feedback scritto.
+See everything|Every test of the graded student in detail, the norminette, the build, and what failed to copy into your grading feedback.	Vedi tutto|Ogni test dello studente corretto nel dettaglio, la norminette, la compilazione e cosa è fallito da copiare nel feedback.
+See everything|The full detail of your last attempt: every test line by line, the norminette, the build, your environment and the log.	Vedi tutto|Il dettaglio completo del tuo ultimo tentativo: ogni test riga per riga, la norminette, la compilazione, il tuo ambiente e il registro.
+42 Next Global	42 Next Global
+opening the browser…	apertura del browser…
+click to open	clicca per aprire
+The moulinette judges code,	La moulinette giudica il codice,
+never the person.	mai la persona.
+• Holygraph in 8 milestones, with the proofs of each project (Stats › Badges and holygraph).	• Holygraph in 8 milestone, con le prove di ogni progetto (Statistiche › Badge e holygraph).
+• Milestone 2 exam: the mock exam passed at 100/100 with no help ticks the proof.	• Esame della milestone 2: l'esame di prova superato con 100/100 senza aiuto spunta la prova.
+• 'See everything': the full detail of the last attempt.	• «Vedi tutto»: il dettaglio completo dell'ultimo tentativo.
+• Grading mode: a scroll to tick per project and a timer.	• Modalità correzione: pergamena da spuntare per progetto e cronometro.
+• Redone charts (key t for the axis) and a Skills page.	• Grafici rifatti (tasto t per l'asse) e pagina Competenze.
+• Personalisation previews, clickable Discord link, duplicate options removed.	• Anteprime della Personalizzazione, link Discord cliccabile, opzioni doppie rimosse.
+Join the Discord server, the link is also at the bottom of the main menu:	Vieni sul server Discord, il link è anche in fondo al menu principale:
+This update follows the new 42 Next: the 8 milestones, Time to Learn and the exams tied to milestones.\n\nInside:\n• a holygraph in 8 milestones, with the proofs of each project\n• the mock exam to prepare the milestone 2 exam\n• 'See everything': the full detail of every test\n• the grading scroll and its timer\n• redone charts and your skills\n• Personalisation previews and the Discord link in the menu\n\n◀ ▶ to turn the pages.	Questo aggiornamento segue il nuovo 42 Next: le 8 milestone, Time to Learn e gli esami legati alle milestone.\n\nIn programma:\n• un holygraph in 8 milestone, con le prove di ogni progetto\n• l'esame di prova per preparare l'esame della milestone 2\n• «Vedi tutto»: il dettaglio completo di ogni test\n• la pergamena di correzione e il suo cronometro\n• grafici rifatti e le tue competenze\n• anteprime della Personalizzazione e il link Discord nel menu\n\n◀ ▶ per sfogliare le pagine.
+The holygraph in 8 milestones	L'holygraph in 8 milestone
+Stats › Badges and holygraph: a path M1 → M8 with the dates of your intake (D-x).\n\nFor each project, the list of its proofs: full tests, submission, norminette, pushed commit, same code as the tested one. Green: ready to submit. Orange: something is missing, the tester tells you what.\n\nIf your code changes after the test, it turns orange again, 'to check again'.\n\nEnter on a project: declare it validated on the intra.	Statistiche › Badge e holygraph: un percorso M1 → M8 con le date del tuo ingresso (G-x).\n\nPer ogni progetto, l'elenco delle sue prove: test completi, consegna, norminette, commit pushato, stesso codice di quello testato. Verde: pronto da consegnare. Arancione: manca qualcosa, il tester ti dice cosa.\n\nSe il tuo codice cambia dopo il test, torna arancione «da ricontrollare».\n\nInvio su un progetto: dichiararlo validato sull'intra.
+The milestone 2 exam	L'esame della milestone 2
+Since 42 Next, a milestone is validated with its projects and its exam.\n\nIn the holygraph, milestone 2 now has an 'Exam' line. To prepare: menu › C exam › 3-hour mock exam. Pass the 4 levels with no help (100/100): the proof ticks itself.\n\nThen take the real exam on the intra and declare it with Enter.	Da 42 Next, una milestone si valida con i suoi progetti e il suo esame.\n\nNell'holygraph, la milestone 2 ha ora una riga «Exam». Per prepararla: menu › Esame in C › esame di prova di 3 h. Supera i 4 livelli senza aiuto (100/100): la prova si spunta da sola.\n\nPoi fai l'esame vero sull'intra e dichiaralo con Invio.
+A new menu entry, under 'Review the last attempt'.\n\nIt shows everything: every test line by line, the full norminette output, what the module printed, your environment and the session log.\n\nIn grading mode, it adds what failed, without code, to copy into your grading feedback.	Una nuova voce del menu, sotto «Rivedi l'ultimo tentativo».\n\nMostra tutto: ogni test riga per riga, l'output completo della norminette, cosa ha stampato il modulo, il tuo ambiente e il registro della sessione.\n\nIn modalità correzione aggiunge cosa è fallito, senza codice, da copiare nel tuo feedback.
+The grading scroll	La pergamena di correzione
+In grading mode, a scroll replaces the knight on the left of the menu.\n\nWhat the tester sees ticks itself: folder picked, submission checks, all the tests, a single test, See everything.\n\nThe rest is ticked by hand, with points specific to the graded project (memmove for Libft, va_arg for ft_printf, the static for get_next_line) and your written feedback.\n\nA discreet timer in the title counts the grading time.	In modalità correzione, una pergamena sostituisce il cavaliere a sinistra del menu.\n\nCiò che il tester vede si spunta da solo: cartella scelta, verifiche di consegna, tutti i test, un test preciso, Vedi tutto.\n\nIl resto si spunta a mano, con punti propri del progetto corretto (memmove per Libft, va_arg per ft_printf, la statica per get_next_line) e il tuo feedback scritto.\n\nUn cronometro discreto nel titolo conta la durata della correzione.
+Charts and skills	Grafici e competenze
+Stats › Charts: 3 pages of charts (▲ ▼), including success per project, failures found, your pace against the deadline and the duration of your attempts.\n\nt changes the axis: per attempt, per day or per week. Enter to explore: ◀ ▶ picks a point and shows its detail.\n\nStats › Skills: characters, strings, memory, allocation, linked lists, variadic functions… what your passed tests show.	Statistiche › Grafici: 3 pagine di grafici (▲ ▼), tra cui la riuscita per progetto, gli errori trovati, il tuo ritmo rispetto alla scadenza e la durata dei tuoi tentativi.\n\nt cambia l'asse: per tentativo, per giorno o per settimana. Invio per esplorare: ◀ ▶ sceglie un punto e mostra il dettaglio.\n\nStatistiche › Competenze: caratteri, stringhe, memoria, allocazione, liste concatenate, funzioni variadiche… ciò che mostrano i tuoi test superati.
+Simpler and clearer	Più semplice e più chiaro
+• Personalisation: every item really shows before you buy it (title, fool, bubbles, cursor).\n• The Discord link is at the bottom of the main menu: one click opens it, no Ctrl.\n• Deadlines: the 8 milestones of the November intake are already filled in.\n• Duplicate command-line options (--no-lore, -a, --anim…) are removed: everything is set in the menu.	• Personalizzazione: ogni oggetto si vede davvero prima dell'acquisto (titolo, giullare, bolle, cursore).\n• Il link Discord è in fondo al menu principale: un clic lo apre, senza Ctrl.\n• Scadenze: le 8 milestone dell'ingresso di novembre sono già compilate.\n• Le opzioni doppie della riga di comando (--no-lore, -a, --anim…) sono state rimosse: tutto si regola nel menu.

@@ -41,6 +41,8 @@ typedef struct s_sdata
 	char	rmod[SMAXRUN];
 	short	rok[SMAXRUN];
 	short	rtot[SMAXRUN];
+	short	kfail[SMAXRUN];
+	int		dur[SMAXRUN];
 	t_sitem	it[SMAXITEM];
 	int		nit;
 	char	kind[SMAXKIND][16];
@@ -228,11 +230,27 @@ void	tdf_stats_fail(const char *name, const char *kind)
 	fprintf(g_sf, "K %ld %s %s %s\n", g_st, g_smod, a, b);
 }
 
+void	tdf_stats_marquer(const char *module)
+{
+	char	path[620];
+	FILE	*f;
+
+	if (getenv("TDF_SANS_STATS"))
+		return ;
+	stats_path(path, sizeof(path));
+	f = fopen(path, "a");
+	if (!f)
+		return ;
+	fprintf(f, "V %ld %s\n", (long)time(NULL), module);
+	fclose(f);
+}
+
 void	tdf_stats_end(int ok, int total)
 {
 	if (!g_sf)
 		return ;
 	fprintf(g_sf, "R %ld %s %d %d\n", g_st, g_smod, ok, total);
+	fprintf(g_sf, "D %ld %s %ld\n", g_st, g_smod, (long)time(NULL) - g_st);
 	fclose(g_sf);
 	g_sf = NULL;
 }
@@ -383,9 +401,13 @@ static void	stats_load(void)
 	char	name[40];
 	char	kind[16];
 	long	t;
+	long	kt;
+	int		kn;
 	int		ok;
 	int		tot;
 
+	kt = 0;
+	kn = 0;
 	memset(&g_sd, 0, sizeof(g_sd));
 	stats_path(path, sizeof(path));
 	f = fopen(path, "r");
@@ -406,6 +428,8 @@ static void	stats_load(void)
 				memmove(g_sd.rmod, g_sd.rmod + 1, SMAXRUN - 1);
 				memmove(g_sd.rok, g_sd.rok + 1, sizeof(short) * (SMAXRUN - 1));
 				memmove(g_sd.rtot, g_sd.rtot + 1, sizeof(short) * (SMAXRUN - 1));
+				memmove(g_sd.kfail, g_sd.kfail + 1, sizeof(short) * (SMAXRUN - 1));
+				memmove(g_sd.dur, g_sd.dur + 1, sizeof(int) * (SMAXRUN - 1));
 				g_sd.nratio--;
 			}
 			g_sd.ratio[g_sd.nratio] = (float)ok / tot;
@@ -413,10 +437,19 @@ static void	stats_load(void)
 			g_sd.rmod[g_sd.nratio] = !strcmp(mod, "printf") ? 1 : !strcmp(mod, "exam") ? 2 : !strcmp(mod, "gnl") ? 3 : 0;
 			g_sd.rok[g_sd.nratio] = (short)ok;
 			g_sd.rtot[g_sd.nratio] = (short)tot;
+			g_sd.kfail[g_sd.nratio] = (short)(kt == t ? kn : 0);
+			g_sd.dur[g_sd.nratio] = 0;
 			g_sd.day[g_sd.nratio++] = day_of(t);
+			kn = 0;
 		}
 		else if (sscanf(line, "K %ld %11s %39s %15s", &t, mod, name, kind) == 4)
+		{
 			item_add(t, mod, name, kind);
+			kn = kt == t ? kn + 1 : 1;
+			kt = t;
+		}
+		else if (sscanf(line, "D %ld %11s %d", &t, mod, &ok) == 3 && g_sd.nratio && g_sd.rt[g_sd.nratio - 1] == t)
+			g_sd.dur[g_sd.nratio - 1] = ok;
 		else if (sscanf(line, "X %ld %d", &t, &ok) == 2)
 		{
 			if (g_sd.nx == SMAXX)
@@ -749,11 +782,24 @@ int	tdf_echeances(t_ech *e, int max)
 	f = fopen(p, "r");
 	if (!f)
 	{
-		snprintf(e[0].date, sizeof(e[0].date), "2026-12-12");
-		snprintf(e[0].nom, sizeof(e[0].nom), "%s", L("Milestone 1 · Libft", "Milestone 1 · Libft"));
-		snprintf(e[1].date, sizeof(e[1].date), "2027-01-27");
-		snprintf(e[1].nom, sizeof(e[1].nom), "%s", L("Milestone 2 · ft_printf et get_next_line", "Milestone 2 · ft_printf and get_next_line"));
-		n = max < 2 ? max : 2;
+		const char	*d[9] = {"2026-12-12", "2027-01-21", "2027-02-28", "2027-06-14", "2027-10-18",
+			"2028-02-07", "2028-07-10", "2028-10-02", "2028-11-01"};
+		const char	*nm[9];
+
+		nm[0] = L("Milestone 1 · Libft", "Milestone 1 · Libft");
+		nm[1] = L("Milestone 2 · ft_printf et get_next_line", "Milestone 2 · ft_printf and get_next_line");
+		nm[2] = L("Milestone 3 · push_swap", "Milestone 3 · push_swap");
+		nm[3] = L("Milestone 4 · Python", "Milestone 4 · Python");
+		nm[4] = L("Milestone 5", "Milestone 5");
+		nm[5] = L("Milestone 6", "Milestone 6");
+		nm[6] = L("Milestone 7 · Treenity ou Agent Smith", "Milestone 7 · Treenity or Agent Smith");
+		nm[7] = L("Milestone 8 · ft_resume et ft_transcendence", "Milestone 8 · ft_resume and ft_transcendence");
+		nm[8] = L("Fin du Common Core", "End of the Common Core");
+		for (n = 0; n < 9 && n < max; n++)
+		{
+			snprintf(e[n].date, sizeof(e[n].date), "%s", d[n]);
+			snprintf(e[n].nom, sizeof(e[n].nom), "%s", nm[n]);
+		}
 	}
 	while (f && n < max && fgets(l, sizeof(l), f))
 	{
@@ -762,6 +808,8 @@ int	tdf_echeances(t_ech *e, int max)
 		if (!b || b - l != 10)
 			continue ;
 		*b = '\0';
+		if (!strcmp(l, "2027-01-27") && !strncmp(b + 1, "Milestone 2 ", 12))
+			snprintf(l, sizeof(l), "2027-01-21");
 		snprintf(e[n].date, sizeof(e[n].date), "%s", l);
 		snprintf(e[n].nom, sizeof(e[n].nom), "%s", b + 1);
 		n++;
@@ -1014,12 +1062,13 @@ static const char	*nom_mod(int m)
 	return (n[m & 3]);
 }
 
-static void	colonnes(int x, int y, int h, int n, const double *v, const t_rgb *c)
+static void	colonnes(int x, int y, int h, int n, int bw, const double *v, const t_rgb *c)
 {
 	static const char	*b[9] = {" ", "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"};
 	int					k;
 	int					r;
 	int					q;
+	int					j;
 
 	for (k = 0; k < n; k++)
 	{
@@ -1029,14 +1078,25 @@ static void	colonnes(int x, int y, int h, int n, const double *v, const t_rgb *c
 			if (r == 0 && q < 1 && v[k] > 0)
 				q = 1;
 			q = q < 0 ? 0 : q > 8 ? 8 : q;
-			at(x + k, y + h - 1 - r);
-			fg(c[k]);
-			out(b[q]);
+			at(x + k * bw, y + h - 1 - r);
+			for (j = 0; j < bw; j++)
+			{
+				if (!q && h >= 4 && (r == h / 2 || r == h - 1))
+				{
+					fg(mix(theme()->bg, theme()->dim, 0.55));
+					out("┈");
+				}
+				else
+				{
+					fg(mix(c[k], rgb(255, 255, 255), 0.35 * r / (h > 1 ? h - 1 : 1)));
+					out(b[q]);
+				}
+			}
 		}
 	}
 	at(x, y + h);
 	fg(theme()->dim);
-	for (k = 0; k < n; k++)
+	for (k = 0; k < n * bw; k++)
 		out("▔");
 }
 
@@ -1056,137 +1116,489 @@ static long	xp_a(int i)
 	return (v);
 }
 
-static void	cadre_courbe(int x, int y, int h, const char *titre, const char *haut, const char *bas)
+typedef struct s_pt
 {
-	title(x, y, titre);
-	if (haut)
-		text_at(x, y + 1, theme()->dim, haut);
-	if (bas)
-		text_at(x, y + h, theme()->dim, bas);
+	double	v;
+	double	raw;
+	double	attendu;
+	t_rgb	c;
+	long	t0;
+	int		n;
+	int		mod;
+}	t_pt;
+
+static int	g_cset;
+static int	g_caxe;
+static int	g_cfoc;
+static int	g_csel;
+static int	g_cpt = -1;
+
+static const int	g_cjeu[3][4] = {{0, 1, 2, 3}, {4, 5, 6, 7}, {8, 9, -1, -1}};
+
+static int	c_nb(int set)
+{
+	int	n;
+
+	n = 0;
+	while (n < 4 && g_cjeu[set][n] >= 0)
+		n++;
+	return (n);
+}
+
+static const char	*c_titre(int ch)
+{
+	if (ch == 0)
+		return (L("RÉUSSITE (tous projets)", "SUCCESS (all projects)"));
+	if (ch == 1)
+		return (L("NIVEAU ET XP", "LEVEL AND XP"));
+	if (ch == 2)
+		return (L("ACTIVITÉ", "ACTIVITY"));
+	if (ch == 3)
+		return (L("EXERCICES RÉUSSIS CUMULÉS", "EXERCISES PASSED, CUMULATED"));
+	if (ch == 4)
+		return (L("RÉUSSITE · Libft", "SUCCESS · Libft"));
+	if (ch == 5)
+		return (L("RÉUSSITE · ft_printf", "SUCCESS · ft_printf"));
+	if (ch == 6)
+		return (L("RÉUSSITE · get_next_line", "SUCCESS · get_next_line"));
+	if (ch == 7)
+		return (L("ÉCHECS RELEVÉS", "FAILURES FOUND"));
+	if (ch == 8)
+		return (L("AVANCE SUR L'ÉCHÉANCE", "PACE AGAINST THE DEADLINE"));
+	return (L("DURÉE DES TENTATIVES", "ATTEMPT DURATION"));
+}
+
+static int	c_pourcent(int ch)
+{
+	return (ch == 0 || (ch >= 4 && ch <= 6) || ch == 8);
+}
+
+static void	c_echeance(long *debut, long *fin, int *jalon)
+{
+	t_ech	e[12];
+	int		n;
+	int		i;
+	int		k;
+
+	for (k = 0, i = 0; i < g_sd.nratio; i++)
+		if (g_sd.rmod[i] == 0 && g_sd.ratio[i] >= 0.999f)
+			k = 1;
+	*jalon = k ? 2 : 1;
+	*debut = g_sd.first;
+	*fin = 0;
+	n = tdf_echeances(e, 12);
+	for (i = 0; i < n; i++)
+		if (!strncmp(e[i].nom, k ? "Milestone 2" : "Milestone 1", 11))
+			*fin = (long)time(NULL) + e[i].jours * 86400;
+}
+
+static int	c_points(int ch, t_pt *p, int max)
+{
+	long	cle;
+	long	der;
+	long	xpm;
+	long	debut;
+	long	fin;
+	double	val;
+	double	best[4];
+	int		jalon;
+	int		cum;
+	int		axe;
+	int		n;
+	int		i;
+	int		m;
+
+	n = 0;
+	der = 0;
+	xpm = -1;
+	cum = 0;
+	memset(best, 0, sizeof(best));
+	c_echeance(&debut, &fin, &jalon);
+	axe = ch == 2 && g_caxe == 0 ? 1 : g_caxe;
+	for (i = 0; i < g_sd.nratio; i++)
+	{
+		m = g_sd.rmod[i];
+		if (ch >= 4 && ch <= 6 && m != (ch == 4 ? 0 : ch == 5 ? 1 : 3))
+			continue ;
+		if ((ch == 9 && g_sd.dur[i] <= 0) || (ch == 8 && (jalon == 1 ? m != 0 : (m != 1 && m != 3))))
+			continue ;
+		if (ch == 1)
+		{
+			xpm = xp_a(i) > xpm ? xp_a(i) : xpm;
+			val = (double)xpm;
+		}
+		else if (ch == 2)
+			val = 1;
+		else if (ch == 3)
+		{
+			cum += m == 2 ? g_sd.rok[i] : 0;
+			val = cum;
+		}
+		else if (ch == 7)
+			val = g_sd.kfail[i];
+		else if (ch == 8)
+		{
+			best[m] = g_sd.ratio[i] > best[m] ? g_sd.ratio[i] : best[m];
+			val = jalon == 1 ? best[0] : (best[1] + best[3]) / 2;
+		}
+		else if (ch == 9)
+			val = g_sd.dur[i];
+		else
+			val = g_sd.ratio[i];
+		cle = axe == 0 ? i : axe == 1 ? g_sd.day[i] : (g_sd.day[i] + 3) / 7;
+		if (!n || cle != der)
+		{
+			if (n == max)
+			{
+				memmove(p, p + 1, sizeof(t_pt) * (max - 1));
+				n--;
+			}
+			memset(&p[n], 0, sizeof(t_pt));
+			p[n].t0 = g_sd.rt[i];
+			n++;
+			der = cle;
+		}
+		p[n - 1].mod = p[n - 1].n && p[n - 1].mod != m ? -1 : m;
+		p[n - 1].n++;
+		if (ch == 1 || ch == 3 || ch == 8)
+			p[n - 1].raw = val;
+		else
+			p[n - 1].raw += val;
+		if (ch == 8 && fin > debut)
+		{
+			p[n - 1].attendu = (double)(g_sd.rt[i] - debut) / (fin - debut);
+			p[n - 1].attendu = p[n - 1].attendu < 0 ? 0 : p[n - 1].attendu > 1 ? 1 : p[n - 1].attendu;
+		}
+	}
+	for (i = 0; i < n; i++)
+		if (ch == 0 || (ch >= 4 && ch <= 6) || ch == 9)
+			p[i].raw /= p[i].n;
+	return (n);
+}
+
+static void	c_couleurs(int ch, t_pt *p, int n)
+{
+	double	mx;
+	double	lo;
+	int		i;
+
+	mx = 0;
+	lo = -1;
+	for (i = 0; i < n; i++)
+	{
+		mx = p[i].raw > mx ? p[i].raw : mx;
+		lo = lo < 0 || p[i].raw < lo ? p[i].raw : lo;
+	}
+	for (i = 0; i < n; i++)
+	{
+		if (c_pourcent(ch))
+			p[i].v = p[i].raw;
+		else if (ch == 1)
+			p[i].v = mx > lo ? 0.12 + 0.88 * (p[i].raw - lo) / (mx - lo) : 1;
+		else
+			p[i].v = mx > 0 ? p[i].raw / mx : 0;
+		if (ch == 0 || (ch >= 4 && ch <= 6))
+			p[i].c = p[i].mod < 0 ? theme()->accent : coul_mod(p[i].mod);
+		else if (ch == 1)
+			p[i].c = theme()->accent2;
+		else if (ch == 2)
+			p[i].c = theme()->accent;
+		else if (ch == 3)
+			p[i].c = rgb(255, 215, 0);
+		else if (ch == 7)
+			p[i].c = rgb(255, 120, 90);
+		else if (ch == 8)
+			p[i].c = p[i].raw + 0.001 >= p[i].attendu ? rgb(80, 230, 140) : rgb(255, 165, 70);
+		else
+			p[i].c = rgb(120, 200, 255);
+	}
+}
+
+static void	c_date(const t_pt *p, char *out, size_t n)
+{
+	time_t		t;
+	struct tm	*tm;
+
+	t = (time_t)p->t0;
+	tm = localtime(&t);
+	if (!tm)
+		snprintf(out, n, "?");
+	else if (g_caxe == 0)
+		snprintf(out, n, "%02d/%02d %02dh%02d", tm->tm_mday, tm->tm_mon + 1, tm->tm_hour, tm->tm_min);
+	else if (g_caxe == 1)
+		snprintf(out, n, "%02d/%02d", tm->tm_mday, tm->tm_mon + 1);
+	else
+		snprintf(out, n, L("sem. du %02d/%02d", "week of %02d/%02d"), tm->tm_mday, tm->tm_mon + 1);
+}
+
+static void	c_detail(int ch, const t_pt *p, char *out, size_t n)
+{
+	char	d[40];
+	int		k;
+
+	c_date(p, d, sizeof(d));
+	k = snprintf(out, n, "%s · ", d);
+	if (c_pourcent(ch) && ch != 8)
+		snprintf(out + k, n - k, L("%s · %d %% réussi · %d tentative(s)", "%s · %d %% passed · %d attempt(s)"),
+			p->mod < 0 ? L("plusieurs projets", "several projects") : nom_mod(p->mod), (int)(p->raw * 100 + 0.5), p->n);
+	else if (ch == 1)
+		snprintf(out + k, n - k, L("%ld XP · niveau %d", "%ld XP · level %d"), (long)p->raw, level_of((long)p->raw));
+	else if (ch == 2)
+		snprintf(out + k, n - k, L("%d tentative(s)", "%d attempt(s)"), p->n);
+	else if (ch == 3)
+		snprintf(out + k, n - k, L("%d exercice(s) réussi(s) au total", "%d exercise(s) passed in total"), (int)p->raw);
+	else if (ch == 7)
+		snprintf(out + k, n - k, L("%d échec(s) relevé(s) sur %d tentative(s)", "%d failure(s) found over %d attempt(s)"), (int)p->raw, p->n);
+	else if (ch == 8)
+		snprintf(out + k, n - k, L("%d %% fait · %d %% du temps écoulé · %s", "%d %% done · %d %% of the time gone · %s"),
+			(int)(p->raw * 100 + 0.5), (int)(p->attendu * 100 + 0.5),
+			p->raw + 0.001 >= p->attendu ? L("en avance", "ahead") : L("en retard", "behind"));
+	else
+		snprintf(out + k, n - k, L("%d s en moyenne · %d tentative(s)", "%d s on average · %d attempt(s)"), (int)(p->raw + 0.5), p->n);
+}
+
+static void	c_dessiner(int ch, int x, int y, int w, int h, int choisie)
+{
+	t_pt	p[SVUE];
+	double	v[SVUE];
+	t_rgb	c[SVUE];
+	char	tmp[200];
+	double	mx;
+	int		n;
+	int		bw;
+	int		i;
+
+	n = c_points(ch, p, w - 6 < SVUE ? w - 6 : SVUE);
+	text_at(x, y, choisie ? theme()->accent2 : mix(theme()->accent2, theme()->dim, 0.35), c_titre(ch));
+	if (choisie && g_cfoc)
+		text_at(x + ulen(c_titre(ch)) + 1, y, rgb(255, 215, 0), "◆");
+	if (!n)
+	{
+		text_wrap(x, y + 2, y + h, w, theme()->dim, ch == 9 ? L("Enregistrée à partir de la 3.6.0 : lance un test.", "Recorded from 3.6.0 on: run a test.")
+			: L("Pas encore de données : lance des tests.", "No data yet: run some tests."));
+		return ;
+	}
+	c_couleurs(ch, p, n);
+	for (mx = 0, i = 0; i < n; i++)
+		mx = p[i].raw > mx ? p[i].raw : mx;
+	if (c_pourcent(ch))
+		snprintf(tmp, sizeof(tmp), "100%%");
+	else
+		snprintf(tmp, sizeof(tmp), "%ld", (long)(mx + 0.5));
+	text_at(x + 4 - ulen(tmp) < x ? x : x + 4 - ulen(tmp), y + 1, theme()->dim, tmp);
+	text_at(x + 3, y + h, theme()->dim, "0");
+	if (choisie && g_cfoc && (g_cpt < 0 || g_cpt >= n))
+		g_cpt = n - 1;
+	for (i = 0; i < n; i++)
+	{
+		v[i] = p[i].v;
+		c[i] = choisie && g_cfoc && i == g_cpt ? rgb(255, 255, 255) : p[i].c;
+	}
+	bw = (w - 6) / n > 1 ? (w - 6) / n : 1;
+	bw = bw > 4 ? 4 : bw;
+	colonnes(x + 5, y + 1, h, n, bw, v, c);
+	if (choisie && g_cfoc)
+	{
+		text_at(x + 5 + g_cpt * bw, y + h + 2, rgb(255, 215, 0), "▲");
+		c_detail(ch, &p[g_cpt], tmp, sizeof(tmp));
+		text_clip(x, y + h + 3, theme()->text, tmp, w);
+	}
+	else
+	{
+		c_date(&p[0], tmp, sizeof(tmp));
+		text_at(x + 5, y + h + 2, theme()->dim, tmp);
+		if (n > 1 && n * bw > ulen(tmp) * 2 + 2)
+		{
+			c_date(&p[n - 1], tmp, sizeof(tmp));
+			text_at(x + 5 + n * bw - ulen(tmp), y + h + 2, theme()->dim, tmp);
+		}
+	}
 }
 
 static void	page_courbes(int x, int y, int maxy)
 {
-	double	v[SVUE];
-	t_rgb	c[SVUE];
-	long	xp[SVUE];
-	int		jour[SVUE];
-	char	tmp[200];
-	char	h1[16];
-	int		cw;
-	int		ch;
-	int		n;
-	int		d;
-	int		k;
-	int		x2;
-	int		y2;
-	long	lo;
-	long	hi;
-	long	d0;
-	int		nj;
-	int		mx;
-	int		s;
+	static const char	*axes[3][2] = {{"par tentative", "per attempt"}, {"par jour", "per day"}, {"par semaine", "per week"}};
+	char				tmp[300];
+	int					nb;
+	int					cw;
+	int					ch;
+	int					i;
 
-	cw = g_w / 2 - 4;
-	n = g_sd.nratio < SVUE ? g_sd.nratio : SVUE;
-	if (n > cw - 6)
-		n = cw - 6;
-	if (n <= 0)
-	{
-		title(x, y, L("COURBES", "CHARTS"));
-		text_at(x, y + 2, theme()->dim, L("Pas encore de tentative : lance des tests pour voir tes courbes.", "No attempt yet: run some tests to see your charts."));
-		return ;
-	}
-	d = g_sd.nratio - n;
-	ch = (maxy - y - 9) / 2;
+	nb = c_nb(g_cset);
+	if (g_csel >= nb)
+		g_csel = 0;
+	snprintf(tmp, sizeof(tmp), L("COURBES %d/3 · %s (t pour changer) · %s", "CHARTS %d/3 · %s (t to change) · %s"), g_cset + 1,
+		L(axes[g_caxe][0], axes[g_caxe][1]), g_cfoc ? L("◀ ▶ point · ▲ ▼ courbe · Échap : sortir", "◀ ▶ point · ▲ ▼ chart · Esc: leave")
+		: L("▲ ▼ autres courbes · Entrée : explorer", "▲ ▼ other charts · Enter: explore"));
+	text_clip(x, y, theme()->dim, tmp, g_w);
+	cw = g_w / 2 - 3;
+	ch = (maxy - y - 2 - 10) / 2;
 	ch = ch < 3 ? 3 : ch > 9 ? 9 : ch;
-	x2 = x + g_w / 2 + 1;
-	y2 = y + ch + 4;
-	for (k = 0; k < n; k++)
+	for (i = 0; i < nb; i++)
+		c_dessiner(g_cjeu[g_cset][i], x + (i % 2) * (cw + 5), y + 2 + (i / 2) * (ch + 5), cw, ch, i == g_csel);
+}
+
+static int	courbes_touche(int k)
+{
+	int	nb;
+
+	nb = c_nb(g_cset);
+	if (k == 't' || k == 'T')
 	{
-		v[k] = g_sd.ratio[d + k];
-		c[k] = coul_mod(g_sd.rmod[d + k]);
+		g_caxe = (g_caxe + 1) % 3;
+		g_cpt = -1;
+		return (1);
 	}
-	cadre_courbe(x, y, ch + 3, L("RÉUSSITE PAR TENTATIVE", "SUCCESS PER ATTEMPT"), "100%", NULL);
-	text_at(x, y + ch, theme()->dim, "  0%");
-	colonnes(x + 5, y + 1, ch, n, v, c);
-	at(x + 5, y + ch + 2);
-	for (k = 0; k < 4; k++)
+	if (!g_cfoc && (k == 1000 || k == 1001))
 	{
-		fg(coul_mod(k));
-		outf("■ %s  ", nom_mod(k));
+		g_cset = (g_cset + (k == 1001 ? 1 : 2)) % 3;
+		g_csel = 0;
+		return (1);
 	}
-	lo = -1;
-	hi = -1;
-	for (k = 0; k < n; k++)
+	if (!g_cfoc && (k == '\r' || k == '\n'))
 	{
-		xp[k] = xp_a(d + k);
-		if (xp[k] >= 0 && (lo < 0 || xp[k] < lo))
-			lo = xp[k];
-		if (xp[k] > hi)
-			hi = xp[k];
+		g_cfoc = 1;
+		g_cpt = -1;
+		return (1);
 	}
-	for (k = 0; k < n; k++)
+	if (!g_cfoc)
+		return (0);
+	if (k == 27)
+		g_cfoc = 0;
+	else if (k == 1000 || k == 1001)
 	{
-		v[k] = xp[k] < 0 ? 0 : hi > lo ? 0.12 + 0.88 * (xp[k] - lo) / (double)(hi - lo) : 1;
-		c[k] = theme()->accent2;
+		g_csel = (g_csel + (k == 1001 ? 1 : nb - 1)) % nb;
+		g_cpt = -1;
 	}
-	text_at(x + g_w - 2 - ulen(L("en cours d'amélioration · BETA", "being improved · BETA")), y - 1, rgb(255, 190, 70),
-		L("en cours d'amélioration · BETA", "being improved · BETA"));
-	title(x2, y, L("NIVEAU ET XP", "LEVEL AND XP"));
-	colonnes(x2 + 5, y + 1, ch, n, v, c);
-	if (lo >= 0)
-		snprintf(tmp, sizeof(tmp), L("niveau %d → %d · %ld → %ld XP", "level %d → %d · %ld → %ld XP"), level_of(lo), level_of(hi), lo, hi);
+	else if (k == 1003 && g_cpt > 0)
+		g_cpt--;
+	else if (k == 1002)
+		g_cpt++;
 	else
-		snprintf(tmp, sizeof(tmp), "%s", L("XP pas encore enregistrée", "XP not recorded yet"));
-	text_at(x2 + 5, y + ch + 2, theme()->dim, tmp);
-	d0 = g_sd.day[d];
-	nj = (int)(day_of((long)time(NULL)) - d0 + 1);
-	if (nj > cw - 6)
+		return (0);
+	return (1);
+}
+
+static int	comp_fonctions(const char *liste)
+{
+	char	nom[24];
+	int		n;
+	int		i;
+	int		k;
+
+	n = 0;
+	while (*liste)
 	{
-		d0 += nj - (cw - 6);
-		nj = cw - 6;
+		k = (int)strcspn(liste, " ");
+		snprintf(nom, sizeof(nom), "%.*s", k, liste);
+		for (i = 0; i < NFN; i++)
+			if (!strcmp(g_lf[i], nom) && g_save.cleared[i] == '1')
+				n++;
+		liste += k;
+		while (*liste == ' ')
+			liste++;
 	}
-	if (nj > SVUE)
+	return (n);
+}
+
+static int	comp_mots(const char *liste)
+{
+	int	n;
+
+	n = *liste ? 1 : 0;
+	while (*liste)
+		if (*liste++ == ' ')
+			n++;
+	return (n);
+}
+
+static int	comp_rendu(void)
+{
+	char	p[700];
+	char	l[1400];
+	char	*f[8];
+	char	*c;
+	FILE	*fp;
+	int		n;
+	int		k;
+	int		ok[3];
+
+	memset(ok, 0, sizeof(ok));
+	snprintf(p, sizeof(p), "%s/preuves.txt", g_savedir);
+	fp = fopen(p, "r");
+	while (fp && fgets(l, sizeof(l), fp))
 	{
-		d0 += nj - SVUE;
-		nj = SVUE;
+		n = 0;
+		f[n++] = l;
+		while (n < 8 && (c = strchr(f[n - 1], '\t')))
+		{
+			*c = '\0';
+			f[n++] = c + 1;
+		}
+		k = !strcmp(f[0], "libft") ? 0 : !strcmp(f[0], "printf") ? 1 : !strcmp(f[0], "gnl") ? 2 : -1;
+		if (k >= 0 && n >= 7)
+			ok[k] = f[5][0] == '1' && f[6][0] == '1';
 	}
-	memset(jour, 0, sizeof(jour));
-	for (k = 0; k < g_sd.nratio; k++)
-		if (g_sd.day[k] >= d0 && g_sd.day[k] < d0 + nj)
-			jour[g_sd.day[k] - d0]++;
-	for (mx = 1, k = 0; k < nj; k++)
-		mx = jour[k] > mx ? jour[k] : mx;
-	for (k = 0; k < nj; k++)
+	if (fp)
+		fclose(fp);
+	return (ok[0] + ok[1] + ok[2]);
+}
+
+static void	page_competences(int x, int y, int maxy)
+{
+	static const char	*fns[7] = {
+		"isalpha isdigit isalnum isascii isprint toupper tolower",
+		"strlen strlcpy strlcat strchr strrchr strncmp strnstr substr strjoin strtrim strmapi striteri",
+		"memset bzero memcpy memmove memchr memcmp",
+		"calloc strdup substr strjoin strtrim split itoa strmapi lstnew lstmap",
+		"atoi itoa",
+		"putchar_fd putstr_fd putendl_fd putnbr_fd",
+		"lstnew lstadd_front lstsize lstlast lstadd_back lstdelone lstclear lstiter lstmap",
+	};
+	const char			*nom[10];
+	const char			*quoi[10];
+	char				v[300];
+	int					i;
+
+	nom[0] = L("Caractères", "Characters");
+	quoi[0] = L("tester et convertir un caractère (is*, toupper, tolower)", "test and convert a character (is*, toupper, tolower)");
+	nom[1] = L("Chaînes", "Strings");
+	quoi[1] = L("parcourir, copier, chercher et découper des chaînes", "walk, copy, search and cut strings");
+	nom[2] = L("Mémoire", "Memory");
+	quoi[2] = L("manipuler des octets bruts, chevauchement compris", "handle raw bytes, overlap included");
+	nom[3] = L("Allocation", "Allocation");
+	quoi[3] = L("malloc, tailles exactes, libérer en cas d'échec", "malloc, exact sizes, free on failure");
+	nom[4] = L("Conversions", "Conversions");
+	quoi[4] = L("nombres et texte dans les deux sens (atoi, itoa)", "numbers and text both ways (atoi, itoa)");
+	nom[5] = L("Descripteurs", "File descriptors");
+	quoi[5] = L("écrire sur un fd avec write (put*_fd)", "write to an fd with write (put*_fd)");
+	nom[6] = L("Listes chaînées", "Linked lists");
+	quoi[6] = L("créer, parcourir et libérer des maillons", "create, walk and free nodes");
+	nom[7] = L("Fonctions variadiques", "Variadic functions");
+	quoi[7] = L("va_list et les conversions de ft_printf", "va_list and the ft_printf conversions");
+	nom[8] = L("Lecture et buffers", "Reading and buffers");
+	quoi[8] = L("read, variable statique, BUFFER_SIZE (get_next_line)", "read, static variable, BUFFER_SIZE (get_next_line)");
+	nom[9] = L("Rendu et Makefile", "Submission and Makefile");
+	quoi[9] = L("rendu conforme et norminette propre, par projet", "clean submission and norminette, per project");
+	title(x, y++, L("COMPÉTENCES", "SKILLS"));
+	text_at(x, y++, theme()->dim, L("Ce que tes tests réussis montrent, compétence par compétence.", "What your passed tests show, skill by skill."));
+	y++;
+	for (i = 0; i < 10 && y + 1 < maxy; i++)
 	{
-		v[k] = (double)jour[k] / mx;
-		c[k] = theme()->accent;
+		if (i < 7)
+			line_bar(x, y, nom[i], comp_fonctions(fns[i]), comp_mots(fns[i]));
+		else if (i == 7)
+		{
+			save_key("printf.chains", v, sizeof(v));
+			line_bar(x, y, nom[i], ones(v), 9);
+		}
+		else if (i == 8)
+			line_bar(x, y, nom[i], tdf_stats_valide("gnl"), 1);
+		else
+			line_bar(x, y, nom[i], comp_rendu(), 3);
+		text_clip(x + 42, y, theme()->dim, quoi[i], g_w - 44);
+		y += 2;
 	}
-	snprintf(h1, sizeof(h1), "%4d", mx);
-	cadre_courbe(x, y2, ch + 3, L("ACTIVITÉ PAR JOUR", "ACTIVITY PER DAY"), h1, NULL);
-	text_at(x, y2 + ch, theme()->dim, "   0");
-	colonnes(x + 5, y2 + 1, ch, nj, v, c);
-	snprintf(tmp, sizeof(tmp), L("%d jours · au plus %d tentatives en un jour", "%d days · at most %d attempts in a day"), nj, mx);
-	text_at(x + 5, y2 + ch + 2, theme()->dim, tmp);
-	for (s = 0, k = 0; k < n; k++)
-	{
-		if (g_sd.rmod[d + k] == 2)
-			s += g_sd.rok[d + k];
-		xp[k] = s;
-	}
-	for (k = 0; k < n; k++)
-	{
-		v[k] = s ? (double)xp[k] / s : 0;
-		c[k] = rgb(255, 215, 0);
-	}
-	title(x2, y2, L("EXERCICES RÉUSSIS CUMULÉS", "EXERCISES PASSED, CUMULATED"));
-	colonnes(x2 + 5, y2 + 1, ch, n, v, c);
-	snprintf(tmp, sizeof(tmp), L("%d exercices d'exam et de la banque réussis", "%d exam and bank exercises passed"), s);
-	text_at(x2 + 5, y2 + ch + 2, s ? theme()->dim : orange(), tmp);
-	snprintf(tmp, sizeof(tmp), L("Axe horizontal : tes %d dernières tentatives, de la plus ancienne à la plus récente.", "Horizontal axis: your last %d attempts, from oldest to newest."), n);
-	if (y2 + ch + 4 < maxy)
-		text_at(x, y2 + ch + 4, theme()->dim, tmp);
 }
 
 static int	g_hsel;
@@ -1575,7 +1987,7 @@ static void	page_details(int x, int y, int maxy, int mod)
 void	tdf_screen_stats(void)
 {
 	static int	page;
-	const char	*noms[7];
+	const char	*noms[8];
 	int			x;
 	int			i;
 	int			k;
@@ -1587,6 +1999,7 @@ void	tdf_screen_stats(void)
 	noms[4] = "get_next_line";
 	noms[5] = "Exam";
 	noms[6] = L("Historique", "History");
+	noms[7] = L("Compétences", "Skills");
 	save_write();
 	stats_load();
 	g_hsel = 0;
@@ -1606,7 +2019,7 @@ void	tdf_screen_stats(void)
 		bgc(theme()->bg);
 		frame();
 		at(x, 1);
-		for (i = 0; i < 7; i++)
+		for (i = 0; i < 8; i++)
 		{
 			if (i == page)
 			{
@@ -1617,7 +2030,7 @@ void	tdf_screen_stats(void)
 				fg(theme()->dim);
 			outf(" %s ", noms[i]);
 			bgc(theme()->bg);
-			if (i == 4 && tdf_nouveau("3.2"))
+			if ((i == 4 && tdf_nouveau("3.2")) || ((i == 1 || i == 7) && tdf_nouveau("3.6")))
 				tdf_badge_new();
 			outf("  ");
 		}
@@ -1635,6 +2048,8 @@ void	tdf_screen_stats(void)
 			page_gnl(x, 4, term_rows() - 3);
 		else if (page == 5)
 			page_exam(x, 4, term_rows() - 3);
+		else if (page == 7)
+			page_competences(x, 4, term_rows() - 3);
 		else
 			page_histo(x, 4, term_rows() - 3);
 		if (page == 6)
@@ -1650,10 +2065,19 @@ void	tdf_screen_stats(void)
 				tdf_badge_new();
 			}
 		}
+		else if (page == 1 && g_cfoc)
+			foot_line(x, L("◀ ▶ choisir un point   ▲ ▼ choisir une courbe   t : axe   Échap : sortir", "◀ ▶ pick a point   ▲ ▼ pick a chart   t: axis   Esc: leave"));
 		else
 			foot_line(x, L("◀ ▶ changer de page   Échap : retour", "◀ ▶ change page   Esc: back"));
 		flush();
 		k = key_dir(key_read(200));
+		if (page == 1 && courbes_touche(k))
+		{
+			cls();
+			continue ;
+		}
+		if (page != 1)
+			g_cfoc = 0;
 		if (page >= 2 && page <= 5 && g_dfocus && (k == 1000 || k == 1001 || k == 27))
 		{
 			if (k == 27 || (k == 1000 && g_dsel == 0))
@@ -1676,14 +2100,14 @@ void	tdf_screen_stats(void)
 		if (k == 1002 || k == 1003)
 			g_dfocus = 0;
 		if (k == 1003)
-			page = (page + 6) % 7;
+			page = (page + 7) % 8;
 		else if (k == 1002)
-			page = (page + 1) % 7;
+			page = (page + 1) % 8;
 		else if (k == 1000 && page == 6)
 			g_hsel--;
 		else if (k == 1001 && page == 6)
 			g_hsel++;
-		else if (k >= '1' && k <= '7')
+		else if (k >= '1' && k <= '8')
 			page = k - '1';
 		else if (key_quit(k) || k == 127 || k == 8 || k == '\r' || k == '\n')
 			break ;

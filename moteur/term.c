@@ -14,7 +14,7 @@
 #include "fous.h"
 
 #define SEQ_ENTER "\033[?1049h\033[?25l\033[?7l"
-#define SEQ_LEAVE "\033[0m\033[?7h\033[?25h\033[?1049l"
+#define SEQ_LEAVE "\033[?1000l\033[?1006l\033[0m\033[?7h\033[?25h\033[?1049l"
 
 static struct termios			g_old;
 static volatile sig_atomic_t	g_raw;
@@ -23,6 +23,8 @@ static size_t					g_len;
 static pid_t					g_child;
 static int						g_forked;
 static long						g_ctrlc_at;
+static int						g_clic_x;
+static int						g_clic_y;
 
 volatile sig_atomic_t			g_quit_requested;
 
@@ -814,6 +816,48 @@ static int	read_byte(int timeout_ms)
 	return (c);
 }
 
+static int	lire_souris(void)
+{
+	int	v[3];
+	int	i;
+	int	d;
+
+	v[0] = 0;
+	v[1] = 0;
+	v[2] = 0;
+	i = 0;
+	while ((d = read_byte(15)) >= 0 && d != 'M' && d != 'm')
+	{
+		if (d == ';' && i < 2)
+			i++;
+		else if (d >= '0' && d <= '9')
+			v[i] = v[i] * 10 + (d - '0');
+	}
+	if (d != 'M')
+		return (-1);
+	if (v[0] == 64)
+		return (1000);
+	if (v[0] == 65)
+		return (1001);
+	if (v[0] != 0)
+		return (-1);
+	g_clic_x = v[1] - 1;
+	g_clic_y = v[2] - 1;
+	return (2000);
+}
+
+void	tdf_clic(int *x, int *y)
+{
+	*x = g_clic_x;
+	*y = g_clic_y;
+}
+
+void	tdf_souris(int oui)
+{
+	out(oui ? "\033[?1000h\033[?1006h" : "\033[?1000l\033[?1006l");
+	flush();
+}
+
 int	key_read(int timeout_ms)
 {
 	int	c;
@@ -856,6 +900,8 @@ int	key_read(int timeout_ms)
 	if (d != '[' && d != 'O')
 		return (27);
 	d = read_byte(15);
+	if (d == '<')
+		return (lire_souris());
 	if (d == 'A')
 		return (1000);
 	if (d == 'B')

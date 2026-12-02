@@ -2649,3 +2649,183 @@ Time to Learn: 700 days at most for the Common Core, days saved move to the next
 !Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).	!Son tarihler|Time to Learn ile milestone'ların: aktarılan günler ve Extra Life, Stats'ta gösterilir (G-22…).
 Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).	Son tarihler|Time to Learn ile milestone'ların: aktarılan günler ve Extra Life, Stats'ta gösterilir (G-22…).
 Unsure about a skill? Better 'not acquired' than a wrong validation.	Bir yetkinlikten emin değil misin? Yanlış bir onaydansa «kazanılmadı» daha iyi.
+Story, animations, sanitizers, norminette, audit: everything is set in the menu (Settings › Settings, or Test options).	Hikâye, animasyonlar, sanitizer'lar, norminette, denetim: hepsi menüden ayarlanır (Ayarlar › Ayarlar veya Test seçenekleri).
+Animations are now set in the menu: Settings › Settings › Animations.	Animasyonlar artık menüden ayarlanır: Ayarlar › Ayarlar › Animasyonlar.
+The story is now turned off in the menu: Settings › Settings › Story and cutscenes.	Hikâye artık menüden kapatılır: Ayarlar › Ayarlar › Hikâye ve ara sahneler.
+cases	durum
+SEE EVERYTHING · the full detail of the last attempt	HEPSİNİ GÖR · son denemenin tüm ayrıntısı
+Grading mode: this is the graded student's attempt.	Değerlendirme modu: bu, değerlendirilen öğrencinin denemesi.
+Norminette, full output	Norminette, tam çıktı
+To copy into your grading feedback (no code)	Değerlendirme geri bildirimine kopyalanacaklar (kodsuz)
+What the module printed	Modülün yazdıkları
+Your environment	Ortamın
+Log	Günlük
+See everything	Hepsini gör
+This choice applies to every version of the tester. You can change it anytime in Settings › Settings › Story and cutscenes.	Bu seçim test aracının tüm sürümleri için geçerli. İstediğin zaman Ayarlar › Ayarlar › Hikâye ve ara sahneler'den değiştirebilirsin.
+no tester yet	test aracı yok
+ready · intra ✓	hazır · intra ✓
+mock passed	deneme geçti
+to prepare	hazırlanacak
+validated (intra)	onaylandı (intra)
+ready to submit	teslime hazır
+not tested yet	henüz test edilmedi
+old test OK	eski test OK
+to check again	yeniden kontrol
+tests OK	testler OK
+in progress	devam ediyor
+Run 'Test my project' again until zero failures.	Sıfır hata olana kadar «Projemi test et»i yeniden çalıştır.
+Your code changed since the test: run 'Test my project' again.	Kodun testten sonra değişti: «Projemi test et»i yeniden çalıştır.
+Fix the submission: 'Review the last attempt' shows what is wrong.	Teslimi düzelt: «Son denemeyi gözden geçir» neyin yanlış olduğunu gösterir.
+Submission not checked: tick the audit in the test options, then run again.	Teslim kontrol edilmedi: test seçeneklerinde denetimi işaretle, sonra yeniden çalıştır.
+Fix the norminette errors, then run again.	Norminette hatalarını düzelt, sonra yeniden çalıştır.
+Norminette not found: Settings › Install the norminette.	Norminette bulunamadı: Ayarlar › Norminette'i kur.
+This folder is not a git repository: the moulinette will see nothing.	Bu klasör bir git deposu değil: moulinette hiçbir şey görmez.
+Some files are not committed: git add, git commit, then git push.	Bazı dosyalar commit edilmedi: git add, git commit, sonra git push.
+Your last commit is not pushed: git push.	Son commit'in gönderilmedi: git push.
+Cannot compare your code with the tested one.	Kodun test edilenle karşılaştırılamıyor.
+All ready. After the moulinette, Enter: 'validated on the intra'.	Her şey hazır. Moulinette'ten sonra Enter: «intra'da onaylandı».
+PROOFS · %s	KANITLAR · %s
+No testeur des fous for this project yet. It will come as the tester's creators move forward.	Bu proje için henüz testeur des fous yok. Yapımcıları ilerledikçe gelecek.
+Mock exam passed (100/100, no help)	Deneme sınavı geçildi (100/100, yardımsız)
+Validated on the intra (Enter)	Intra'da onaylandı (Enter)
+In the tester: menu › C exam › 3-hour mock exam. Pass the 4 levels with no help: same format as the milestone 2 exam. Then sign up for the real exam on the intra (on Friday) and declare it here with Enter.	Test aracında: menü › C sınavı › 3 saatlik deneme sınavı. 4 seviyeyi yardımsız geç: milestone 2 sınavıyla aynı biçim. Sonra intra'da gerçek sınava kaydol (cuma günü) ve burada Enter ile bildir.
+Tests OK before 3.6. Run 'Test my project' again to record the proofs (submission, norminette, git, fingerprint).	3.6'dan önce testler OK. Kanıtları kaydetmek için «Projemi test et»i yeniden çalıştır (teslim, norminette, git, parmak izi).
+Not tested yet: run 'Test my project' on your folder.	Henüz test edilmedi: klasörün için «Projemi test et»i çalıştır.
+Full tests, zero failure	Tam testler, sıfır hata
+Submission not checked	Teslim kontrol edilmedi
+Submission matches the subject	Teslim konuya uygun
+Norminette missing	Norminette yok
+Committed and pushed (%s)	Commit edildi ve gönderildi (%s)
+Committed, not pushed	Commit edildi, gönderilmedi
+Files not committed	Commit edilmemiş dosyalar
+Not a git repository	Git deposu değil
+Code changed since the test	Kod testten sonra değişti
+Same code as the tested one	Test edilenle aynı kod
+Tested on %02d/%02d at %02d:%02d	%02d/%02d tarihinde %02d:%02d'de test edildi
+Then the list of proofs shows here.	Sonra kanıt listesi burada görünür.
+not tested	test edilmedi
+in progress or to check	devam ediyor ya da kontrol
+intra only	yalnızca intra
+Remove|It is no longer marked validated on the intra.	Kaldır|Artık intra'da onaylandı olarak işaretli değil.
+Yes, validated on the intra|The moulinette and the gradings validated it.	Evet, intra'da onaylandı|Moulinette ve değerlendirmeler onayladı.
+Cancel|	İptal|
+Only the intra counts: the tester cannot check it, you declare it.	Yalnızca intra geçerli: test aracı bunu kontrol edemez, sen bildirirsin.
+Common Core · 8 milestones · ends %.2s/%.2s/%.4s · %d/3 projects ready	Common Core · 8 milestone · bitiş %.2s/%.2s/%.4s · %d/3 proje hazır
+MILESTONE %d · %.2s/%.2s/%.4s	MILESTONE %d · %.2s/%.2s/%.4s
+ · D-%ld	 · G-%ld
+ · past	 · geçti
+projects pending the new LMS (12/7)	projeler yeni LMS'i bekliyor (7/12)
+Projects pending the new LMS.	Projeler yeni LMS'i bekliyor.
+At least one of the two, both are possible.	İkisinden en az biri, ikisi de olabilir.
+The exam is part of the milestone: pick 'Exam' to prepare for it in the tester.	Sınav milestone'un parçası: test aracında hazırlanmak için «Exam»ı seç.
+Exam: to pass on the intra. The tester has no mock exam for it yet.	Sınav: intra'da geçilecek. Test aracında bunun için henüz deneme sınavı yok.
+No exam in this milestone.	Bu milestone'da sınav yok.
+Exam: pending the new LMS.	Sınav: yeni LMS bekleniyor.
+◀ ▶ milestone   ▲ ▼ project   Enter: validated on the intra   b: badges   Esc: back	◀ ▶ milestone   ▲ ▼ proje   Enter: intra'da onaylandı   b: rozetler   Esc: geri
+!Badges and 42 Next holygraph|The 8 milestones, each project's proofs and what is missing to submit it.	!Rozetler ve 42 Next holygraph|8 milestone, her projenin kanıtları ve teslim için eksikler.
+Badges and 42 Next holygraph|The 8 milestones, each project's proofs and what is missing to submit it.	Rozetler ve 42 Next holygraph|8 milestone, her projenin kanıtları ve teslim için eksikler.
+ · %ld min	 · %ld dk
+Milestone 3 · push_swap	Milestone 3 · push_swap
+Milestone 4 · Python	Milestone 4 · Python
+Milestone 5	Milestone 5
+Milestone 6	Milestone 6
+Milestone 7 · Treenity or Agent Smith	Milestone 7 · Treenity ya da Agent Smith
+Milestone 8 · ft_resume and ft_transcendence	Milestone 8 · ft_resume ve ft_transcendence
+End of the Common Core	Common Core'un sonu
+SUCCESS (all projects)	BAŞARI (tüm projeler)
+SUCCESS · Libft	BAŞARI · Libft
+SUCCESS · ft_printf	BAŞARI · ft_printf
+SUCCESS · get_next_line	BAŞARI · get_next_line
+FAILURES FOUND	BULUNAN HATALAR
+PACE AGAINST THE DEADLINE	SON TARİHE GÖRE HIZ
+ATTEMPT DURATION	DENEME SÜRESİ
+week of %02d/%02d	%02d/%02d haftası
+%s · %d %% passed · %d attempt(s)	%s · %d %% geçti · %d deneme
+several projects	birkaç proje
+%ld XP · level %d	%ld XP · seviye %d
+%d attempt(s)	%d deneme
+%d exercise(s) passed in total	toplam %d alıştırma geçildi
+%d failure(s) found over %d attempt(s)	%d denemede %d hata
+%d %% done · %d %% of the time gone · %s	%d %% tamam · zamanın %d %%'i geçti · %s
+ahead	önde
+behind	geride
+%d s on average · %d attempt(s)	ortalama %d sn · %d deneme
+Recorded from 3.6.0 on: run a test.	3.6.0'dan itibaren kaydedilir: bir test çalıştır.
+No data yet: run some tests.	Henüz veri yok: birkaç test çalıştır.
+CHARTS %d/3 · %s (t to change) · %s	GRAFİKLER %d/3 · %s (değiştirmek için t) · %s
+◀ ▶ point · ▲ ▼ chart · Esc: leave	◀ ▶ nokta · ▲ ▼ grafik · Esc: çık
+▲ ▼ other charts · Enter: explore	▲ ▼ diğer grafikler · Enter: keşfet
+Characters	Karakterler
+test and convert a character (is*, toupper, tolower)	bir karakteri test et ve dönüştür (is*, toupper, tolower)
+Strings	Diziler
+walk, copy, search and cut strings	dizileri gez, kopyala, ara ve böl
+Memory	Bellek
+handle raw bytes, overlap included	ham baytları işle, çakışma dahil
+Allocation	Bellek ayırma
+malloc, exact sizes, free on failure	malloc, tam boyutlar, hata olursa serbest bırak
+Conversions	Dönüşümler
+numbers and text both ways (atoi, itoa)	sayılar ve metin iki yönde (atoi, itoa)
+File descriptors	Dosya tanımlayıcıları
+write to an fd with write (put*_fd)	write ile bir fd'ye yaz (put*_fd)
+Linked lists	Bağlı listeler
+create, walk and free nodes	düğüm oluştur, gez ve serbest bırak
+Variadic functions	Değişken argümanlı fonksiyonlar
+va_list and the ft_printf conversions	va_list ve ft_printf dönüşümleri
+Reading and buffers	Okuma ve tamponlar
+read, static variable, BUFFER_SIZE (get_next_line)	read, statik değişken, BUFFER_SIZE (get_next_line)
+Submission and Makefile	Teslim ve Makefile
+clean submission and norminette, per project	proje başına temiz teslim ve norminette
+SKILLS	YETKİNLİKLER
+What your passed tests show, skill by skill.	Geçtiğin testlerin gösterdikleri, yetkinlik yetkinlik.
+Skills	Yetkinlikler
+◀ ▶ pick a point   ▲ ▼ pick a chart   t: axis   Esc: leave	◀ ▶ nokta seç   ▲ ▼ grafik seç   t: eksen   Esc: çık
+memmove and overlap	memmove ve çakışma
+Frees in split	split'te serbest bırakma
+lstclear without leaks	sızıntısız lstclear
+va_start, va_arg, va_end	va_start, va_arg, va_end
+%p and the NULL case	%p ve NULL durumu
+Return value	Dönüş değeri
+Role of the static	Statik değişkenin rolü
+BUFFER_SIZE 1 and huge	BUFFER_SIZE 1 ve çok büyük
+Reading standard input	Standart girdiden okuma
+The student's explanations	Öğrencinin açıklamaları
+Edge cases discussed	Uç durumlar konuşuldu
+Choices justified	Seçimler gerekçelendi
+Written feedback on the intra	Intra'da yazılı geri bildirim
+Folder picked	Klasör seçildi
+All the project tests	Projenin tüm testleri
+At least one single test	En az bir tekil test
+See everything opened	«Hepsini gör» açıldı
+SCROLL %s	PARŞÖMEN %s
+grading · %ld min	değerlendirme · %ld dk
+To tick by hand:	Elle işaretlenecek:
+Enter: tick or untick.	Enter: işaretle ya da kaldır.
+GRADING SCROLL	DEĞERLENDİRME PARŞÖMENİ
+The tester cannot see these points: you tick them. The list is the tester's, not 42's grading sheet.	Test aracı bu noktaları göremez: sen işaretlersin. Liste test aracına ait, 42'nin değerlendirme formu değil.
+Grading scroll|Tick by hand what the tester cannot see: the project points and your written feedback.	Değerlendirme parşömeni|Test aracının göremediklerini elle işaretle: proje noktaları ve yazılı geri bildirimin.
+See everything|Every test of the graded student in detail, the norminette, the build, and what failed to copy into your grading feedback.	Hepsini gör|Değerlendirilen öğrencinin her testi ayrıntılı, norminette, derleme ve geri bildirime kopyalanacak hatalar.
+See everything|The full detail of your last attempt: every test line by line, the norminette, the build, your environment and the log.	Hepsini gör|Son denemenin tüm ayrıntısı: her test satır satır, norminette, derleme, ortamın ve günlük.
+42 Next Global	42 Next Global
+opening the browser…	tarayıcı açılıyor…
+click to open	açmak için tıkla
+The moulinette judges code,	Moulinette kodu yargılar,
+never the person.	asla kişiyi.
+• Holygraph in 8 milestones, with the proofs of each project (Stats › Badges and holygraph).	• 8 milestone'lu holygraph, her projenin kanıtlarıyla (İstatistikler › Rozetler ve holygraph).
+• Milestone 2 exam: the mock exam passed at 100/100 with no help ticks the proof.	• Milestone 2 sınavı: yardımsız 100/100 geçilen deneme sınavı kanıtı işaretler.
+• 'See everything': the full detail of the last attempt.	• «Hepsini gör»: son denemenin tüm ayrıntısı.
+• Grading mode: a scroll to tick per project and a timer.	• Değerlendirme modu: proje başına işaretlenecek parşömen ve kronometre.
+• Redone charts (key t for the axis) and a Skills page.	• Yenilenen grafikler (eksen için t tuşu) ve Yetkinlikler sayfası.
+• Personalisation previews, clickable Discord link, duplicate options removed.	• Kişiselleştirme önizlemeleri, tıklanabilir Discord bağlantısı, yinelenen seçenekler kaldırıldı.
+Join the Discord server, the link is also at the bottom of the main menu:	Discord sunucusuna gel, bağlantı ana menünün altında da var:
+This update follows the new 42 Next: the 8 milestones, Time to Learn and the exams tied to milestones.\n\nInside:\n• a holygraph in 8 milestones, with the proofs of each project\n• the mock exam to prepare the milestone 2 exam\n• 'See everything': the full detail of every test\n• the grading scroll and its timer\n• redone charts and your skills\n• Personalisation previews and the Discord link in the menu\n\n◀ ▶ to turn the pages.	Bu güncelleme yeni 42 Next'i izliyor: 8 milestone, Time to Learn ve milestone'lara bağlı sınavlar.\n\nİçerik:\n• her projenin kanıtlarıyla 8 milestone'lu holygraph\n• milestone 2 sınavına hazırlanmak için deneme sınavı\n• «Hepsini gör»: her testin tüm ayrıntısı\n• değerlendirme parşömeni ve kronometresi\n• yenilenen grafikler ve yetkinliklerin\n• Kişiselleştirme önizlemeleri ve menüde Discord bağlantısı\n\nSayfaları çevirmek için ◀ ▶.
+The holygraph in 8 milestones	8 milestone'lu holygraph
+Stats › Badges and holygraph: a path M1 → M8 with the dates of your intake (D-x).\n\nFor each project, the list of its proofs: full tests, submission, norminette, pushed commit, same code as the tested one. Green: ready to submit. Orange: something is missing, the tester tells you what.\n\nIf your code changes after the test, it turns orange again, 'to check again'.\n\nEnter on a project: declare it validated on the intra.	İstatistikler › Rozetler ve holygraph: dönemine ait tarihlerle M1 → M8 yolu (G-x).\n\nHer proje için kanıt listesi: tam testler, teslim, norminette, gönderilmiş commit, test edilenle aynı kod. Yeşil: teslime hazır. Turuncu: bir şey eksik, test aracı ne olduğunu söyler.\n\nKodun testten sonra değişirse yeniden turuncu olur, «yeniden kontrol».\n\nBir projede Enter: intra'da onaylandı olarak bildir.
+The milestone 2 exam	Milestone 2 sınavı
+Since 42 Next, a milestone is validated with its projects and its exam.\n\nIn the holygraph, milestone 2 now has an 'Exam' line. To prepare: menu › C exam › 3-hour mock exam. Pass the 4 levels with no help (100/100): the proof ticks itself.\n\nThen take the real exam on the intra and declare it with Enter.	42 Next'ten beri bir milestone projeleri ve sınavıyla onaylanır.\n\nHolygraph'ta milestone 2'nin artık bir «Exam» satırı var. Hazırlanmak için: menü › C sınavı › 3 saatlik deneme sınavı. 4 seviyeyi yardımsız geç (100/100): kanıt kendiliğinden işaretlenir.\n\nSonra gerçek sınavı intra'da geç ve Enter ile bildir.
+A new menu entry, under 'Review the last attempt'.\n\nIt shows everything: every test line by line, the full norminette output, what the module printed, your environment and the session log.\n\nIn grading mode, it adds what failed, without code, to copy into your grading feedback.	«Son denemeyi gözden geçir»in altında yeni bir menü girişi.\n\nHer şeyi gösterir: her test satır satır, norminette'in tam çıktısı, modülün yazdıkları, ortamın ve oturum günlüğü.\n\nDeğerlendirme modunda, geri bildirimine kopyalaman için hataları kodsuz ekler.
+The grading scroll	Değerlendirme parşömeni
+In grading mode, a scroll replaces the knight on the left of the menu.\n\nWhat the tester sees ticks itself: folder picked, submission checks, all the tests, a single test, See everything.\n\nThe rest is ticked by hand, with points specific to the graded project (memmove for Libft, va_arg for ft_printf, the static for get_next_line) and your written feedback.\n\nA discreet timer in the title counts the grading time.	Değerlendirme modunda menünün solundaki şövalyenin yerini bir parşömen alır.\n\nTest aracının gördükleri kendiliğinden işaretlenir: seçilen klasör, teslim kontrolleri, tüm testler, tekil bir test, Hepsini gör.\n\nGerisi elle işaretlenir; değerlendirilen projeye özel noktalarla (Libft için memmove, ft_printf için va_arg, get_next_line için statik değişken) ve yazılı geri bildirimin.\n\nBaşlıktaki sade bir kronometre değerlendirme süresini sayar.
+Charts and skills	Grafikler ve yetkinlikler
+Stats › Charts: 3 pages of charts (▲ ▼), including success per project, failures found, your pace against the deadline and the duration of your attempts.\n\nt changes the axis: per attempt, per day or per week. Enter to explore: ◀ ▶ picks a point and shows its detail.\n\nStats › Skills: characters, strings, memory, allocation, linked lists, variadic functions… what your passed tests show.	İstatistikler › Grafikler: 3 sayfa grafik (▲ ▼); proje başına başarı, bulunan hatalar, son tarihe göre hızın ve denemelerinin süresi dahil.\n\nt ekseni değiştirir: deneme, gün ya da hafta başına. Keşfetmek için Enter: ◀ ▶ bir nokta seçer ve ayrıntısını gösterir.\n\nİstatistikler › Yetkinlikler: karakterler, diziler, bellek, bellek ayırma, bağlı listeler, değişken argümanlı fonksiyonlar… geçtiğin testlerin gösterdikleri.
+Simpler and clearer	Daha basit ve daha net
+• Personalisation: every item really shows before you buy it (title, fool, bubbles, cursor).\n• The Discord link is at the bottom of the main menu: one click opens it, no Ctrl.\n• Deadlines: the 8 milestones of the November intake are already filled in.\n• Duplicate command-line options (--no-lore, -a, --anim…) are removed: everything is set in the menu.	• Kişiselleştirme: her nesne satın almadan önce gerçekten görünür (başlık, soytarı, baloncuklar, imleç).\n• Discord bağlantısı ana menünün altında: tek tıklama açar, Ctrl gerekmez.\n• Son tarihler: kasım dönemine ait 8 milestone zaten dolu.\n• Yinelenen komut satırı seçenekleri (--no-lore, -a, --anim…) kaldırıldı: her şey menüden ayarlanır.

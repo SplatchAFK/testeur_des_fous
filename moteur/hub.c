@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -105,6 +106,20 @@ void	badges_update(int quiet)
 		}
 }
 #endif
+
+void	tdf_ouvrir_lien(const char *url)
+{
+	char	cmd[900];
+
+	if (strchr(url, '\'') || strchr(url, '"'))
+		return ;
+	snprintf(cmd, sizeof(cmd), "sh -c 'u=\"$1\"; if command -v wslview >/dev/null 2>&1; then wslview \"$u\"; "
+		"elif grep -qi microsoft /proc/version 2>/dev/null && command -v cmd.exe >/dev/null 2>&1; then cmd.exe /c start \"\" \"$u\"; "
+		"elif [ \"$(uname)\" = Darwin ]; then open \"$u\"; elif command -v xdg-open >/dev/null 2>&1; then xdg-open \"$u\"; fi' sh '%s' "
+		"</dev/null >/dev/null 2>&1 &", url);
+	if (system(cmd) == -1)
+		return ;
+}
 
 void	discord_card(int x, int y)
 {
@@ -223,9 +238,9 @@ void	lore_setup(void)
 				"No: straight to the point, no cutscenes"));
 		bgc(theme()->bg);
 		text_wrap(x, 15, 19, 70, theme()->dim, L("Ce choix vaut pour toutes les versions du testeur des fous. "
-				"Tu peux le changer quand tu veux dans Paramètres. Pour les tests seuls, sans histoire : "
-				"bash run.sh --no-lore.", "This choice applies to every version of the tester. You can change "
-				"it anytime in Settings. For tests only, no story: bash run.sh --no-lore."));
+				"Tu peux le changer quand tu veux dans Paramètres › Réglages › Histoire et cinématiques.",
+				"This choice applies to every version of the tester. You can change "
+				"it anytime in Settings › Settings › Story and cutscenes."));
 		foot_line(x, L("▲ ▼ choisir   Entrée : valider", "▲ ▼ pick   Enter: confirm"));
 		flush();
 		k = key_dir(key_read(80));
@@ -241,37 +256,6 @@ void	lore_setup(void)
 	g_save.cfg.lore = sel ? 2 : 1;
 	save_write();
 	cls();
-}
-
-typedef struct s_holy
-{
-	const char	*name;
-	const char	*proj[14];
-}	t_holy;
-
-static const t_holy	g_holy[7] = {
-	{"Programming Fundamentals", {"Libft", "Printf", "Get_next_line", "Push_swap",
-		"Exam · Programming Fundamentals", NULL}},
-	{"Systems and Networks Administration", {"Born2beroot", "Net_practice", "Inception",
-		"Exam · Basic Python Algorithms", NULL}},
-	{"Python", {"Growing code", "Codecultivation", "Garden guardian", "Data quest",
-		"Data archivist", "Code nexus", "The codex", "Datadeck", "The matrix", "Cosmic data",
-		"Funcmage", "A_maze_ing", "Pacman", "Exam · Medium Python Algorithms"}},
-	{"Algorithmics", {"Push_swap", "Fly in", "Exam · Challenging Python Algorithms", NULL}},
-	{"Artificial Intelligence", {"Call_me_maybe", "Rag against the machine", "Agent Smith", NULL}},
-	{"System and Network Programming", {"Codexion", "The answer protocol",
-		"Exam · In-depth Python Algorithms", NULL}},
-	{"Web Programming", {"ft_transcendance", NULL}},
-};
-
-static int	holy_count(int m)
-{
-	int	n;
-
-	n = 0;
-	while (n < 14 && g_holy[m].proj[n])
-		n++;
-	return (n);
 }
 
 #ifndef TDF_PRINTF
@@ -363,37 +347,6 @@ void	tdf_veteran(void)
 	save_write();
 }
 
-static int	holy_state(const char *p, char *why, size_t n)
-{
-	int	k;
-
-	if ((!strcmp(p, "Libft") && tdf_stats_valide("libft")) || (!strcmp(p, "Printf") && tdf_stats_valide("printf"))
-		|| (!strcmp(p, "Get_next_line") && tdf_stats_valide("gnl")))
-		return (snprintf(why, n, "%s", L("Validé : un passage sans aucun échec est enregistré, c'est acquis pour toujours.",
-					"Validated: a run with no failure is recorded, it stays validated for good.")), 2);
-	if (!strcmp(p, "Get_next_line"))
-		return (snprintf(why, n, "%s", L("Ce qui te manque : un passage sans aucun échec avec « Tester mon projet » sur ton get_next_line.",
-					"What you still need: a run with no failure with 'Test my project' on your get_next_line.")), 0);
-	if (!strncmp(p, "Exam", 4) && !strcmp(p, "Exam · Programming Fundamentals"))
-		return (snprintf(why, n, "%s", L("Entraîne-toi dans l'examshell des fous : Exam en C, depuis le menu.",
-					"Train in the Examshell des fous: C exam, from the menu.")), 0);
-	k = game_holy(p, why, n);
-	if (k >= 0)
-		return (k);
-	snprintf(why, n, "%s", L("Pas encore de testeur des fous pour ce projet.",
-			"No testeur des fous for this project yet."));
-	return (0);
-}
-
-static t_rgb	holy_col(int st)
-{
-	if (st == 2)
-		return (rgb(80, 230, 140));
-	if (st == 1)
-		return (rgb(255, 200, 70));
-	return (rgb(110, 116, 140));
-}
-
 static void	badge_wall(void)
 {
 	char	tmp[200];
@@ -423,87 +376,545 @@ static void	badge_wall(void)
 	cls();
 }
 
+typedef struct s_jalon
+{
+	const char	*proj[3];
+	const char	*mod[3];
+	int			exam;
+	int			attente;
+	int			choix;
+}	t_jalon;
+
+typedef struct s_preuve
+{
+	int		ok;
+	int		legacy;
+	long	t;
+	long	emp;
+	int		tests;
+	int		rendu;
+	int		norme;
+	int		git;
+	int		meme;
+	int		intra;
+	char	commit[16];
+	char	dir[512];
+}	t_preuve;
+
+static const t_jalon	g_jal[8] = {
+	{{"Libft", NULL, NULL}, {"libft", NULL, NULL}, 0, 0, 0},
+	{{"ft_printf", "get_next_line", "Exam"}, {"printf", "gnl", "exam"}, 1, 0, 0},
+	{{"push_swap", NULL, NULL}, {NULL, NULL, NULL}, 0, 1, 0},
+	{{"Python", NULL, NULL}, {NULL, NULL, NULL}, 2, 1, 0},
+	{{NULL, NULL, NULL}, {NULL, NULL, NULL}, 2, 1, 0},
+	{{"Rag against the machine", NULL, NULL}, {NULL, NULL, NULL}, 1, 1, 0},
+	{{"Treenity", "Agent Smith", NULL}, {NULL, NULL, NULL}, 2, 0, 1},
+	{{"ft_resume", "ft_transcendence", NULL}, {NULL, NULL, NULL}, 2, 0, 0},
+};
+
+static const char	*g_jdef[9] = {"2026-12-12", "2027-01-21", "2027-02-28", "2027-06-14", "2027-10-18",
+	"2028-02-07", "2028-07-10", "2028-10-02", "2028-11-01"};
+
+static t_preuve		g_pv[4];
+
+static t_rgb	holy_vert(void)
+{
+	return (tdf_daltonien() ? rgb(90, 170, 255) : rgb(80, 230, 140));
+}
+
+static t_rgb	holy_orange(void)
+{
+	return (rgb(255, 165, 70));
+}
+
+static int	mod_idx(const char *m)
+{
+	if (!m)
+		return (-1);
+	if (!strcmp(m, "libft"))
+		return (0);
+	if (!strcmp(m, "printf"))
+		return (1);
+	if (!strcmp(m, "gnl"))
+		return (2);
+	if (!strcmp(m, "exam"))
+		return (3);
+	return (-1);
+}
+
+static long	holy_empreinte(const char *dir)
+{
+	char		cmd[1400];
+	char		buf[64];
+	const char	*r;
+	FILE		*o;
+	long		v;
+
+	r = getenv("TDF_RACINE");
+	if (!r || strchr(dir, '\'') || strchr(r, '\''))
+		return (-1);
+	snprintf(cmd, sizeof(cmd), "bash -c '. \"$0\"; tdf_empreinte \"$1\"' '%s/moteur/preuves.sh' '%s' 2>/dev/null", r, dir);
+	o = popen(cmd, "r");
+	if (!o)
+		return (-1);
+	v = -1;
+	if (fgets(buf, sizeof(buf), o) && buf[0] >= '0' && buf[0] <= '9')
+		v = atol(buf);
+	pclose(o);
+	return (v);
+}
+
+static void	holy_charger(void)
+{
+	static const char	*noms[4] = {"libft", "printf", "gnl", "examblanc"};
+	char				p[700];
+	char				l[1400];
+	char				*f[12];
+	char				*c;
+	FILE				*fp;
+	long				t;
+	int					n;
+	int					k;
+
+	memset(g_pv, 0, sizeof(g_pv));
+	snprintf(p, sizeof(p), "%s/preuves.txt", g_savedir);
+	fp = fopen(p, "r");
+	while (fp && fgets(l, sizeof(l), fp))
+	{
+		l[strcspn(l, "\r\n")] = '\0';
+		n = 0;
+		f[n++] = l;
+		while (n < 12 && (c = strchr(f[n - 1], '\t')))
+		{
+			*c = '\0';
+			f[n++] = c + 1;
+		}
+		k = n >= 9 ? mod_idx(f[0]) : -1;
+		if (k < 0 || k > 2)
+			continue ;
+		t = atol(f[2]);
+		if (g_pv[k].ok && t < g_pv[k].t)
+			continue ;
+		g_pv[k].ok = 1;
+		g_pv[k].t = t;
+		snprintf(g_pv[k].dir, sizeof(g_pv[k].dir), "%s", f[1]);
+		g_pv[k].emp = atol(f[3]);
+		g_pv[k].tests = atoi(f[4]);
+		g_pv[k].rendu = atoi(f[5]);
+		g_pv[k].norme = atoi(f[6]);
+		g_pv[k].git = atoi(f[7]);
+		snprintf(g_pv[k].commit, sizeof(g_pv[k].commit), "%s", f[8]);
+	}
+	if (fp)
+		fclose(fp);
+	snprintf(p, sizeof(p), "%s/intra.txt", g_savedir);
+	fp = fopen(p, "r");
+	while (fp && fgets(l, sizeof(l), fp))
+	{
+		l[strcspn(l, "\t\r\n")] = '\0';
+		if ((k = mod_idx(l)) >= 0)
+			g_pv[k].intra = 1;
+	}
+	if (fp)
+		fclose(fp);
+	for (k = 0; k < 4; k++)
+	{
+		if (g_pv[k].ok)
+		{
+			t = holy_empreinte(g_pv[k].dir);
+			g_pv[k].meme = t < 0 ? 2 : t == g_pv[k].emp;
+		}
+		else
+			g_pv[k].legacy = tdf_stats_valide(noms[k]);
+	}
+}
+
+static void	holy_intra(int k, int oui)
+{
+	static const char	*noms[4] = {"libft", "printf", "gnl", "exam"};
+	char				p[700];
+	char				l[200];
+	char				out[2000];
+	size_t				n;
+	FILE				*f;
+
+	snprintf(p, sizeof(p), "%s/intra.txt", g_savedir);
+	n = 0;
+	out[0] = '\0';
+	f = fopen(p, "r");
+	while (f && fgets(l, sizeof(l), f))
+		if (strncmp(l, noms[k], strlen(noms[k])) || l[strlen(noms[k])] != '\t')
+			if (n + strlen(l) < sizeof(out) - 1)
+				n += snprintf(out + n, sizeof(out) - n, "%s", l);
+	if (f)
+		fclose(f);
+	if (oui)
+		snprintf(out + n, sizeof(out) - n, "%s\t%ld\n", noms[k], (long)time(NULL));
+	f = fopen(p, "w");
+	if (!f)
+		return ;
+	fputs(out, f);
+	fclose(f);
+}
+
+static int	holy_etat(int k)
+{
+	t_preuve	*v;
+
+	if (k < 0)
+		return (-1);
+	v = &g_pv[k];
+	if (k == 3 && v->legacy)
+		return (3);
+	if (k != 3 && v->ok && v->tests && v->rendu == 1 && v->norme == 1 && v->git == 3 && v->meme == 1)
+		return (3);
+	if (v->intra)
+		return (4);
+	if (k == 3)
+		return (0);
+	if (!v->ok)
+		return (v->legacy ? 2 : 0);
+	return (2);
+}
+
+static const char	*holy_libelle(int k)
+{
+	int	s;
+
+	s = holy_etat(k);
+	if (s < 0)
+		return (L("sans testeur", "no tester yet"));
+	if (s == 3 && g_pv[k].intra)
+		return (L("prêt · intra ✓", "ready · intra ✓"));
+	if (k == 3 && s < 4)
+		return (s == 3 ? L("blanc réussi", "mock passed") : L("à préparer", "to prepare"));
+	if (s == 4)
+		return (L("validé (intra)", "validated (intra)"));
+	if (s == 3)
+		return (L("prêt à rendre", "ready to submit"));
+	if (s == 0)
+		return (L("pas encore testé", "not tested yet"));
+	if (!g_pv[k].ok)
+		return (L("ancien test OK", "old test OK"));
+	if (g_pv[k].meme == 0)
+		return (L("à revérifier", "to check again"));
+	return (g_pv[k].tests ? L("tests OK", "tests OK") : L("en cours", "in progress"));
+}
+
+static int	jalon_etat(int j)
+{
+	int	i;
+	int	s;
+	int	r;
+
+	r = g_jal[j].choix ? -1 : 99;
+	for (i = 0; i < 3 && g_jal[j].proj[i]; i++)
+	{
+		s = holy_etat(mod_idx(g_jal[j].mod[i]));
+		if (s < 0)
+			s = 0;
+		if (g_jal[j].choix ? s > r : s < r)
+			r = s;
+	}
+	return (r < 0 || r == 99 ? 0 : r);
+}
+
+static t_rgb	holy_col(int st)
+{
+	if (st == 4)
+		return (tdf_daltonien() ? rgb(200, 140, 255) : rgb(90, 170, 255));
+	if (st == 3)
+		return (holy_vert());
+	if (st == 2)
+		return (holy_orange());
+	return (rgb(110, 116, 140));
+}
+
+static void	holy_dates(char d[9][12], long *jr)
+{
+	t_ech	e[12];
+	char	pre[24];
+	int		n;
+	int		i;
+	int		k;
+
+	n = tdf_echeances(e, 12);
+	for (k = 0; k < 9; k++)
+	{
+		snprintf(d[k], 12, "%s", g_jdef[k]);
+		jr[k] = -100000;
+		snprintf(pre, sizeof(pre), "Milestone %d", k + 1);
+		for (i = 0; i < n; i++)
+			if (k < 8 ? (!strncmp(e[i].nom, pre, strlen(pre)) && !isdigit((unsigned char)e[i].nom[strlen(pre)]))
+				: (!strncmp(e[i].nom, "Fin", 3) || !strncmp(e[i].nom, "End", 3)))
+			{
+				snprintf(d[k], 12, "%s", e[i].date);
+				jr[k] = e[i].jours;
+				break ;
+			}
+	}
+}
+
+static int	holy_np(int j)
+{
+	int	n;
+
+	n = 0;
+	while (n < 3 && g_jal[j].proj[n])
+		n++;
+	return (n);
+}
+
+static int	holy_preuve(int x, int y, int ok, const char *txt)
+{
+	t_rgb	c;
+
+	c = ok == 1 ? holy_vert() : (ok == 0 ? holy_orange() : theme()->dim);
+	at(x, y);
+	fg(c);
+	outf("%s ", ok == 1 ? "✓" : (ok == 0 ? "✗" : "·"));
+	text_clip(x + 2, y, ok == 1 ? theme()->text : c, txt, 36);
+	return (y + 1);
+}
+
+static const char	*holy_manque(t_preuve *v)
+{
+	if (!v->tests)
+		return (L("Relance « Tester mon projet » jusqu'à zéro échec.", "Run 'Test my project' again until zero failures."));
+	if (v->meme == 0)
+		return (L("Ton code a changé depuis le test : relance « Tester mon projet ».", "Your code changed since the test: run 'Test my project' again."));
+	if (v->rendu == 0)
+		return (L("Corrige le rendu : « Revoir la dernière tentative » montre ce qui cloche.", "Fix the submission: 'Review the last attempt' shows what is wrong."));
+	if (v->rendu == 2)
+		return (L("Rendu pas vérifié : coche l'audit dans les options du test, puis relance.", "Submission not checked: tick the audit in the test options, then run again."));
+	if (v->norme == 0)
+		return (L("Corrige les erreurs de norminette, puis relance.", "Fix the norminette errors, then run again."));
+	if (v->norme == 2)
+		return (L("Norminette introuvable : Paramètres › Installer la norminette.", "Norminette not found: Settings › Install the norminette."));
+	if (v->git == 0)
+		return (L("Ce dossier n'est pas un dépôt git : la moulinette ne verra rien.", "This folder is not a git repository: the moulinette will see nothing."));
+	if (v->git == 1)
+		return (L("Des fichiers ne sont pas commités : git add, git commit, puis git push.", "Some files are not committed: git add, git commit, then git push."));
+	if (v->git == 2)
+		return (L("Ton dernier commit n'est pas poussé : git push.", "Your last commit is not pushed: git push."));
+	if (v->meme == 2)
+		return (L("Impossible de comparer ton code avec celui du test.", "Cannot compare your code with the tested one."));
+	return (L("Tout est prêt. Après la moulinette, Entrée : « validé sur l'intra ».", "All ready. After the moulinette, Enter: 'validated on the intra'."));
+}
+
+static void	holy_panneau(int x, int y, int j, int p)
+{
+	char		tmp[400];
+	t_preuve	*v;
+	struct tm	*tm;
+	time_t		tt;
+	int			k;
+
+	if (p >= holy_np(j))
+		return ;
+	k = mod_idx(g_jal[j].mod[p]);
+	snprintf(tmp, sizeof(tmp), L("PREUVES · %s", "PROOFS · %s"), g_jal[j].proj[p]);
+	text_clip(x, y++, theme()->accent2, tmp, 38);
+	if (k < 0)
+	{
+		text_wrap(x, y, y + 5, 38, theme()->dim, L("Pas encore de testeur des fous pour ce projet. Il arrivera avec l'avancée des créateurs du testeur.",
+				"No testeur des fous for this project yet. It will come as the tester's creators move forward."));
+		return ;
+	}
+	v = &g_pv[k];
+	if (k == 3)
+	{
+		y = holy_preuve(x, y, v->legacy ? 1 : 2, L("Examen blanc réussi (100/100, sans aide)", "Mock exam passed (100/100, no help)"));
+		y = holy_preuve(x, y, v->intra ? 1 : 2, L("Validé sur l'intra (Entrée)", "Validated on the intra (Enter)"));
+		text_wrap(x, y + 1, y + 9, 38, theme()->accent, L("Dans le testeur : menu › Exam en C › examen blanc de 3 h. Réussis les 4 niveaux sans aide : même format que l'exam de la milestone 2. Ensuite, inscris-toi au vrai exam sur l'intra (le vendredi) et déclare-le ici avec Entrée.",
+				"In the tester: menu › C exam › 3-hour mock exam. Pass the 4 levels with no help: same format as the milestone 2 exam. Then sign up for the real exam on the intra (on Friday) and declare it here with Enter."));
+		return ;
+	}
+	if (!v->ok)
+	{
+		text_wrap(x, y, y + 5, 38, theme()->text, v->legacy
+			? L("Tests OK avant la 3.6. Relance « Tester mon projet » pour enregistrer les preuves (rendu, norminette, git, empreinte).",
+				"Tests OK before 3.6. Run 'Test my project' again to record the proofs (submission, norminette, git, fingerprint).")
+			: L("Pas encore testé : lance « Tester mon projet » sur ton dossier.", "Not tested yet: run 'Test my project' on your folder."));
+		y += 4;
+	}
+	else
+	{
+		y = holy_preuve(x, y, v->tests, L("Tests complets, zéro échec", "Full tests, zero failure"));
+		y = holy_preuve(x, y, v->rendu == 2 ? 2 : v->rendu, v->rendu == 2 ? L("Rendu pas vérifié", "Submission not checked")
+				: L("Rendu conforme au sujet", "Submission matches the subject"));
+		y = holy_preuve(x, y, v->norme == 2 ? 2 : v->norme, v->norme == 2 ? L("Norminette absente", "Norminette missing")
+				: L("Norminette", "Norminette"));
+		if (v->git == 3)
+			snprintf(tmp, sizeof(tmp), L("Commité et poussé (%s)", "Committed and pushed (%s)"), v->commit);
+		else
+			snprintf(tmp, sizeof(tmp), "%s", v->git == 2 ? L("Commité, pas poussé", "Committed, not pushed")
+				: (v->git == 1 ? L("Fichiers pas commités", "Files not committed") : L("Pas un dépôt git", "Not a git repository")));
+		y = holy_preuve(x, y, v->git == 3, tmp);
+		y = holy_preuve(x, y, v->meme == 2 ? 2 : v->meme, v->meme == 0 ? L("Code modifié depuis le test", "Code changed since the test")
+				: L("Code identique à celui testé", "Same code as the tested one"));
+		tt = (time_t)v->t;
+		tm = localtime(&tt);
+		if (tm)
+		{
+			snprintf(tmp, sizeof(tmp), L("Testé le %02d/%02d à %02dh%02d", "Tested on %02d/%02d at %02d:%02d"),
+				tm->tm_mday, tm->tm_mon + 1, tm->tm_hour, tm->tm_min);
+			text_clip(x, y++, theme()->dim, tmp, 38);
+		}
+		text_clip(x, y++, theme()->dim, v->dir, 38);
+	}
+	y = holy_preuve(x, y, v->intra ? 1 : 2, L("Validé sur l'intra (Entrée)", "Validated on the intra (Enter)"));
+	if (!v->intra)
+		text_wrap(x, y + 1, y + 4, 38, theme()->accent, v->ok ? holy_manque(v)
+			: L("Ensuite, la liste des preuves s'affiche ici.", "Then the list of proofs shows here."));
+}
+
+static void	holy_legende(int x, int y)
+{
+	static const int	st[4] = {0, 2, 3, 4};
+	const char			*lb[4];
+	int					i;
+
+	lb[0] = L("pas testé", "not tested");
+	lb[1] = L("en cours ou à revérifier", "in progress or to check");
+	lb[2] = L("prêt à rendre", "ready to submit");
+	lb[3] = L("intra seulement", "intra only");
+	at(x, y);
+	for (i = 0; i < 4; i++)
+	{
+		fg(holy_col(st[i]));
+		outf("◆ ");
+		fg(theme()->dim);
+		outf("%s   ", lb[i]);
+	}
+}
+
+static void	holy_declarer(int k, const char *nom)
+{
+	const char	*it[2];
+	char		titre[120];
+	int			sel;
+	int			r;
+
+	snprintf(titre, sizeof(titre), "%s", nom);
+	it[0] = g_pv[k].intra ? L("Retirer|Il n'est plus marqué validé sur l'intra.", "Remove|It is no longer marked validated on the intra.")
+		: L("Oui, validé sur l'intra|La moulinette et les corrections l'ont validé.", "Yes, validated on the intra|The moulinette and the gradings validated it.");
+	it[1] = L("Annuler|", "Cancel|");
+	sel = 1;
+	r = tdf_list_menu(titre, it, 2, &sel, L("Seul l'intra fait foi : le testeur ne peut pas le vérifier, c'est toi qui le déclares.",
+			"Only the intra counts: the tester cannot check it, you declare it."));
+	if (r == 0)
+		holy_intra(k, !g_pv[k].intra);
+	holy_charger();
+	cls();
+}
+
 void	screen_holy(void)
 {
-	static int	m;
+	static int	j;
 	static int	p;
-	char		why[400];
-	char		tmp[200];
+	char		d[9][12];
+	long		jr[9];
+	char		tmp[300];
 	int			i;
 	int			k;
 	int			x;
-	int			st;
-	int			done;
-	int			tot;
+	int			y;
+	int			np;
+	int			prets;
 
+	holy_charger();
+	holy_dates(d, jr);
 	cls();
 	while (1)
 	{
 		x = (term_cols() - 78) / 2;
 		if (x < 0)
 			x = 0;
+		np = holy_np(j);
+		if (p >= np)
+			p = 0;
 		bgc(theme()->bg);
 		frame();
 		center(1, theme()->accent2, L("H O L Y G R A P H   ·   4 2   N E X T", "H O L Y G R A P H   ·   4 2   N E X T"));
-		for (done = 0, tot = 0, k = 0; k < 7; k++)
-			for (i = 0; i < holy_count(k); i++, tot++)
-				done += k == 0 && holy_state(g_holy[k].proj[i], why, sizeof(why)) == 2;
-		snprintf(tmp, sizeof(tmp), L("Common Core · 7 modules · %d/%d validés avec les testeurs des fous",
-				"Common Core · 7 modules · %d/%d validated with the testeurs des fous"), done, tot);
+		for (prets = 0, k = 0; k < 3; k++)
+			prets += holy_etat(k) == 3;
+		snprintf(tmp, sizeof(tmp), L("Common Core · 8 milestones · fin le %.2s/%.2s/%.4s · %d/3 projets prêts",
+				"Common Core · 8 milestones · ends %.2s/%.2s/%.4s · %d/3 projects ready"), d[8] + 8, d[8] + 5, d[8], prets);
 		center(2, theme()->dim, tmp);
-		for (k = 0; k < 7; k++)
+		for (k = 0; k < 8; k++)
 		{
-			at(x, 4 + k * 2);
-			if (k == m)
+			at(x + 2 + k * 10, 4);
+			if (k == j)
 			{
-				bgc(mix(theme()->bg, theme()->accent, 0.2));
-				fg(theme()->accent2);
+				bgc(mix(theme()->bg, holy_col(jalon_etat(k)), 0.55));
+				fg(rgb(255, 255, 255));
 			}
 			else
-				fg(k ? theme()->dim : theme()->text);
-			outf(" %s %-30.30s ", k == m ? "▶" : " ", g_holy[k].name);
+				fg(holy_col(jalon_etat(k)));
+			outf(" M%d ", k + 1);
 			bgc(theme()->bg);
+			if (k < 7)
+			{
+				fg(theme()->dim);
+				outf("──────");
+			}
+			at(x + 2 + k * 10, 5);
+			fg(k == j ? theme()->text : theme()->dim);
+			outf("%.2s/%.2s", d[k] + 8, d[k] + 5);
 		}
-		for (i = 0; i < holy_count(m); i++)
+		k = snprintf(tmp, sizeof(tmp), L("MILESTONE %d · %.2s/%.2s/%.4s", "MILESTONE %d · %.2s/%.2s/%.4s"), j + 1, d[j] + 8, d[j] + 5, d[j]);
+		if (jr[j] > -100000)
+			k += snprintf(tmp + k, sizeof(tmp) - k, jr[j] >= 0 ? L(" · J-%ld", " · D-%ld") : L(" · passée", " · past"), jr[j]);
+		text_clip(x, 7, theme()->accent2, tmp, 78);
+		if (g_jal[j].attente)
+			text_clip(x + ulen(tmp) + 2, 7, holy_orange(), L("projets en attente du nouveau LMS (7/12)", "projects pending the new LMS (12/7)"), 76 - ulen(tmp));
+		y = 9;
+		for (i = 0; i < np; i++)
 		{
-			st = m ? 0 : holy_state(g_holy[m].proj[i], why, sizeof(why));
-			snprintf(tmp, sizeof(tmp), "%s %s", st == 2 ? "◆" : "◇", g_holy[m].proj[i]);
-			at(x + 36, 4 + i);
+			k = mod_idx(g_jal[j].mod[i]);
+			at(x, y);
 			if (i == p)
-				bgc(mix(theme()->bg, holy_col(st), 0.25));
-			fg(holy_col(st));
-			outf(" %-38.38s", tmp);
+				bgc(mix(theme()->bg, holy_col(holy_etat(k)), 0.25));
+			fg(holy_col(holy_etat(k)));
+			outf(" %s %s %-16.16s", i == p ? "▶" : " ", holy_etat(k) >= 3 ? "◆" : "◇", g_jal[j].proj[i]);
 			bgc(theme()->bg);
+			text_clip(x + 22, y++, holy_col(holy_etat(k)), holy_libelle(k), 16);
 		}
-		if (p >= holy_count(m))
-			p = 0;
-		st = holy_state(g_holy[m].proj[p], why, sizeof(why));
-		if (m)
+		if (!np)
+			text_clip(x + 1, y++, theme()->dim, L("Projets en attente du nouveau LMS.", "Projects pending the new LMS."), 36);
+		y++;
+		if (g_jal[j].choix)
 		{
-			st = 0;
-			snprintf(why, sizeof(why), "%s", L("Ce module n'a pas encore de testeur. Un testeur par module sera créé, selon l'avancée des créateurs du testeur des fous.",
-					"This module has no tester yet. One tester per module will be made, as the testeur des fous creators move forward."));
+			text_wrap(x + 1, y, y + 2, 36, theme()->dim, L("Au moins l'un des deux, les deux sont possibles.", "At least one of the two, both are possible."));
+			y += 2;
 		}
-		text_clip(x, 19, holy_col(st), g_holy[m].proj[p], 78);
-		text_wrap(x, 20, term_rows() - 2, 78, theme()->text, why);
-		foot_line(x, L("▲ ▼ module   ◀ ▶ projet   b : badges   Échap : retour",
-				"▲ ▼ module   ◀ ▶ project   b: badges   Esc: back"));
+		text_wrap(x + 1, y, y + 3, 36, theme()->dim, g_jal[j].exam == 1 && j == 1
+			? L("L'exam fait partie de la milestone : choisis « Exam » pour t'y préparer dans le testeur.", "The exam is part of the milestone: pick 'Exam' to prepare for it in the tester.")
+			: g_jal[j].exam == 1
+			? L("Exam : à réussir sur l'intra. Le testeur n'a pas encore d'examen blanc pour celui-ci.", "Exam: to pass on the intra. The tester has no mock exam for it yet.")
+			: (g_jal[j].exam == 0 ? L("Pas d'exam dans cette milestone.", "No exam in this milestone.")
+				: L("Exam : en attente du nouveau LMS.", "Exam: pending the new LMS.")));
+		holy_panneau(x + 40, 9, j, p);
+		holy_legende(x, term_rows() - 4);
+		foot_line(x, L("◀ ▶ milestone   ▲ ▼ projet   Entrée : validé sur l'intra   b : badges   Échap : retour",
+				"◀ ▶ milestone   ▲ ▼ project   Enter: validated on the intra   b: badges   Esc: back"));
 		flush();
 		k = key_dir(key_read(60));
 		if (key_quit(k) || k == 127 || k == 8)
 			break ;
-		if (k == 1000)
-			m = (m + 6) % 7;
-		else if (k == 1001)
-			m = (m + 1) % 7;
-		else if (k == 1003)
-			p = (p + holy_count(m) - 1) % holy_count(m);
-		else if (k == 1002)
-			p = (p + 1) % holy_count(m);
+		if (k == 1003 || k == 1002)
+		{
+			j = (j + (k == 1002 ? 1 : 7)) % 8;
+			p = 0;
+			cls();
+		}
+		else if ((k == 1000 || k == 1001) && np)
+			p = (p + (k == 1001 ? 1 : np - 1)) % np;
+		else if ((k == '\r' || k == '\n') && np && mod_idx(g_jal[j].mod[p]) >= 0)
+			holy_declarer(mod_idx(g_jal[j].mod[p]), g_jal[j].proj[p]);
 		else if (k == 'b')
 			badge_wall();
-		if (k == 1000 || k == 1001)
-			p = 0;
 	}
 	cls();
 }

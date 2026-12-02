@@ -82,6 +82,7 @@ norminette_installer() {
 . "$TDF_RACINE/moteur/langue.sh"
 . "$TDF_RACINE/moteur/debug.sh"
 . "$TDF_RACINE/moteur/cli.sh"
+. "$TDF_RACINE/moteur/preuves.sh"
 ARGS_ORIG=("$@")
 
 usage() {
@@ -102,9 +103,6 @@ usage() {
 	u "--menu" "$(tt "ouvrir le menu sans lancer de tests (stats, chevalier...)" "open the menu without running tests (stats, knight...)")"
 	u "debug" "$(tt "le journal de la dernière session (debug aide : tout)" "the log of the last session (debug aide: everything)")"
 	u "--projet CHEMIN" "$(tt "tester le projet de ce dossier" "test the project in this folder")"
-	u "--no-lore" "$(tt "les tests seuls, sans histoire" "tests only, no story")"
-	u "-a" "$(tt "sans animations pour ce lancement" "no animations for this run")"
-	u "--anim off" "$(tt "couper les animations pour de bon (on pour les remettre)" "turn animations off for good (on to bring them back)")"
 	u "--version" "$(tt "le numéro de version" "the version number")"
 	printf '\n'
 	tl "La commande « %s », utilisable depuis n'importe quel dossier, sans sudo :" "The \"%s\" command, usable from any folder, no sudo:" "$TDF_CMD_NOM"
@@ -112,7 +110,7 @@ usage() {
 	printf '  %-36s %s\n' "$TDF_CMD_NOM maj" "$(tt "met le testeur à jour (git pull)" "updates the tester (git pull)")"
 	printf '  %-36s %s\n' "$TDF_CMD_NOM desinstaller" "$(tt "retire la commande (le testeur reste)" "removes the command (the tester stays)")"
 	printf '\n'
-	tl "Les options d'un module : %s libft --help   ou   %s printf --help" "A module's options: %s libft --help   or   %s printf --help" "$c" "$c"
+	tl "Histoire, animations, sanitizers, norminette, audit : tout se règle dans le menu (Paramètres › Réglages, ou Options du test)." "Story, animations, sanitizers, norminette, audit: everything is set in the menu (Settings › Settings, or Test options)."
 }
 
 est_printf() {
@@ -225,12 +223,17 @@ tuto() {
 
 nouveautes() {
 	local t
-	t="$(tt "• Édition du voyageur galactique (11 pièces, 2 500 ◈) et casque moulinette (10 000 ◈)." "• Galactic traveller edition (11 pieces, 2,500 ◈) and moulinette helmet (10,000 ◈).")"
-	t+=$'\n'"$(tt "• 16 collections complètes, rayon « Collections » et recherche par nom (touche /)." "• 16 full collections, 'Collections' aisle and search by name (key /).")"
-	t+=$'\n'"$(tt "• Une histoire pour chaque objet, sous la liste de la boutique et de la garde-robe." "• A story for every item, under the list of the shop and the wardrobe.")"
-	t+=$'\n'"$(tt "• Rayon « Personnalisation » : vague, titre, fou, bulles, curseur, teintures, emblèmes, cadres, emplacements de tenues." "• 'Personalisation' aisle: wave, title, fool, bubbles, cursor, dyes, emblems, frames, outfit slots.")"
-	t+=$'\n'"$(tt "• Chevalier animé dans le menu graphique, la garde-robe et la boutique." "• Animated knight in the graphical menu, the wardrobe and the shop.")"
-	t+=$'\n'"$(tt "• Résultats : Entrée ouvre un petit menu ; Paramètres tient en 80x24 ; q ne quitte plus ; « Réinstaller la commande tdf »." "• Results: Enter opens a small menu; Settings fits in 80x24; q no longer quits; 'Reinstall the tdf command'.")"
+	t="$(tt "• Holygraph en 8 milestones, avec les preuves de chaque projet (Stats › Badges et holygraph)." "• Holygraph in 8 milestones, with the proofs of each project (Stats › Badges and holygraph).")"
+	t+=$'
+'"$(tt "• Exam de la milestone 2 : l'examen blanc réussi à 100/100 sans aide coche la preuve." "• Milestone 2 exam: the mock exam passed at 100/100 with no help ticks the proof.")"
+	t+=$'
+'"$(tt "• « Tout voir » : le détail complet de la dernière tentative." "• 'See everything': the full detail of the last attempt.")"
+	t+=$'
+'"$(tt "• Mode correction : parchemin à cocher par projet et chrono." "• Grading mode: a scroll to tick per project and a timer.")"
+	t+=$'
+'"$(tt "• Courbes refaites (touche t pour l'axe) et page Compétences." "• Redone charts (key t for the axis) and a Skills page.")"
+	t+=$'
+'"$(tt "• Aperçus de la Personnalisation, lien Discord cliquable, options en double retirées." "• Personalisation previews, clickable Discord link, duplicate options removed.")"
 	tdf_page "$(printf "$(tt "Nouveautés de la version %s" "What's new in version %s")" "$TDF_VERSION")" "$t" \
 		"$(tt "Continuer|" "Continue|")" "$(tt "Voir le tuto|" "See the tutorial|")"
 	[ "$CHOIX_MENU" = 1 ] && tuto
@@ -499,9 +502,7 @@ choisir_au_menu() {
 	for p in ${PRINTFS[@]+"${PRINTFS[@]}"}; do projets+="printf"$'\t'"$p"$'\n'; done
 	for p in ${GNLS[@]+"${GNLS[@]}"}; do projets+="gnl"$'\t'"$p"$'\n'; done
 	rm -f "$DOSSIER/menu_choix"
-	a=""
-	[ "$SANS_ANIM" = 1 ] && a="--fast"
-	TDF_PROJETS="$projets" TDF_DEPART="$DEPART" TDF_PROJET="" bash "$TDF_RACINE/modules/libft/run.sh" --menu $a
+	TDF_PROJETS="$projets" TDF_DEPART="$DEPART" TDF_PROJET="" bash "$TDF_RACINE/modules/libft/run.sh" --menu
 	code=$?
 	[ "$code" = 47 ] && exec env TDF_NO_UPDATE=1 bash "$TDF_RACINE/run.sh" ${ARGS_ORIG[@]+"${ARGS_ORIG[@]}"}
 	unset TDF_CORR_ACCUEIL
@@ -522,7 +523,6 @@ choisir_au_menu() {
 	a="${l%%|*}"
 	p="${l#*|}"
 	SUITE=()
-	[ "$SANS_ANIM" = 1 ] && SUITE+=(--fast)
 	unset TDF_ECRAN
 	CORR_TITRE=""
 	unset TDF_CAS
@@ -533,6 +533,7 @@ choisir_au_menu() {
 			;;
 		libft|printf|gnl) MODULE="$a"; PROJET="$p" ;;
 		revoir) revoir_derniere; return 1 ;;
+		tout) tout_voir; return 1 ;;
 		lore_printf) TDF_ECRAN=lore TDF_PROJET="" bash "$TDF_RACINE/modules/printf/run.sh" --menu; return 1 ;;
 		lore_gnl|lore_exam|lore_fin) lore_scene "$a"; return 1 ;;
 		exam) MODULE=exam; PROJET="" ;;
@@ -680,7 +681,6 @@ menu_depart() {
 		a="${acts[$CHOIX_MENU]%%|*}"
 		p="${acts[$CHOIX_MENU]#*|}"
 		SUITE=()
-		[ "$SANS_ANIM" = 1 ] && SUITE+=(--fast)
 		unset TDF_ECRAN
 		case "$a" in
 			libft|printf|gnl) MODULE="$a"; PROJET="$p"; return 0 ;;
@@ -771,30 +771,9 @@ appliquer_anim() {
 	fi
 }
 
-regler_anim() {
-	mkdir -p "$DOSSIER" 2>/dev/null
-	case "$1" in
-		off|non|0)
-			ecrire_anim 2 || : > "$DOSSIER/anim_off"
-			tl "animations : coupées (--anim on pour les remettre)" "animations: off (--anim on to bring them back)"
-			;;
-		on|oui|1)
-			rm -f "$DOSSIER/anim_off"
-			ecrire_anim 0
-			tl "animations : activées" "animations: on"
-			;;
-		*)
-			tl "--anim : on ou off" "--anim: on or off"
-			exit 2
-			;;
-	esac
-	exit 0
-}
-
 MODULE=""
 PROJET=""
 SUITE=()
-SANS_ANIM=0
 MENU_UNIQUE=0
 MENU_A_FAIRE=0
 DEPART="$PWD"
@@ -827,8 +806,8 @@ while [ $# -gt 0 ]; do
 			exit 0
 			;;
 		--help|-h)
-			if [ -z "$MODULE" ]; then usage; exit 0; fi
-			SUITE+=("$a")
+			usage
+			exit 0
 			;;
 		correction)
 			CORR_ARG=1
@@ -840,6 +819,10 @@ while [ $# -gt 0 ]; do
 			elif [ -f "$DOSSIER/correction.txt" ]; then
 				c="$(head -1 "$DOSSIER/correction.txt")"
 			fi
+			if [ "$(head -1 "$DOSSIER/correction.txt" 2>/dev/null)" != "$c" ] || [ ! -f "$DOSSIER/correction_suivi.txt" ]; then
+				mkdir -p "$DOSSIER" && printf 'debut %s\n' "$(date +%s)" > "$DOSSIER/correction_suivi.txt"
+				[ -n "$c" ] && printf 'dossier\n' >> "$DOSSIER/correction_suivi.txt"
+			fi
 			mkdir -p "$DOSSIER" && printf '%s\n' "$c" > "$DOSSIER/correction.txt"
 			;;
 		--projet|--dir|projet)
@@ -848,12 +831,14 @@ while [ $# -gt 0 ]; do
 			PROJET="$(cd "$1" && pwd -P)"
 			shift
 			;;
-		--anim)
-			[ $# -gt 0 ] || { tl "--anim : on ou off" "--anim: on or off"; exit 2; }
-			regler_anim "$1"
+		-a|--fast|--no-anim|--anim)
+			tl "Les animations se règlent maintenant dans le menu : Paramètres › Réglages › Animations." "Animations are now set in the menu: Settings › Settings › Animations."
+			exit 2
 			;;
-		-a|--fast|--no-anim) SUITE+=(--fast); SANS_ANIM=1 ;;
-		--no-lord) SUITE+=(--no-lore) ;;
+		--no-lore|--lore-off|--no-lord|--ci)
+			tl "L'histoire se coupe maintenant dans le menu : Paramètres › Réglages › Histoire et cinématiques." "The story is now turned off in the menu: Settings › Settings › Story and cutscenes."
+			exit 2
+			;;
 		--debug)
 			tl "Le mode debug se règle maintenant dans le menu : Tester mon projet › Options du test › Mode debug." "Debug mode is now set in the menu: Test my project › Test options › Debug mode."
 			exit 2
@@ -1091,6 +1076,9 @@ while :; do
 	tdf_chrono_fin mod "module $MODULE" "code $code"
 	[ "$code" = 47 ] && exec env TDF_NO_UPDATE=1 bash "$TDF_RACINE/run.sh" ${ARGS_ORIG[@]+"${ARGS_ORIG[@]}"}
 	[ "$MENU_UNIQUE" = 1 ] && [ "$code" != 130 ] && noter_historique "$MODULE" "${PROJET_VRAI:-$PROJET}"
+	if [ "$code" != 130 ] && [ -z "${TDF_SANS_STATS:-}" ] && [ -z "${CORR_TITRE:-}" ] && [ ! -f "$DOSSIER/correction.txt" ] && [ -n "${PROJET:-}" ]; then
+		tdf_preuve_noter "$MODULE" "$PROJET" "${PROJET_VRAI:-$PROJET}" "$DOSSIER"
+	fi
 	if [ -n "${POUSSE_TMP:-}" ]; then
 		rm -rf "$POUSSE_TMP"
 		POUSSE_TMP=""
@@ -1105,7 +1093,6 @@ while :; do
 		RETOUR_MODULE=""
 		unset TDF_RETOUR
 		SUITE=()
-		[ "$SANS_ANIM" = 1 ] && SUITE+=(--fast)
 		export TDF_NO_UPDATE=1
 		continue
 	fi
@@ -1144,6 +1131,5 @@ while :; do
 		MODULE="exam"
 		SUITE+=(--banque)
 	fi
-	[ "$SANS_ANIM" = 1 ] && SUITE+=(--fast)
 	export TDF_NO_UPDATE=1
 done

@@ -2,6 +2,31 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.6.0 · 2026-12-02
+
+Le testeur suit le nouveau 42 Next (8 milestones, Time to Learn, exams rattachés aux milestones).
+
+Holygraph et validation :
+- Stats › Badges et holygraph refait : un chemin M1 → M8 avec les dates et J-x, Treenity ou Agent Smith en M7, ft_resume et ft_transcendence en M8, M3 à M6 marquées « en attente du nouveau LMS ».
+- Chaque projet a ses preuves : tests complets sans échec, rendu conforme, norminette, commit poussé, code identique à celui testé (empreinte). Vert : prêt à rendre. Orange : il manque quelque chose, et le testeur dit quoi. Si le code change après le test, le projet repasse en « à revérifier ».
+- Entrée sur un projet : le déclarer « validé sur l'intra » (la fenêtre s'ouvre sur Annuler). Un projet prouvé par le testeur reste vert, avec « intra ✓ ».
+- Exam de la milestone 2 : une ligne « Exam » dans le holygraph, avec la marche à suivre ; un examen blanc réussi à 100/100 sans aide coche la preuve.
+- Échéances par défaut de la rentrée de novembre : les 8 milestones et la fin du Common Core (la milestone 2 passe au 21/01/2027).
+
+Tester et corriger :
+- Nouvelle entrée « Tout voir » : chaque test ligne par ligne, la norminette complète, ce que le module a affiché, l'environnement et le journal. En mode correction, ce qui a échoué, sans code, à recopier dans le retour de correction.
+- Mode correction : un parchemin remplace le chevalier, avec ce que le testeur a vérifié (coché tout seul) et des points à cocher à la main propres au projet du corrigé ; un chrono discret dans le titre.
+
+Stats :
+- Courbes refaites : 3 pages (▲ ▼), réussite par projet, échecs relevés, avance sur l'échéance, durée des tentatives ; touche t pour l'axe (tentative, jour, semaine) ; Entrée pour explorer point par point ; l'XP ne redescend plus après une remise à zéro.
+- Nouvelle page Compétences : caractères, chaînes, mémoire, allocation, conversions, descripteurs, listes chaînées, fonctions variadiques, lecture, rendu.
+
+Menu et confort :
+- Le lien Discord est dans une barre en bas du menu principal : un clic l'ouvre dans le navigateur, sans Ctrl.
+- Boutique › Personnalisation : un vrai aperçu de chaque objet avant l'achat (vague, titre, costume du fou, bulles, curseur, emblème, cadre).
+- Options de ligne de commande en double retirées (`--no-lore`, `--ci`, `-a`, `--fast`, `--anim`…) : elles indiquent où se trouve le réglage dans le menu. `--help` montre l'aide générale.
+- Pages de nouveautés de la 3.6 dans Paramètres › Nouveautés.
+
 ## 3.5.6 · 2026-12-02
 
 - Paramètres › Échéances (Time to Learn de 42 Next) : « Terminée en avance » reporte les jours restants sur l'échéance suivante ; « Utiliser une Extra Life » ajoute 10 jours ; compteur d'Extra Life (3 au plus), rendue si la milestone suivante finit 10 jours en avance.

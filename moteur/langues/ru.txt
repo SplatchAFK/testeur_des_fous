@@ -2649,3 +2649,183 @@ Time to Learn: 700 days at most for the Common Core, days saved move to the next
 !Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).	!Сроки|Твои milestones с Time to Learn: перенесённые дни и Extra Life, видны в Stats (Д-22…).
 Deadlines|Your milestones with Time to Learn: days carried over and Extra Life, shown in Stats (D-22…).	Сроки|Твои milestones с Time to Learn: перенесённые дни и Extra Life, видны в Stats (Д-22…).
 Unsure about a skill? Better 'not acquired' than a wrong validation.	Сомневаешься в навыке? Лучше «не освоено», чем ошибочная валидация.
+Story, animations, sanitizers, norminette, audit: everything is set in the menu (Settings › Settings, or Test options).	История, анимации, санитайзеры, norminette, аудит: всё настраивается в меню (Настройки › Настройки или Параметры теста).
+Animations are now set in the menu: Settings › Settings › Animations.	Анимации теперь настраиваются в меню: Настройки › Настройки › Анимации.
+The story is now turned off in the menu: Settings › Settings › Story and cutscenes.	История теперь отключается в меню: Настройки › Настройки › История и ролики.
+cases	случаев
+SEE EVERYTHING · the full detail of the last attempt	ВСЁ ПОДРОБНО · полная информация о последней попытке
+Grading mode: this is the graded student's attempt.	Режим проверки: это попытка проверяемого студента.
+Norminette, full output	Norminette, полный вывод
+To copy into your grading feedback (no code)	Скопировать в отзыв о проверке (без кода)
+What the module printed	Что вывел модуль
+Your environment	Твоё окружение
+Log	Журнал
+See everything	Всё подробно
+This choice applies to every version of the tester. You can change it anytime in Settings › Settings › Story and cutscenes.	Этот выбор действует для всех версий тестера. Его можно изменить в любой момент: Настройки › Настройки › История и ролики.
+no tester yet	нет тестера
+ready · intra ✓	готово · intra ✓
+mock passed	пробный сдан
+to prepare	подготовить
+validated (intra)	сдано (intra)
+ready to submit	готово к сдаче
+not tested yet	ещё не проверено
+old test OK	старый тест OK
+to check again	перепроверить
+tests OK	тесты OK
+in progress	в процессе
+Run 'Test my project' again until zero failures.	Запускай «Проверить мой проект», пока не будет ноль ошибок.
+Your code changed since the test: run 'Test my project' again.	Код изменился после теста: снова запусти «Проверить мой проект».
+Fix the submission: 'Review the last attempt' shows what is wrong.	Исправь сдачу: «Пересмотреть последнюю попытку» покажет, что не так.
+Submission not checked: tick the audit in the test options, then run again.	Сдача не проверена: включи аудит в параметрах теста и запусти снова.
+Fix the norminette errors, then run again.	Исправь ошибки norminette и запусти снова.
+Norminette not found: Settings › Install the norminette.	Norminette не найдена: Настройки › Установить norminette.
+This folder is not a git repository: the moulinette will see nothing.	Эта папка не git-репозиторий: moulinette ничего не увидит.
+Some files are not committed: git add, git commit, then git push.	Некоторые файлы не закоммичены: git add, git commit, затем git push.
+Your last commit is not pushed: git push.	Последний коммит не отправлен: git push.
+Cannot compare your code with the tested one.	Невозможно сравнить твой код с проверенным.
+All ready. After the moulinette, Enter: 'validated on the intra'.	Всё готово. После moulinette, Enter: «сдано на intra».
+PROOFS · %s	ДОКАЗАТЕЛЬСТВА · %s
+No testeur des fous for this project yet. It will come as the tester's creators move forward.	Для этого проекта пока нет testeur des fous. Он появится по мере работы авторов.
+Mock exam passed (100/100, no help)	Пробный экзамен сдан (100/100, без помощи)
+Validated on the intra (Enter)	Сдано на intra (Enter)
+In the tester: menu › C exam › 3-hour mock exam. Pass the 4 levels with no help: same format as the milestone 2 exam. Then sign up for the real exam on the intra (on Friday) and declare it here with Enter.	В тестере: меню › Экзамен по C › пробный экзамен на 3 ч. Пройди 4 уровня без помощи: тот же формат, что и экзамен milestone 2. Затем запишись на настоящий экзамен на intra (в пятницу) и отметь его здесь клавишей Enter.
+Tests OK before 3.6. Run 'Test my project' again to record the proofs (submission, norminette, git, fingerprint).	Тесты OK до 3.6. Снова запусти «Проверить мой проект», чтобы записать доказательства (сдача, norminette, git, отпечаток).
+Not tested yet: run 'Test my project' on your folder.	Ещё не проверено: запусти «Проверить мой проект» для своей папки.
+Full tests, zero failure	Полные тесты, ноль ошибок
+Submission not checked	Сдача не проверена
+Submission matches the subject	Сдача соответствует заданию
+Norminette missing	Norminette отсутствует
+Committed and pushed (%s)	Закоммичено и отправлено (%s)
+Committed, not pushed	Закоммичено, не отправлено
+Files not committed	Файлы не закоммичены
+Not a git repository	Не git-репозиторий
+Code changed since the test	Код изменился после теста
+Same code as the tested one	Тот же код, что проверен
+Tested on %02d/%02d at %02d:%02d	Проверено %02d/%02d в %02d:%02d
+Then the list of proofs shows here.	Затем здесь появится список доказательств.
+not tested	не проверено
+in progress or to check	в процессе или перепроверить
+intra only	только intra
+Remove|It is no longer marked validated on the intra.	Убрать|Больше не отмечено как сдано на intra.
+Yes, validated on the intra|The moulinette and the gradings validated it.	Да, сдано на intra|Moulinette и проверки это подтвердили.
+Cancel|	Отмена|
+Only the intra counts: the tester cannot check it, you declare it.	Считается только intra: тестер не может это проверить, отмечаешь ты.
+Common Core · 8 milestones · ends %.2s/%.2s/%.4s · %d/3 projects ready	Common Core · 8 milestones · до %.2s/%.2s/%.4s · %d/3 проектов готово
+MILESTONE %d · %.2s/%.2s/%.4s	MILESTONE %d · %.2s/%.2s/%.4s
+ · D-%ld	 · Д-%ld
+ · past	 · прошла
+projects pending the new LMS (12/7)	проекты ждут новый LMS (7/12)
+Projects pending the new LMS.	Проекты ждут новый LMS.
+At least one of the two, both are possible.	Хотя бы один из двух, можно оба.
+The exam is part of the milestone: pick 'Exam' to prepare for it in the tester.	Экзамен входит в milestone: выбери «Exam», чтобы подготовиться в тестере.
+Exam: to pass on the intra. The tester has no mock exam for it yet.	Экзамен: сдаётся на intra. В тестере пока нет пробного экзамена для него.
+No exam in this milestone.	В этой milestone нет экзамена.
+Exam: pending the new LMS.	Экзамен: ждём новый LMS.
+◀ ▶ milestone   ▲ ▼ project   Enter: validated on the intra   b: badges   Esc: back	◀ ▶ milestone   ▲ ▼ проект   Enter: сдано на intra   b: значки   Esc: назад
+!Badges and 42 Next holygraph|The 8 milestones, each project's proofs and what is missing to submit it.	!Значки и holygraph 42 Next|8 milestones, доказательства по каждому проекту и чего не хватает для сдачи.
+Badges and 42 Next holygraph|The 8 milestones, each project's proofs and what is missing to submit it.	Значки и holygraph 42 Next|8 milestones, доказательства по каждому проекту и чего не хватает для сдачи.
+ · %ld min	 · %ld мин
+Milestone 3 · push_swap	Milestone 3 · push_swap
+Milestone 4 · Python	Milestone 4 · Python
+Milestone 5	Milestone 5
+Milestone 6	Milestone 6
+Milestone 7 · Treenity or Agent Smith	Milestone 7 · Treenity или Agent Smith
+Milestone 8 · ft_resume and ft_transcendence	Milestone 8 · ft_resume и ft_transcendence
+End of the Common Core	Конец Common Core
+SUCCESS (all projects)	УСПЕХ (все проекты)
+SUCCESS · Libft	УСПЕХ · Libft
+SUCCESS · ft_printf	УСПЕХ · ft_printf
+SUCCESS · get_next_line	УСПЕХ · get_next_line
+FAILURES FOUND	НАЙДЕННЫЕ ОШИБКИ
+PACE AGAINST THE DEADLINE	ТЕМП ОТНОСИТЕЛЬНО СРОКА
+ATTEMPT DURATION	ДЛИТЕЛЬНОСТЬ ПОПЫТОК
+week of %02d/%02d	неделя с %02d/%02d
+%s · %d %% passed · %d attempt(s)	%s · %d %% пройдено · попыток: %d
+several projects	несколько проектов
+%ld XP · level %d	%ld XP · уровень %d
+%d attempt(s)	попыток: %d
+%d exercise(s) passed in total	всего пройдено упражнений: %d
+%d failure(s) found over %d attempt(s)	ошибок: %d за попыток: %d
+%d %% done · %d %% of the time gone · %s	%d %% сделано · %d %% времени прошло · %s
+ahead	с опережением
+behind	с отставанием
+%d s on average · %d attempt(s)	в среднем %d с · попыток: %d
+Recorded from 3.6.0 on: run a test.	Записывается с 3.6.0: запусти тест.
+No data yet: run some tests.	Данных пока нет: запусти несколько тестов.
+CHARTS %d/3 · %s (t to change) · %s	ГРАФИКИ %d/3 · %s (t — сменить) · %s
+◀ ▶ point · ▲ ▼ chart · Esc: leave	◀ ▶ точка · ▲ ▼ график · Esc: выйти
+▲ ▼ other charts · Enter: explore	▲ ▼ другие графики · Enter: изучить
+Characters	Символы
+test and convert a character (is*, toupper, tolower)	проверить и преобразовать символ (is*, toupper, tolower)
+Strings	Строки
+walk, copy, search and cut strings	обход, копирование, поиск и разрезание строк
+Memory	Память
+handle raw bytes, overlap included	работа с сырыми байтами, включая перекрытие
+Allocation	Выделение памяти
+malloc, exact sizes, free on failure	malloc, точные размеры, освобождение при ошибке
+Conversions	Преобразования
+numbers and text both ways (atoi, itoa)	числа и текст в обе стороны (atoi, itoa)
+File descriptors	Дескрипторы
+write to an fd with write (put*_fd)	запись в fd через write (put*_fd)
+Linked lists	Связные списки
+create, walk and free nodes	создание, обход и освобождение узлов
+Variadic functions	Вариативные функции
+va_list and the ft_printf conversions	va_list и преобразования ft_printf
+Reading and buffers	Чтение и буферы
+read, static variable, BUFFER_SIZE (get_next_line)	read, статическая переменная, BUFFER_SIZE (get_next_line)
+Submission and Makefile	Сдача и Makefile
+clean submission and norminette, per project	чистая сдача и norminette, по проектам
+SKILLS	НАВЫКИ
+What your passed tests show, skill by skill.	Что показывают пройденные тесты, навык за навыком.
+Skills	Навыки
+◀ ▶ pick a point   ▲ ▼ pick a chart   t: axis   Esc: leave	◀ ▶ выбрать точку   ▲ ▼ выбрать график   t: ось   Esc: выйти
+memmove and overlap	memmove и перекрытие
+Frees in split	Освобождения в split
+lstclear without leaks	lstclear без утечек
+va_start, va_arg, va_end	va_start, va_arg, va_end
+%p and the NULL case	%p и случай NULL
+Return value	Возвращаемое значение
+Role of the static	Роль статической
+BUFFER_SIZE 1 and huge	BUFFER_SIZE 1 и огромный
+Reading standard input	Чтение стандартного ввода
+The student's explanations	Объяснения студента
+Edge cases discussed	Граничные случаи обсуждены
+Choices justified	Решения обоснованы
+Written feedback on the intra	Письменный отзыв на intra
+Folder picked	Папка выбрана
+All the project tests	Все тесты проекта
+At least one single test	Хотя бы один точечный тест
+See everything opened	«Всё подробно» открыто
+SCROLL %s	СВИТОК %s
+grading · %ld min	проверка · %ld мин
+To tick by hand:	Отметить вручную:
+Enter: tick or untick.	Enter: отметить или снять.
+GRADING SCROLL	СВИТОК ПРОВЕРКИ
+The tester cannot see these points: you tick them. The list is the tester's, not 42's grading sheet.	Тестер не видит эти пункты: отмечаешь ты. Это список тестера, а не бланк проверки 42.
+Grading scroll|Tick by hand what the tester cannot see: the project points and your written feedback.	Свиток проверки|Отметь вручную то, что тестер не видит: пункты проекта и письменный отзыв.
+See everything|Every test of the graded student in detail, the norminette, the build, and what failed to copy into your grading feedback.	Всё подробно|Каждый тест проверяемого студента, norminette, сборка и ошибки, которые можно скопировать в отзыв.
+See everything|The full detail of your last attempt: every test line by line, the norminette, the build, your environment and the log.	Всё подробно|Полная информация о последней попытке: каждый тест построчно, norminette, сборка, окружение и журнал.
+42 Next Global	42 Next Global
+opening the browser…	открываю браузер…
+click to open	нажми, чтобы открыть
+The moulinette judges code,	Moulinette судит код,
+never the person.	а не человека.
+• Holygraph in 8 milestones, with the proofs of each project (Stats › Badges and holygraph).	• Holygraph из 8 milestones с доказательствами по каждому проекту (Статистика › Значки и holygraph).
+• Milestone 2 exam: the mock exam passed at 100/100 with no help ticks the proof.	• Экзамен milestone 2: пробный экзамен на 100/100 без помощи отмечает доказательство.
+• 'See everything': the full detail of the last attempt.	• «Всё подробно»: полная информация о последней попытке.
+• Grading mode: a scroll to tick per project and a timer.	• Режим проверки: свиток с пунктами по проекту и таймер.
+• Redone charts (key t for the axis) and a Skills page.	• Обновлённые графики (клавиша t для оси) и страница «Навыки».
+• Personalisation previews, clickable Discord link, duplicate options removed.	• Предпросмотр персонализации, кликабельная ссылка на Discord, дублирующие опции убраны.
+Join the Discord server, the link is also at the bottom of the main menu:	Заходи на сервер Discord, ссылка есть и внизу главного меню:
+This update follows the new 42 Next: the 8 milestones, Time to Learn and the exams tied to milestones.\n\nInside:\n• a holygraph in 8 milestones, with the proofs of each project\n• the mock exam to prepare the milestone 2 exam\n• 'See everything': the full detail of every test\n• the grading scroll and its timer\n• redone charts and your skills\n• Personalisation previews and the Discord link in the menu\n\n◀ ▶ to turn the pages.	Это обновление следует новому 42 Next: 8 milestones, Time to Learn и экзамены, привязанные к milestones.\n\nВ программе:\n• holygraph из 8 milestones с доказательствами по каждому проекту\n• пробный экзамен для подготовки к экзамену milestone 2\n• «Всё подробно»: полная информация о каждом тесте\n• свиток проверки и его таймер\n• обновлённые графики и твои навыки\n• предпросмотр персонализации и ссылка на Discord в меню\n\n◀ ▶ — листать страницы.
+The holygraph in 8 milestones	Holygraph из 8 milestones
+Stats › Badges and holygraph: a path M1 → M8 with the dates of your intake (D-x).\n\nFor each project, the list of its proofs: full tests, submission, norminette, pushed commit, same code as the tested one. Green: ready to submit. Orange: something is missing, the tester tells you what.\n\nIf your code changes after the test, it turns orange again, 'to check again'.\n\nEnter on a project: declare it validated on the intra.	Статистика › Значки и holygraph: путь M1 → M8 с датами твоего набора (Д-x).\n\nДля каждого проекта список доказательств: полные тесты, сдача, norminette, отправленный коммит, тот же код, что проверен. Зелёный: готово к сдаче. Оранжевый: чего-то не хватает, тестер скажет чего.\n\nЕсли код меняется после теста, он снова становится оранжевым, «перепроверить».\n\nEnter на проекте: отметить его сданным на intra.
+The milestone 2 exam	Экзамен milestone 2
+Since 42 Next, a milestone is validated with its projects and its exam.\n\nIn the holygraph, milestone 2 now has an 'Exam' line. To prepare: menu › C exam › 3-hour mock exam. Pass the 4 levels with no help (100/100): the proof ticks itself.\n\nThen take the real exam on the intra and declare it with Enter.	С 42 Next milestone засчитывается вместе с её проектами и экзаменом.\n\nВ holygraph у milestone 2 теперь есть строка «Exam». Для подготовки: меню › Экзамен по C › пробный экзамен на 3 ч. Пройди 4 уровня без помощи (100/100): доказательство отметится само.\n\nЗатем сдай настоящий экзамен на intra и отметь его клавишей Enter.
+A new menu entry, under 'Review the last attempt'.\n\nIt shows everything: every test line by line, the full norminette output, what the module printed, your environment and the session log.\n\nIn grading mode, it adds what failed, without code, to copy into your grading feedback.	Новый пункт меню под «Пересмотреть последнюю попытку».\n\nОн показывает всё: каждый тест построчно, полный вывод norminette, что вывел модуль, твоё окружение и журнал сессии.\n\nВ режиме проверки добавляет ошибки без кода, чтобы скопировать их в отзыв.
+The grading scroll	Свиток проверки
+In grading mode, a scroll replaces the knight on the left of the menu.\n\nWhat the tester sees ticks itself: folder picked, submission checks, all the tests, a single test, See everything.\n\nThe rest is ticked by hand, with points specific to the graded project (memmove for Libft, va_arg for ft_printf, the static for get_next_line) and your written feedback.\n\nA discreet timer in the title counts the grading time.	В режиме проверки свиток заменяет рыцаря слева от меню.\n\nТо, что видит тестер, отмечается само: папка выбрана, проверки сдачи, все тесты, точечный тест, Всё подробно.\n\nОстальное отмечается вручную, с пунктами для проверяемого проекта (memmove для Libft, va_arg для ft_printf, статическая для get_next_line) и твоим письменным отзывом.\n\nНезаметный таймер в заголовке считает длительность проверки.
+Charts and skills	Графики и навыки
+Stats › Charts: 3 pages of charts (▲ ▼), including success per project, failures found, your pace against the deadline and the duration of your attempts.\n\nt changes the axis: per attempt, per day or per week. Enter to explore: ◀ ▶ picks a point and shows its detail.\n\nStats › Skills: characters, strings, memory, allocation, linked lists, variadic functions… what your passed tests show.	Статистика › Графики: 3 страницы графиков (▲ ▼), в том числе успех по проектам, найденные ошибки, твой темп относительно срока и длительность попыток.\n\nt меняет ось: по попыткам, по дням или по неделям. Enter — изучить: ◀ ▶ выбирает точку и показывает подробности.\n\nСтатистика › Навыки: символы, строки, память, выделение памяти, связные списки, вариативные функции… что показывают пройденные тесты.
+Simpler and clearer	Проще и понятнее
+• Personalisation: every item really shows before you buy it (title, fool, bubbles, cursor).\n• The Discord link is at the bottom of the main menu: one click opens it, no Ctrl.\n• Deadlines: the 8 milestones of the November intake are already filled in.\n• Duplicate command-line options (--no-lore, -a, --anim…) are removed: everything is set in the menu.	• Персонализация: каждый предмет действительно виден до покупки (заголовок, шут, пузыри, курсор).\n• Ссылка на Discord внизу главного меню: открывается одним кликом, без Ctrl.\n• Сроки: 8 milestones ноябрьского набора уже заполнены.\n• Дублирующие опции командной строки (--no-lore, -a, --anim…) убраны: всё настраивается в меню.

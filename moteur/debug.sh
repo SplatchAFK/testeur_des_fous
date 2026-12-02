@@ -202,3 +202,64 @@ EOF
 		*) debug_voir "$1" ;;
 	esac
 }
+
+tout_res() {
+	local m="$1" r="$2"
+	awk -F'\t' -v m="$m" -v ctl="$(tt "contrôles" "checks")" -v cas="$(tt "cas" "cases")" '
+	function reste(i,   s, k) { s = ""; for (k = i; k <= NF; k++) if ($k != "") s = s (s == "" ? "" : " · ") $k; return s }
+	$1 == "S" { printf "\n== %s\n", reste(2); next }
+	$1 == "T" && m == "libft" { printf "  %s ft_%-14s %s · %s %s · %s s\n", ($3 == "ok" ? "OK " : "KO "), $2, $3, $4, ctl, $5; next }
+	$1 == "P" && NF >= 3 { printf "  %-4s %s %s\n", toupper($3), $2, reste(4); next }
+	$1 == "A" { printf "  %s %s %s\n", ($2 == "ok" ? "OK " : ($2 == "warn" ? "~~ " : "KO ")), $3, ($4 != "" ? "→ " $4 : ""); next }
+	$1 == "L" { printf "  %-4s %s %s\n", $2, $3, ($4 != "" ? "→ " $4 : ""); next }
+	$1 == "C" { printf "  %s %s : %s OK, %s KO, %s ~~\n", ($5 > 0 ? "KO " : "OK "), $3, $4, $5, $6; next }
+	$1 == "R" { printf "  %s [%s] %s · %s · %s\n", $3, $2, $4, $5, $6; next }
+	$1 == "K" { printf "  cause [%s] %s · %s (%s %s) · %s\n", $2, $3, $4, $5, cas, $6; next }
+	$1 == "D" || $1 == "G" { printf "     %s\n", reste(2); next }
+	$1 == "PD" || $1 == "AD" || $1 == "END" || $1 == "E" { next }
+	{ printf "  %s\n", reste(1) }
+	' "$r" 2>/dev/null
+}
+
+tout_voir() {
+	local d="$DOSSIER/derniere" f="$DOSSIER/derniere/tout.txt" m s x login
+	mkdir -p "$d"
+	m="$(head -1 "$d/module" 2>/dev/null)"
+	login="$(sed -n 's/^login=//p' "$DOSSIER/save.txt" 2>/dev/null | head -1)"
+	{
+		printf "%s\n" "$(tt "TOUT VOIR · le détail complet de la dernière tentative" "SEE EVERYTHING · the full detail of the last attempt")"
+		[ -f "$DOSSIER/correction.txt" ] && printf "%s\n" "$(tt "Mode correction : c'est la tentative du corrigé." "Grading mode: this is the graded student's attempt.")"
+		for x in libft printf gnl; do
+			[ -f "$d/$x.res" ] || continue
+			printf "\n\n######## %s · %s\n" "$(nom_module "$x")" "$(date -r "$d/$x.res" '+%d/%m %H:%M' 2>/dev/null)"
+			tout_res "$x" "$d/$x.res"
+			if [ -s "$d/norme_$x.txt" ]; then
+				printf "\n== %s\n" "$(tt "Norminette, sortie complète" "Norminette, full output")"
+				sed 's/^/  /' "$d/norme_$x.txt"
+			fi
+		done
+		if [ -f "$DOSSIER/correction.txt" ]; then
+			printf "\n\n######## %s\n" "$(tt "À recopier dans ton retour de correction (sans code)" "To copy into your grading feedback (no code)")"
+			for x in libft printf gnl; do
+				[ -f "$d/$x.res" ] || continue
+				awk -F'\t' '($1 == "T" && $3 != "ok") { print "  - ft_" $2 " : " $3 } ($1 == "A" && $2 != "ok" && $2 != "warn" && $2 != "") { print "  - " $3 } ($1 == "L" && $2 == "KO") { print "  - " $3 } ($1 == "C" && $5 > 0) { print "  - " $3 " : " $5 " KO" } ($1 == "S" && $2 == "KO") { print "  - " $3 }' "$d/$x.res"
+			done
+		fi
+		if [ -s "$d/rapport.txt" ]; then
+			printf "\n\n######## %s\n" "$(tt "Ce que le module a affiché" "What the module printed")"
+			sed $'s/\x1b\[[0-9;?]*[a-zA-Z]//g' "$d/rapport.txt" | head -400
+		fi
+		printf "\n\n######## %s\n" "$(tt "Ton environnement" "Your environment")"
+		x="$(mktemp "${TMPDIR:-/tmp}/tdf_env.XXXXXX")" && debug_env "$x" && sed 's/^/  /' "$x" && rm -f "$x"
+		s="$(debug_resoudre 1)"
+		if [ -n "$s" ]; then
+			for x in "$s"/*; do
+				[ -f "$x" ] || continue
+				case "$x" in */env.txt|*/environnement.txt) continue ;; esac
+				printf "\n\n######## %s · %s\n" "$(tt "Journal" "Log")" "$(basename "$x")"
+				tail -n 300 "$x"
+			done
+		fi
+	} 2>/dev/null | sed -e "s#$HOME#~#g" ${login:+-e "s#$login#<login>#g"} > "$f"
+	voir_rapport "$f" "$(tt "Tout voir" "See everything")"
+}
