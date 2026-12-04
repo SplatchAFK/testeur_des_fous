@@ -2870,3 +2870,48 @@ CHRISTMAS CHALLENGES	RETOS DE NAVIDAD
 This challenge opens on December %d.	Este reto se abre el %d de diciembre.
 ◀ ▶ ▲ ▼ pick a day   Enter open the challenge   Esc back	◀ ▶ ▲ ▼ elegir un día   Intro abrir el reto   Esc volver
 Christmas challenges|One challenge a day until December 25: Octets, a Christmas outfit and a badge to earn.	Retos de Navidad|Un reto al día hasta el 25 de diciembre: Octets, un atuendo navideño y una insignia que ganar.
+\n   %sft_noel, the Christmas boss%s   	\n   %sft_noel, el jefe de Navidad%s   
+  %sdefeated!%s\n\n	  %s¡derrotado!%s\n\n
+  %s%d of 3 notches taken · %d/%d tests passed%s\n\n	  %s%d de 3 muescas quitadas · %d/%d pruebas superadas%s\n\n
+Christmas hat	Gorro de Navidad
+Christmas scarf	Bufanda de Navidad
+Red Christmas cape	Capa roja de Navidad
+Snow aura	Aura de nieve
+Candy cane sword	Espada bastón de caramelo
+Sewn by the watchers for the longest night of the year. It cannot be bought: it is won with the first 5 Christmas challenges.	Cosido por los vigías para la noche más larga del año. No se compra: se gana con los 5 primeros retos de Navidad.
+Knitted stitch after stitch, like code you read again. It goes to whoever passed 10 Christmas challenges.	Tejida punto a punto, como un código que se relee. Es para quien haya superado 10 retos de Navidad.
+Red like the City lanterns on festive nights. It is won with 15 Christmas challenges passed.	Roja como los farolillos de la Ciudad en las noches de fiesta. Se gana con 15 retos de Navidad superados.
+Snow that falls without ever reaching the ground. It follows whoever passed 20 Christmas challenges.	Una nieve que cae sin llegar nunca al suelo. Sigue a quien haya superado 20 retos de Navidad.
+Striped red and white, harder than it looks. It waits for whoever beat ft_noel and passed all 25 challenges.	Con rayas rojas y blancas, más dura de lo que parece. Espera a quien haya vencido a ft_noel y superado los 25 retos.
+%d Christmas challenges passed: %s joins your wardrobe	%d retos de Navidad superados: %s llega a tu guardarropa
+CHRISTMAS OUTFIT	ATUENDO DE NAVIDAD
+Christmas outfit complete: all 5 pieces are in your wardrobe.	Atuendo de Navidad completo: las 5 piezas están en tu guardarropa.
+Christmas outfit: %d/5 pieces · next piece, %s, at %d challenges passed	Atuendo de Navidad: %d/5 piezas · siguiente pieza, %s, con %d retos superados
+All 5 pieces are yours	Las 5 piezas son tuyas
+Hat, scarf, cape, aura and sword: the outfit is complete.	Gorro, bufanda, capa, aura y espada: el atuendo está completo.
+Piece %d/5: %s	Pieza %d/5: %s
+TODAY'S CHALLENGE	RETO DEL DÍA
+December %d: %s	%d de diciembre: %s
+Level %d · already passed. Come back tomorrow for the next one.	Nivel %d · ya superado. Vuelve mañana para el siguiente.
+Level %d · passed today, it earns extra Octets. Christmas challenges button.	Nivel %d · superado hoy, da Octets extra. Botón Retos de Navidad.
+A new challenge every day	Un nuevo reto cada día
+DEAL OF THE WEEK	OFERTA DE LA SEMANA
+NEW · v%s	NUEVO · v%s
+Christmas challenges and showcase	Retos de Navidad y escaparate
+ SHOWCASE 	 ESCAPARATE 
+won with the Christmas challenges: one piece every 5 challenges passed	se gana con los retos de Navidad: una pieza cada 5 retos superados
+Christmas calendar 2026	Calendario de Navidad 2026
+all 25 Christmas challenges passed	los 25 retos de Navidad superados
+%d more Christmas challenge(s) to win it. It cannot be bought.	%d reto(s) de Navidad más para ganarla. No se compra.
+The set at -20 %%, and also %s. Until Sunday, in Knight.	El conjunto a -20 %%, y también %s. Hasta el domingo, en Caballero.
+25 challenges, an outfit to win, a badge and a deal every week. Details: Settings, What's new.	25 retos, un atuendo que ganar, una insignia y una oferta cada semana. Detalles: Ajustes, Novedades.
+The Christmas update. From December 1 to 25, a challenge a day waits for you in the menu.\n\nInside:\n• 25 Christmas challenges, made for the occasion, in the 8 languages\n• ft_noel, the December 25 boss, and its 3 notches of life\n• a Christmas outfit to win piece by piece, and a badge\n• the main menu showcase and a deal every week\n• the fool's hat and a little snow\n\n◀ ▶ to turn the pages.	La actualización de Navidad. Del 1 al 25 de diciembre, te espera un reto al día en el menú.\n\nIncluye:\n• 25 retos de Navidad, creados para la ocasión, en los 8 idiomas\n• ft_noel, el jefe del 25 de diciembre, y sus 3 muescas de vida\n• un atuendo de Navidad que ganar pieza a pieza, y una insignia\n• el escaparate del menú principal y una oferta cada semana\n• el gorro del bufón y un poco de nieve\n\n◀ ▶ para pasar las páginas.
+The Christmas challenges	Los retos de Navidad
+Menu › Christmas challenges: a calendar of 25 boxes. Each day of December opens a new challenge, from level 1 to level 4.\n\nEnter on a box opens the subject. Write your code in the given folder, then 'Grade my code': the same grader as the exam, memory included.\n\nA challenge passed on the day it opens earns extra Octets.\n\nOn December 27, the calendar is put away: the 25 challenges stay in the Exercise bank, Christmas tab.	Menú › Retos de Navidad: un calendario de 25 casillas. Cada día de diciembre abre un reto nuevo, del nivel 1 al nivel 4.\n\nIntro en una casilla abre el enunciado. Escribe tu código en la carpeta indicada y luego «Corregir mi código»: el mismo corrector que el examen, memoria incluida.\n\nUn reto superado el día en que se abre da Octets extra.\n\nEl 27 de diciembre, el calendario se guarda: los 25 retos se quedan en el Banco de ejercicios, pestaña Navidad.
+The ft_noel boss	El jefe ft_noel
+On December 25, the last box hides ft_noel: the letter, the round of the houses and the sack, in a single program.\n\nIt has 3 notches of life. At each grading, the tester shows how many you took, and how many tests pass.\n\nAll its tests passed, with no leak: it is defeated.	El 25 de diciembre, la última casilla esconde ft_noel: la carta, la ronda por las casas y el saco, en un solo programa.\n\nTiene 3 muescas de vida. En cada corrección, el testeador muestra cuántas le has quitado y cuántas pruebas pasan.\n\nTodas sus pruebas superadas, sin fugas: queda derrotado.
+The Christmas outfit	El atuendo de Navidad
+It cannot be bought: it is won.\n\n• 5 challenges passed: the Christmas hat\n• 10: the Christmas scarf\n• 15: the red cape\n• 20: the snow aura\n• 25: the candy cane sword\n\nAll 25 challenges passed also give the 'Christmas calendar 2026' badge, in Stats › Badges.	No se compra: se gana.\n\n• 5 retos superados: el gorro de Navidad\n• 10: la bufanda de Navidad\n• 15: la capa roja\n• 20: el aura de nieve\n• 25: la espada bastón de caramelo\n\nLos 25 retos superados dan también la insignia «Calendario de Navidad 2026», en Stats › Insignias.
+The showcase and the deals	El escaparate y las ofertas
+On the right of the main menu, the showcase scrolls through what matters right now: the next piece of your outfit, today's challenge, the deal of the week and what's new.\n\nEvery Monday, a whole collection drops to -20 %, along with one piece from another collection. In the shop, lowered prices are marked '-20 %'.\n\nOn a small terminal, the showcase becomes a banner under the menu.	A la derecha del menú principal, el escaparate va mostrando lo importante del momento: la próxima pieza de tu atuendo, el reto del día, la oferta de la semana y las novedades.\n\nCada lunes, una colección entera baja a -20 %, junto con una pieza de otra colección. En la tienda, los precios rebajados llevan «-20 %».\n\nEn un terminal pequeño, el escaparate se convierte en una banda bajo el menú.
+Go there: Christmas challenges|	Ir: Retos de Navidad|

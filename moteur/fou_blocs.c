@@ -3,7 +3,7 @@
 #include <time.h>
 #include "fous.h"
 
-static int	noel_date(int *a, int *m, int *j)
+int	tdf_aujourdhui(int *a, int *m, int *j)
 {
 	const char	*e;
 	time_t		t;
@@ -28,7 +28,7 @@ int	tdf_noel_jour(void)
 	int	m;
 	int	j;
 
-	if (!noel_date(&a, &m, &j) || a != 2026 || m != 12 || j < 1 || j > 26)
+	if (!tdf_aujourdhui(&a, &m, &j) || a != 2026 || m != 12 || j < 1 || j > 26)
 		return (0);
 	return (j);
 }
@@ -44,9 +44,29 @@ int	tdf_noel_fini(void)
 	int	m;
 	int	j;
 
-	if (!noel_date(&a, &m, &j))
+	if (!tdf_aujourdhui(&a, &m, &j))
 		return (1);
 	return (a * 10000 + m * 100 + j >= 20261227);
+}
+
+long	tdf_semaine(void)
+{
+	int		a;
+	int		m;
+	int		j;
+	long	y;
+	long	era;
+	long	an;
+	long	jours;
+
+	if (!tdf_aujourdhui(&a, &m, &j))
+		return (0);
+	y = m <= 2 ? a - 1 : a;
+	era = (y >= 0 ? y : y - 399) / 400;
+	an = y - era * 400;
+	jours = era * 146097 + an * 365 + an / 4 - an / 100
+		+ (153 * (m > 2 ? m - 3 : m + 9) + 2) / 5 + j - 1 - 719468;
+	return ((jours + 3) / 7);
 }
 
 int	tdf_noel_visible(int jour)

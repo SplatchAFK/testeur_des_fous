@@ -28,6 +28,8 @@ const t_badge	g_badges[NBADGE] = {
 	{"Connecté", "Connected", "une sauvegarde rechargée", "a save reloaded", {90, 220, 220}},
 	{"Aidant", "Helper", "une trace créée pour « Nous aider »", "a trace made for \"Help us\"",
 		{255, 240, 160}},
+	{"Calendrier de Noël 2026", "Christmas calendar 2026", "les 25 défis de Noël réussis",
+		"all 25 Christmas challenges passed", {230, 70, 80}},
 };
 
 int	badge_has(int i)

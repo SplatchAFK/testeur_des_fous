@@ -646,7 +646,7 @@ static void	news_illu(const t_news *p, int x, int y, long t)
 	}
 	if (p->illu == 3)
 	{
-		c = 2 + (int)((t / 1500) % (g_ncollections - 2));
+		c = 2 + (int)((t / 1500) % (g_ncollections - 3));
 		tdf_look_collection(c, &lk);
 		text_at(x, y + 16, theme()->accent2, "                            ");
 		text_clip(x, y + 16, theme()->accent2, L(g_collections[c].fr, g_collections[c].en), 28);
@@ -728,7 +728,7 @@ static int	news_page(const t_news *p, int k, int np, const char **items, int n, 
 void	tdf_nouveautes(void)
 {
 	static char		discord[400];
-	t_news			p[8];
+	t_news			p[6];
 	const char		*items[3];
 	int				act[3];
 	int				k;
@@ -740,46 +740,41 @@ void	tdf_nouveautes(void)
 		L("Merci d'utiliser le testeur des fous. Une idée, un bug, une question ?", "Thanks for using the testeur des fous. An idea, a bug, a question?"),
 		L("Viens sur le serveur Discord, le lien est aussi en bas du menu principal :", "Join the Discord server, the link is also at the bottom of the main menu:"));
 	p[0] = (t_news){L("Bienvenue", "Welcome"),
-		L("Cette mise à jour suit le nouveau 42 Next : les 8 milestones, Time to Learn et les exams rattachés aux milestones.\n\nAu programme :\n• un holygraph en 8 milestones, avec les preuves de chaque projet\n• l'examen blanc pour préparer l'exam de la milestone 2\n• « Tout voir » : le détail complet de chaque test\n• le parchemin de correction et son chrono\n• des courbes refaites et tes compétences\n• les aperçus de la Personnalisation et le lien Discord dans le menu\n\n◀ ▶ pour tourner les pages.",
-			"This update follows the new 42 Next: the 8 milestones, Time to Learn and the exams tied to milestones.\n\nInside:\n• a holygraph in 8 milestones, with the proofs of each project\n• the mock exam to prepare the milestone 2 exam\n• 'See everything': the full detail of every test\n• the grading scroll and its timer\n• redone charts and your skills\n• Personalisation previews and the Discord link in the menu\n\n◀ ▶ to turn the pages."), 1, 0, 0};
-	p[1] = (t_news){L("Le holygraph en 8 milestones", "The holygraph in 8 milestones"),
-		L("Stats › Badges et holygraph : un chemin M1 → M8 avec les dates de ta rentrée (J-x).\n\nPour chaque projet, la liste de ses preuves : tests complets, rendu, norminette, commit poussé, code identique à celui testé. Vert : prêt à rendre. Orange : il manque quelque chose, le testeur te dit quoi.\n\nSi ton code change après le test, il repasse en orange « à revérifier ».\n\nEntrée sur un projet : le déclarer validé sur l'intra.",
-			"Stats › Badges and holygraph: a path M1 → M8 with the dates of your intake (D-x).\n\nFor each project, the list of its proofs: full tests, submission, norminette, pushed commit, same code as the tested one. Green: ready to submit. Orange: something is missing, the tester tells you what.\n\nIf your code changes after the test, it turns orange again, 'to check again'.\n\nEnter on a project: declare it validated on the intra."), 1, 0, 0};
-	p[2] = (t_news){L("L'exam de la milestone 2", "The milestone 2 exam"),
-		L("Depuis 42 Next, une milestone se valide avec ses projets et son exam.\n\nDans le holygraph, la milestone 2 a maintenant une ligne « Exam ». Pour la préparer : menu › Exam en C › examen blanc de 3 h. Réussis les 4 niveaux sans aide (100/100) : la preuve se coche toute seule.\n\nEnsuite, passe le vrai exam sur l'intra et déclare-le avec Entrée.",
-			"Since 42 Next, a milestone is validated with its projects and its exam.\n\nIn the holygraph, milestone 2 now has an 'Exam' line. To prepare: menu › C exam › 3-hour mock exam. Pass the 4 levels with no help (100/100): the proof ticks itself.\n\nThen take the real exam on the intra and declare it with Enter."), 1, 0, 0};
-	p[3] = (t_news){L("Tout voir", "See everything"),
-		L("Une nouvelle entrée du menu, sous « Revoir la dernière tentative ».\n\nElle montre tout : chaque test ligne par ligne, la sortie complète de la norminette, ce que le module a affiché, ton environnement et le journal de la session.\n\nEn mode correction, elle ajoute ce qui a échoué, sans code, à recopier dans ton retour de correction.",
-			"A new menu entry, under 'Review the last attempt'.\n\nIt shows everything: every test line by line, the full norminette output, what the module printed, your environment and the session log.\n\nIn grading mode, it adds what failed, without code, to copy into your grading feedback."), 1, 0, 0};
-	p[4] = (t_news){L("Le parchemin de correction", "The grading scroll"),
-		L("En mode correction, un parchemin remplace le chevalier à gauche du menu.\n\nCe que le testeur voit se coche tout seul : dossier choisi, vérifs de rendu, tous les tests, un test précis, Tout voir.\n\nLe reste se coche à la main, avec des points propres au projet du corrigé (memmove pour Libft, va_arg pour ft_printf, la statique pour get_next_line) et ton retour écrit.\n\nUn chrono discret dans le titre compte la durée de la correction.",
-			"In grading mode, a scroll replaces the knight on the left of the menu.\n\nWhat the tester sees ticks itself: folder picked, submission checks, all the tests, a single test, See everything.\n\nThe rest is ticked by hand, with points specific to the graded project (memmove for Libft, va_arg for ft_printf, the static for get_next_line) and your written feedback.\n\nA discreet timer in the title counts the grading time."), 1, 0, 0};
-	p[5] = (t_news){L("Courbes et compétences", "Charts and skills"),
-		L("Stats › Courbes : 3 pages de courbes (▲ ▼), dont la réussite par projet, les échecs relevés, ton avance sur l'échéance et la durée de tes tentatives.\n\nt change l'axe : par tentative, par jour ou par semaine. Entrée pour explorer : ◀ ▶ choisit un point et son détail s'affiche.\n\nStats › Compétences : caractères, chaînes, mémoire, allocation, listes chaînées, fonctions variadiques… ce que tes tests réussis montrent.",
-			"Stats › Charts: 3 pages of charts (▲ ▼), including success per project, failures found, your pace against the deadline and the duration of your attempts.\n\nt changes the axis: per attempt, per day or per week. Enter to explore: ◀ ▶ picks a point and shows its detail.\n\nStats › Skills: characters, strings, memory, allocation, linked lists, variadic functions… what your passed tests show."), 1, 0, 0};
-	p[6] = (t_news){L("Plus simple et plus clair", "Simpler and clearer"),
-		L("• Personnalisation : chaque objet s'affiche vraiment avant l'achat (titre, fou, bulles, curseur).\n• Le lien Discord est en bas du menu principal : un clic l'ouvre, sans Ctrl.\n• Échéances : les 8 milestones de la rentrée de novembre sont déjà remplies.\n• Les options de ligne de commande en double (--no-lore, -a, --anim…) sont retirées : tout se règle dans le menu.",
-			"• Personalisation: every item really shows before you buy it (title, fool, bubbles, cursor).\n• The Discord link is at the bottom of the main menu: one click opens it, no Ctrl.\n• Deadlines: the 8 milestones of the November intake are already filled in.\n• Duplicate command-line options (--no-lore, -a, --anim…) are removed: everything is set in the menu."), 1, 0, 2};
-	p[7] = (t_news){L("Et maintenant ?", "What now?"), discord, 1, 0, 0};
+		L("La mise à jour de Noël. Du 1er au 25 décembre, un défi par jour t'attend dans le menu.\n\nAu programme :\n• 25 défis de Noël, inventés pour l'occasion, dans les 8 langues\n• ft_noel, le boss du 25 décembre, et ses 3 crans de vie\n• une tenue de Noël à gagner pièce par pièce, et un badge\n• la vitrine du menu principal et une promo chaque semaine\n• le bonnet du fou et un peu de neige\n\n◀ ▶ pour tourner les pages.",
+			"The Christmas update. From December 1 to 25, a challenge a day waits for you in the menu.\n\nInside:\n• 25 Christmas challenges, made for the occasion, in the 8 languages\n• ft_noel, the December 25 boss, and its 3 notches of life\n• a Christmas outfit to win piece by piece, and a badge\n• the main menu showcase and a deal every week\n• the fool's hat and a little snow\n\n◀ ▶ to turn the pages."), 1, 0, 0};
+	p[1] = (t_news){L("Les défis de Noël", "The Christmas challenges"),
+		L("Menu › Défis de Noël : un calendrier de 25 cases. Chaque jour de décembre ouvre un nouveau défi, du niveau 1 au niveau 4.\n\nEntrée sur une case ouvre le sujet. Écris ton code dans le dossier indiqué, puis « Corriger mon code » : le même correcteur que l'exam, mémoire comprise.\n\nUn défi réussi le jour de son ouverture rapporte des Octets en plus.\n\nLe 27 décembre, le calendrier se range : les 25 défis restent dans la Banque d'exercices, onglet Noël.",
+			"Menu › Christmas challenges: a calendar of 25 boxes. Each day of December opens a new challenge, from level 1 to level 4.\n\nEnter on a box opens the subject. Write your code in the given folder, then 'Grade my code': the same grader as the exam, memory included.\n\nA challenge passed on the day it opens earns extra Octets.\n\nOn December 27, the calendar is put away: the 25 challenges stay in the Exercise bank, Christmas tab."), 1, 0, 3};
+	p[2] = (t_news){L("Le boss ft_noel", "The ft_noel boss"),
+		L("Le 25 décembre, la dernière case cache ft_noel : la lettre, la tournée des maisons et la hotte, dans un seul programme.\n\nIl a 3 crans de vie. À chaque correction, le testeur montre combien tu en as enlevé, et combien de tests passent.\n\nTous ses tests réussis, sans fuite : il est vaincu.",
+			"On December 25, the last box hides ft_noel: the letter, the round of the houses and the sack, in a single program.\n\nIt has 3 notches of life. At each grading, the tester shows how many you took, and how many tests pass.\n\nAll its tests passed, with no leak: it is defeated."), 1, 0, 0};
+	p[3] = (t_news){L("La tenue de Noël", "The Christmas outfit"),
+		L("Elle ne s'achète pas : elle se gagne.\n\n• 5 défis réussis : le bonnet de Noël\n• 10 : l'écharpe de Noël\n• 15 : la cape rouge\n• 20 : l'aura de neige\n• 25 : l'épée sucre d'orge\n\nLes 25 défis réussis donnent aussi le badge « Calendrier de Noël 2026 », dans Stats › Badges.",
+			"It cannot be bought: it is won.\n\n• 5 challenges passed: the Christmas hat\n• 10: the Christmas scarf\n• 15: the red cape\n• 20: the snow aura\n• 25: the candy cane sword\n\nAll 25 challenges passed also give the 'Christmas calendar 2026' badge, in Stats › Badges."), 1, 18, 1};
+	p[4] = (t_news){L("La vitrine et les promos", "The showcase and the deals"),
+		L("À droite du menu principal, la vitrine fait défiler ce qui compte en ce moment : la prochaine pièce de ta tenue, le défi du jour, la promo de la semaine et les nouveautés.\n\nChaque lundi, une collection entière passe à -20 %, avec une pièce d'une autre collection. Dans la boutique, les prix baissés sont marqués « -20 % ».\n\nSur un petit terminal, la vitrine devient un bandeau sous le menu.",
+			"On the right of the main menu, the showcase scrolls through what matters right now: the next piece of your outfit, today's challenge, the deal of the week and what's new.\n\nEvery Monday, a whole collection drops to -20 %, along with one piece from another collection. In the shop, lowered prices are marked '-20 %'.\n\nOn a small terminal, the showcase becomes a banner under the menu."), 1, tdf_promo_coll(), 1};
+	p[5] = (t_news){L("Et maintenant ?", "What now?"), discord, 1, 0, 0};
 	k = 0;
 	sel = 0;
-	while (k >= 0 && k < 8)
+	while (k >= 0 && k < 6)
 	{
 		n = 0;
 		if (p[k].aller)
 		{
 			act[n] = 2;
-			items[n++] = p[k].aller == 1 ? L("Y aller : rayon Collections|", "Go there: Collections aisle|")
+			items[n++] = p[k].aller == 3 ? L("Y aller : Défis de Noël|", "Go there: Christmas challenges|")
+				: p[k].aller == 1 ? L("Y aller : rayon Collections|", "Go there: Collections aisle|")
 				: L("Y aller : rayon Personnalisation|", "Go there: Personalisation aisle|");
 		}
-		act[n] = k < 7 ? 0 : 1;
-		items[n++] = k < 7 ? L("Page suivante|", "Next page|") : L("Voir le tuto|", "See the tutorial|");
+		act[n] = k < 5 ? 0 : 1;
+		items[n++] = k < 5 ? L("Page suivante|", "Next page|") : L("Voir le tuto|", "See the tutorial|");
 		act[n] = 3;
 		items[n++] = L("Fermer|", "Close|");
 		if (sel >= n)
 			sel = 0;
-		g_lien = k == 7 ? TDF_DISCORD : NULL;
-		r = news_page(&p[k], k, 8, items, n, &sel);
+		g_lien = k == 5 ? TDF_DISCORD : NULL;
+		r = news_page(&p[k], k, 6, items, n, &sel);
 		g_lien = NULL;
 		if (r == -1 || (r >= 0 && act[r] == 3))
 			return ;
@@ -788,6 +783,8 @@ void	tdf_nouveautes(void)
 			k += r == -2 ? -1 : 1;
 			sel = 0;
 		}
+		else if (act[r] == 2 && p[k].aller == 3)
+			tdf_noel_calendrier();
 		else if (act[r] == 2)
 			tdf_boutique(p[k].aller);
 		else if (act[r] == 1)
@@ -2341,7 +2338,7 @@ void	tdf_menu_params(void (*credits)(void))
 			act[n] = 6;
 			items[n++] = L("Revoir le tuto|Les 7 écrans qui présentent le testeur.", "Replay the tutorial|The 7 screens that present the tester.");
 			act[n] = 7;
-			items[n++] = tdf_nouveau("3.5") ? L("!Nouveautés|Les pages de la mise à jour : ce qui change, où le trouver, et le Discord.", "!What's new|The update pages: what changes, where to find it, and the Discord.")
+			items[n++] = tdf_nouveau("3.7") ? L("!Nouveautés|Les pages de la mise à jour : ce qui change, où le trouver, et le Discord.", "!What's new|The update pages: what changes, where to find it, and the Discord.")
 				: L("Nouveautés|Les pages de la mise à jour : ce qui change, où le trouver, et le Discord.", "What's new|The update pages: what changes, where to find it, and the Discord.");
 		}
 		snprintf(bl, sizeof(bl), "%s%s : %s|%s", tdf_nouveau("3.3") ? "!" : "", L("Bulles « Le savais-tu ? »", "'Did you know?' bubbles"),
@@ -2655,6 +2652,7 @@ static void	banque_exo(t_bx *b)
 				if (w)
 					fputs(tmp, w);
 			b->fait = (o ? pclose(o) : 1) == 0;
+			save_load();
 			if (w)
 				fclose(w);
 			tdf_derniere_ecrire("banque", NULL);
@@ -2813,6 +2811,152 @@ static void	noel_case(int x, int y, int w, int j, const t_bx *b, int choisi)
 	bgc(theme()->bg);
 }
 
+static void	noel_bdone(char *out, size_t n)
+{
+	FILE	*f;
+	char	path[700];
+	char	*line;
+	size_t	cap;
+
+	out[0] = '\0';
+	snprintf(path, sizeof(path), "%s/save.txt", g_savedir);
+	f = fopen(path, "r");
+	if (!f)
+		return ;
+	line = NULL;
+	cap = 0;
+	while (getline(&line, &cap, f) > 0)
+		if (!strncmp(line, "exam.bdone=", 11))
+		{
+			line[strcspn(line, "\r\n")] = '\0';
+			snprintf(out, n, "%s", line + 11);
+			break ;
+		}
+	free(line);
+	fclose(f);
+}
+
+int	tdf_noel_faits(void)
+{
+	char		v[2600];
+	const char	*p;
+	int			n;
+
+	noel_bdone(v, sizeof(v));
+	for (n = 0, p = v; (p = strstr(p, "noel:")); p += 5)
+		n += p == v || p[-1] == ',';
+	return (n);
+}
+
+int	tdf_noel_fait(const char *nom)
+{
+	char		v[2600];
+	char		k[80];
+	const char	*p;
+	size_t		l;
+
+	noel_bdone(v, sizeof(v));
+	snprintf(k, sizeof(k), "noel:%s", nom);
+	l = strlen(k);
+	for (p = v; (p = strstr(p, k)); p += l)
+		if ((p == v || p[-1] == ',') && (p[l] == ',' || p[l] == '\0'))
+			return (1);
+	return (0);
+}
+
+int	tdf_noel_du_jour(int jour, char *nom, size_t n, int *niv)
+{
+	static char		noms[26][48];
+	static int		nivs[26];
+	static int		pret;
+	char			p[1200];
+	char			l[200];
+	const char		*r;
+	DIR				*d;
+	struct dirent	*e;
+	FILE			*f;
+	int				j;
+	int				v;
+
+	r = getenv("TDF_RACINE") ? getenv("TDF_RACINE") : ".";
+	if (!pret)
+	{
+		pret = 1;
+		snprintf(p, sizeof(p), "%s/banque/noel", r);
+		d = opendir(p);
+		while (d && (e = readdir(d)))
+		{
+			if (e->d_name[0] == '.')
+				continue ;
+			snprintf(p, sizeof(p), "%s/banque/noel/%.200s/meta", r, e->d_name);
+			f = fopen(p, "r");
+			j = 0;
+			v = 0;
+			while (f && fgets(l, sizeof(l), f))
+			{
+				if (!strncmp(l, "jour=", 5))
+					j = atoi(l + 5);
+				else if (!strncmp(l, "niveau=", 7))
+					v = atoi(l + 7);
+			}
+			if (f)
+				fclose(f);
+			if (j >= 1 && j <= 25)
+			{
+				snprintf(noms[j], sizeof(noms[j]), "%.47s", e->d_name);
+				nivs[j] = v;
+			}
+		}
+		if (d)
+			closedir(d);
+	}
+	if (jour < 1 || jour > 25 || !noms[jour][0])
+		return (0);
+	snprintf(nom, n, "%s", noms[jour]);
+	*niv = nivs[jour];
+	return (1);
+}
+
+int	tdf_noel_piece(int i)
+{
+	static const char	*ids[5] = {"casque_noel", "deco_echarpe_noel", "cape_noel", "aura_neige", "arme_sucre_orge"};
+
+	if (i < 0)
+		i = 0;
+	if (i > 4)
+		i = 4;
+	return (item_find(ids[i]));
+}
+
+void	tdf_noel_recompenses(void)
+{
+	char	tmp[300];
+	int		n;
+	int		i;
+	int		it;
+	int		neuf;
+
+	if (tdf_correction(NULL, 0))
+		return ;
+	n = tdf_noel_faits();
+	neuf = 0;
+	for (i = 0; i < 5 && n >= (i + 1) * 5; i++)
+	{
+		it = tdf_noel_piece(i);
+		if (it < 0 || item_owned(it))
+			continue ;
+		item_own(it);
+		snprintf(tmp, sizeof(tmp), L("%d défis de Noël réussis : %s rejoint ta garde-robe",
+				"%d Christmas challenges passed: %s joins your wardrobe"), (i + 1) * 5, L(g_items[it].fr, g_items[it].en));
+		toast(L("TENUE DE NOËL", "CHRISTMAS OUTFIT"), tmp, rgb(230, 70, 80));
+		neuf = 1;
+	}
+	if (n >= 25 && badge_give(12))
+		neuf = 1;
+	if (neuf)
+		save_write();
+}
+
 void	tdf_noel_calendrier(void)
 {
 	static int	sel = -1;
@@ -2859,6 +3003,14 @@ void	tdf_noel_calendrier(void)
 		snprintf(tmp, sizeof(tmp), L("%d défis réussis sur 25 · un nouveau défi chaque jour jusqu'au 25 décembre",
 				"%d of 25 challenges passed · a new challenge every day until December 25"), ok);
 		center(2, ok == 25 ? rgb(140, 230, 170) : theme()->accent, tmp);
+		if (ok >= 25)
+			snprintf(tmp, sizeof(tmp), "%s", L("Tenue de Noël complète : les 5 pièces sont dans ta garde-robe.",
+					"Christmas outfit complete: all 5 pieces are in your wardrobe."));
+		else
+			snprintf(tmp, sizeof(tmp), L("Tenue de Noël : %d/5 pièces · prochaine pièce, %s, à %d défis réussis",
+					"Christmas outfit: %d/5 pieces · next piece, %s, at %d challenges passed"), ok / 5,
+				L(g_items[tdf_noel_piece(ok / 5)].fr, g_items[tdf_noel_piece(ok / 5)].en), (ok / 5 + 1) * 5);
+		center(3, rgb(255, 160, 160), tmp);
 		for (i = 0; i < 25; i++)
 		{
 			y = 5 + (i / 5) * 5;
@@ -2899,6 +3051,7 @@ void	tdf_noel_calendrier(void)
 		{
 			banque_exo(&g_bx[idx[sel + 1]]);
 			banque_charger();
+			tdf_noel_recompenses();
 			cls();
 		}
 	}

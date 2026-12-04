@@ -2870,3 +2870,48 @@ CHRISTMAS CHALLENGES	NOEL GÖREVLERİ
 This challenge opens on December %d.	Bu görev %d Aralık'ta açılır.
 ◀ ▶ ▲ ▼ pick a day   Enter open the challenge   Esc back	◀ ▶ ▲ ▼ gün seç   Enter görevi aç   Esc geri
 Christmas challenges|One challenge a day until December 25: Octets, a Christmas outfit and a badge to earn.	Noel görevleri|25 Aralık'a kadar her gün bir görev: Octets, bir Noel kıyafeti ve kazanılacak bir rozet.
+\n   %sft_noel, the Christmas boss%s   	\n   %sft_noel, Noel patronu%s   
+  %sdefeated!%s\n\n	  %syenildi!%s\n\n
+  %s%d of 3 notches taken · %d/%d tests passed%s\n\n	  %s3 çentikten %d tanesi alındı · %d/%d test geçti%s\n\n
+Christmas hat	Noel şapkası
+Christmas scarf	Noel atkısı
+Red Christmas cape	Kırmızı Noel pelerini
+Snow aura	Kar aurası
+Candy cane sword	Şeker baston kılıç
+Sewn by the watchers for the longest night of the year. It cannot be bought: it is won with the first 5 Christmas challenges.	Gözcüler tarafından yılın en uzun gecesi için dikildi. Satın alınamaz: ilk 5 Noel göreviyle kazanılır.
+Knitted stitch after stitch, like code you read again. It goes to whoever passed 10 Christmas challenges.	Yeniden okunan bir kod gibi ilmek ilmek örüldü. 10 Noel görevini geçen kişiye gider.
+Red like the City lanterns on festive nights. It is won with 15 Christmas challenges passed.	Bayram gecelerinde Şehir fenerleri gibi kırmızı. 15 Noel görevi geçilince kazanılır.
+Snow that falls without ever reaching the ground. It follows whoever passed 20 Christmas challenges.	Hiç yere değmeden yağan bir kar. 20 Noel görevini geçenin peşinden gelir.
+Striped red and white, harder than it looks. It waits for whoever beat ft_noel and passed all 25 challenges.	Kırmızı beyaz çizgili, göründüğünden daha sert. ft_noel'i yenen ve 25 görevin hepsini geçeni bekler.
+%d Christmas challenges passed: %s joins your wardrobe	%d Noel görevi geçildi: %s gardırobuna eklendi
+CHRISTMAS OUTFIT	NOEL KIYAFETİ
+Christmas outfit complete: all 5 pieces are in your wardrobe.	Noel kıyafeti tamam: 5 parçanın hepsi gardırobunda.
+Christmas outfit: %d/5 pieces · next piece, %s, at %d challenges passed	Noel kıyafeti: %d/5 parça · sonraki parça, %s, %d görev geçilince
+All 5 pieces are yours	5 parçanın hepsi senin
+Hat, scarf, cape, aura and sword: the outfit is complete.	Şapka, atkı, pelerin, aura ve kılıç: kıyafet tamam.
+Piece %d/5: %s	Parça %d/5: %s
+TODAY'S CHALLENGE	GÜNÜN GÖREVİ
+December %d: %s	%d Aralık: %s
+Level %d · already passed. Come back tomorrow for the next one.	Seviye %d · zaten geçildi. Sonraki için yarın gel.
+Level %d · passed today, it earns extra Octets. Christmas challenges button.	Seviye %d · bugün geçilirse ekstra Octets kazandırır. Noel görevleri düğmesi.
+A new challenge every day	Her gün yeni bir görev
+DEAL OF THE WEEK	HAFTANIN FIRSATI
+NEW · v%s	YENİ · v%s
+Christmas challenges and showcase	Noel görevleri ve vitrin
+ SHOWCASE 	 VİTRİN 
+won with the Christmas challenges: one piece every 5 challenges passed	Noel görevleriyle kazanılır: her 5 görevde bir parça
+Christmas calendar 2026	Noel takvimi 2026
+all 25 Christmas challenges passed	25 Noel görevinin hepsi geçildi
+%d more Christmas challenge(s) to win it. It cannot be bought.	Kazanmak için %d Noel görevi daha. Satın alınamaz.
+The set at -20 %%, and also %s. Until Sunday, in Knight.	Set -20 %%, ayrıca %s. Pazara kadar, Şövalye bölümünde.
+25 challenges, an outfit to win, a badge and a deal every week. Details: Settings, What's new.	25 görev, kazanılacak bir kıyafet, bir rozet ve her hafta bir fırsat. Ayrıntılar: Ayarlar, Yenilikler.
+The Christmas update. From December 1 to 25, a challenge a day waits for you in the menu.\n\nInside:\n• 25 Christmas challenges, made for the occasion, in the 8 languages\n• ft_noel, the December 25 boss, and its 3 notches of life\n• a Christmas outfit to win piece by piece, and a badge\n• the main menu showcase and a deal every week\n• the fool's hat and a little snow\n\n◀ ▶ to turn the pages.	Noel güncellemesi. 1-25 Aralık arasında menüde her gün bir görev seni bekliyor.\n\nİçinde:\n• bu iş için yazılmış 25 Noel görevi, 8 dilde\n• ft_noel, 25 Aralık patronu, ve 3 can çentiği\n• parça parça kazanılacak bir Noel kıyafeti ve bir rozet\n• ana menüdeki vitrin ve her hafta bir fırsat\n• soytarının şapkası ve biraz kar\n\n◀ ▶ sayfaları çevirmek için.
+The Christmas challenges	Noel görevleri
+Menu › Christmas challenges: a calendar of 25 boxes. Each day of December opens a new challenge, from level 1 to level 4.\n\nEnter on a box opens the subject. Write your code in the given folder, then 'Grade my code': the same grader as the exam, memory included.\n\nA challenge passed on the day it opens earns extra Octets.\n\nOn December 27, the calendar is put away: the 25 challenges stay in the Exercise bank, Christmas tab.	Menü › Noel görevleri: 25 kutulu bir takvim. Aralık'ın her günü 1. seviyeden 4. seviyeye yeni bir görev açar.\n\nBir kutuda Enter konuyu açar. Kodunu belirtilen klasöre yaz, sonra «Kodumu düzelt»: sınavdakiyle aynı düzeltici, bellek dahil.\n\nAçıldığı gün geçilen bir görev ekstra Octets kazandırır.\n\n27 Aralık'ta takvim kaldırılır: 25 görev Alıştırma bankasında, Noel sekmesinde kalır.
+The ft_noel boss	ft_noel patronu
+On December 25, the last box hides ft_noel: the letter, the round of the houses and the sack, in a single program.\n\nIt has 3 notches of life. At each grading, the tester shows how many you took, and how many tests pass.\n\nAll its tests passed, with no leak: it is defeated.	25 Aralık'ta son kutu ft_noel'i saklar: mektup, evlerin turu ve çuval, tek bir programda.\n\n3 can çentiği vardır. Her düzeltmede test aracı kaç tanesini aldığını ve kaç testin geçtiğini gösterir.\n\nTüm testleri sızıntısız geçildi: yenilmiştir.
+The Christmas outfit	Noel kıyafeti
+It cannot be bought: it is won.\n\n• 5 challenges passed: the Christmas hat\n• 10: the Christmas scarf\n• 15: the red cape\n• 20: the snow aura\n• 25: the candy cane sword\n\nAll 25 challenges passed also give the 'Christmas calendar 2026' badge, in Stats › Badges.	Satın alınamaz: kazanılır.\n\n• 5 görev geçildi: Noel şapkası\n• 10: Noel atkısı\n• 15: kırmızı pelerin\n• 20: kar aurası\n• 25: şeker baston kılıç\n\n25 görevin hepsi ayrıca Stats › Rozetler bölümünde «Noel takvimi 2026» rozetini verir.
+The showcase and the deals	Vitrin ve fırsatlar
+On the right of the main menu, the showcase scrolls through what matters right now: the next piece of your outfit, today's challenge, the deal of the week and what's new.\n\nEvery Monday, a whole collection drops to -20 %, along with one piece from another collection. In the shop, lowered prices are marked '-20 %'.\n\nOn a small terminal, the showcase becomes a banner under the menu.	Ana menünün sağındaki vitrin şu an önemli olanları sırayla gösterir: kıyafetinin sonraki parçası, günün görevi, haftanın fırsatı ve yenilikler.\n\nHer pazartesi bütün bir koleksiyon, başka bir koleksiyondan bir parçayla birlikte, -20 %, indirime girer. Mağazada indirimli fiyatlar «-20 %» ile işaretlenir.\n\nKüçük bir terminalde vitrin, menünün altında bir banda dönüşür.
+Go there: Christmas challenges|	Git: Noel görevleri|

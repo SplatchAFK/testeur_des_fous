@@ -2870,3 +2870,48 @@ CHRISTMAS CHALLENGES	РОЖДЕСТВЕНСКИЕ ЗАДАНИЯ
 This challenge opens on December %d.	Это задание откроется %d декабря.
 ◀ ▶ ▲ ▼ pick a day   Enter open the challenge   Esc back	◀ ▶ ▲ ▼ выбрать день   Enter открыть задание   Esc назад
 Christmas challenges|One challenge a day until December 25: Octets, a Christmas outfit and a badge to earn.	Рождественские задания|По заданию в день до 25 декабря: Octets, рождественский наряд и значок в награду.
+\n   %sft_noel, the Christmas boss%s   	\n   %sft_noel, рождественский босс%s   
+  %sdefeated!%s\n\n	  %sповержен!%s\n\n
+  %s%d of 3 notches taken · %d/%d tests passed%s\n\n	  %sснято %d из 3 делений · пройдено тестов: %d/%d%s\n\n
+Christmas hat	Рождественский колпак
+Christmas scarf	Рождественский шарф
+Red Christmas cape	Красный рождественский плащ
+Snow aura	Снежная аура
+Candy cane sword	Меч-леденец
+Sewn by the watchers for the longest night of the year. It cannot be bought: it is won with the first 5 Christmas challenges.	Сшит дозорными для самой длинной ночи в году. Его не купить: он достаётся за первые 5 рождественских заданий.
+Knitted stitch after stitch, like code you read again. It goes to whoever passed 10 Christmas challenges.	Связан петля за петлёй, как код, который перечитывают. Достаётся тому, кто прошёл 10 рождественских заданий.
+Red like the City lanterns on festive nights. It is won with 15 Christmas challenges passed.	Красный, как фонари Города в праздничные ночи. Достаётся за 15 пройденных рождественских заданий.
+Snow that falls without ever reaching the ground. It follows whoever passed 20 Christmas challenges.	Снег, который падает и никогда не касается земли. Он следует за тем, кто прошёл 20 рождественских заданий.
+Striped red and white, harder than it looks. It waits for whoever beat ft_noel and passed all 25 challenges.	В красно-белую полоску, крепче, чем кажется. Ждёт того, кто победил ft_noel и прошёл все 25 заданий.
+%d Christmas challenges passed: %s joins your wardrobe	Пройдено рождественских заданий: %d. %s попадает в твой гардероб
+CHRISTMAS OUTFIT	РОЖДЕСТВЕНСКИЙ НАРЯД
+Christmas outfit complete: all 5 pieces are in your wardrobe.	Рождественский наряд собран: все 5 предметов в твоём гардеробе.
+Christmas outfit: %d/5 pieces · next piece, %s, at %d challenges passed	Рождественский наряд: %d/5 предметов · следующий, %s, за %d пройденных заданий
+All 5 pieces are yours	Все 5 предметов твои
+Hat, scarf, cape, aura and sword: the outfit is complete.	Колпак, шарф, плащ, аура и меч: наряд собран.
+Piece %d/5: %s	Предмет %d/5: %s
+TODAY'S CHALLENGE	ЗАДАНИЕ ДНЯ
+December %d: %s	%d декабря: %s
+Level %d · already passed. Come back tomorrow for the next one.	Уровень %d · уже пройдено. Возвращайся завтра за следующим.
+Level %d · passed today, it earns extra Octets. Christmas challenges button.	Уровень %d · если пройти сегодня, дадут больше Octets. Кнопка «Рождественские задания».
+A new challenge every day	Каждый день новое задание
+DEAL OF THE WEEK	СКИДКА НЕДЕЛИ
+NEW · v%s	НОВОЕ · v%s
+Christmas challenges and showcase	Рождественские задания и витрина
+ SHOWCASE 	 ВИТРИНА 
+won with the Christmas challenges: one piece every 5 challenges passed	достаётся за рождественские задания: один предмет за каждые 5 пройденных
+Christmas calendar 2026	Рождественский календарь 2026
+all 25 Christmas challenges passed	все 25 рождественских заданий пройдены
+%d more Christmas challenge(s) to win it. It cannot be bought.	Ещё рождественских заданий до него: %d. Его не купить.
+The set at -20 %%, and also %s. Until Sunday, in Knight.	Комплект со скидкой 20 %%, а также %s. До воскресенья, в разделе «Рыцарь».
+25 challenges, an outfit to win, a badge and a deal every week. Details: Settings, What's new.	25 заданий, наряд в награду, значок и скидка каждую неделю. Подробности: Настройки, Что нового.
+The Christmas update. From December 1 to 25, a challenge a day waits for you in the menu.\n\nInside:\n• 25 Christmas challenges, made for the occasion, in the 8 languages\n• ft_noel, the December 25 boss, and its 3 notches of life\n• a Christmas outfit to win piece by piece, and a badge\n• the main menu showcase and a deal every week\n• the fool's hat and a little snow\n\n◀ ▶ to turn the pages.	Рождественское обновление. С 1 по 25 декабря в меню каждый день тебя ждёт задание.\n\nВнутри:\n• 25 рождественских заданий, написанных специально, на 8 языках\n• ft_noel, босс 25 декабря, и его 3 деления жизни\n• рождественский наряд, который собирается по предмету, и значок\n• витрина главного меню и скидка каждую неделю\n• колпак шута и немного снега\n\n◀ ▶ листать страницы.
+The Christmas challenges	Рождественские задания
+Menu › Christmas challenges: a calendar of 25 boxes. Each day of December opens a new challenge, from level 1 to level 4.\n\nEnter on a box opens the subject. Write your code in the given folder, then 'Grade my code': the same grader as the exam, memory included.\n\nA challenge passed on the day it opens earns extra Octets.\n\nOn December 27, the calendar is put away: the 25 challenges stay in the Exercise bank, Christmas tab.	Меню › Рождественские задания: календарь из 25 клеток. Каждый день декабря открывает новое задание, с 1 по 4 уровень.\n\nEnter на клетке открывает условие. Пиши код в указанной папке, затем «Проверить мой код»: тот же проверяющий, что и на экзамене, включая память.\n\nЗадание, пройденное в день открытия, приносит больше Octets.\n\n27 декабря календарь убирается: 25 заданий остаются в Банке упражнений, вкладка «Рождество».
+The ft_noel boss	Босс ft_noel
+On December 25, the last box hides ft_noel: the letter, the round of the houses and the sack, in a single program.\n\nIt has 3 notches of life. At each grading, the tester shows how many you took, and how many tests pass.\n\nAll its tests passed, with no leak: it is defeated.	25 декабря последняя клетка прячет ft_noel: письмо, обход домов и мешок, в одной программе.\n\nУ него 3 деления жизни. При каждой проверке тестер показывает, сколько ты снял и сколько тестов проходит.\n\nВсе тесты пройдены, без утечек: он побеждён.
+The Christmas outfit	Рождественский наряд
+It cannot be bought: it is won.\n\n• 5 challenges passed: the Christmas hat\n• 10: the Christmas scarf\n• 15: the red cape\n• 20: the snow aura\n• 25: the candy cane sword\n\nAll 25 challenges passed also give the 'Christmas calendar 2026' badge, in Stats › Badges.	Его не купить: его выигрывают.\n\n• 5 пройденных заданий: рождественский колпак\n• 10: рождественский шарф\n• 15: красный плащ\n• 20: снежная аура\n• 25: меч-леденец\n\nВсе 25 пройденных заданий дают ещё и значок «Рождественский календарь 2026» в Stats › Значки.
+The showcase and the deals	Витрина и скидки
+On the right of the main menu, the showcase scrolls through what matters right now: the next piece of your outfit, today's challenge, the deal of the week and what's new.\n\nEvery Monday, a whole collection drops to -20 %, along with one piece from another collection. In the shop, lowered prices are marked '-20 %'.\n\nOn a small terminal, the showcase becomes a banner under the menu.	Справа от главного меню витрина по очереди показывает то, что важно сейчас: следующий предмет твоего наряда, задание дня, скидку недели и новинки.\n\nКаждый понедельник целая коллекция дешевеет на -20 %, вместе с одним предметом из другой коллекции. В магазине сниженные цены отмечены «-20 %».\n\nВ маленьком терминале витрина становится полосой под меню.
+Go there: Christmas challenges|	Перейти: Рождественские задания|

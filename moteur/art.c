@@ -406,10 +406,15 @@ const t_idef	g_items[] = {
 	{"arme_fete", "Baguette en carton", "Cardboard wand", 7, 300, {250, 220, 60}, {0, 0, 0, 0, NULL}, 17, 0},
 	{"main_fete", "Assiette en carton", "Paper plate", 8, 200, {246, 246, 248}, {0, 0, 0, 0, NULL}, 17, 0},
 	{"fam_fete", "Chien déguisé en lion", "Dog dressed as a lion", 9, 350, {200, 120, 40}, {0, 0, 0, 0, NULL}, 17, 0},
-	{"aura_fete", "Confettis tristes", "Sad confetti", 10, 300, {150, 150, 160}, {0, 0, 0, 0, NULL}, 17, 0}
+	{"aura_fete", "Confettis tristes", "Sad confetti", 10, 300, {150, 150, 160}, {0, 0, 0, 0, NULL}, 17, 0},
+	{"casque_noel", "Bonnet de Noël", "Christmas hat", 4, -1, {214, 40, 52}, {0, 0, 0, 0, NULL}, 18, 0},
+	{"deco_echarpe_noel", "Écharpe de Noël", "Christmas scarf", 6, -1, {200, 34, 46}, {0, 0, 0, 0, NULL}, 18, 0},
+	{"cape_noel", "Cape rouge de Noël", "Red Christmas cape", 1, -1, {186, 30, 42}, {0, 0, 0, 0, NULL}, 18, 0},
+	{"aura_neige", "Aura de neige", "Snow aura", 10, -1, {235, 242, 255}, {0, 0, 0, 0, NULL}, 18, 0},
+	{"arme_sucre_orge", "Épée sucre d'orge", "Candy cane sword", 7, -1, {240, 60, 70}, {0, 0, 0, 0, NULL}, 18, 0}
 };
 
-const int	g_nitems = 237;
+const int	g_nitems = 242;
 
 const t_coll	g_collections[] = {
 	{"cite", "La Cité", "The City"},
@@ -429,10 +434,11 @@ const t_coll	g_collections[] = {
 	{"fruits", "Fruits", "Fruits"},
 	{"carton", "Carton et scotch", "Cardboard and tape"},
 	{"mauvaise", "Mauvaise idée", "Bad idea"},
-	{"deguisement", "Déguisement raté", "Failed costume"}
+	{"deguisement", "Déguisement raté", "Failed costume"},
+	{"noel", "Noël", "Christmas"}
 };
 
-const int	g_ncollections = 18;
+const int	g_ncollections = 19;
 
 int	item_find(const char *id)
 {
@@ -688,10 +694,15 @@ const t_coll	g_histoires[] = {
 	{"main_guide", "Un livre relié que le voyageur avait dû consulter souvent. La plupart des pages sont effacées. Sur la première, en lettres d'or : 42.", "A bound book the traveller must have read often. Most pages are blank now. On the first one, in gold letters: 42."},
 	{"fam_sonde", "Un petit appareil rond qui flottait au-dessus des ruines et suivait qui marchait. Il cherchait son maître. Il le cherche encore.", "A small round device that floated above the ruins and followed whoever walked by. It was looking for its owner. It still is."},
 	{"aura_etoiles", "Une poussière qui brille sans chaleur. Elle tombait de la fissure par où le voyageur était arrivé, et ne s'est jamais tout à fait posée.", "A dust that shines without warmth. It fell from the crack the traveller came through, and never quite settled."},
-	{"casque_moulinette", "Fait à l'image de la gardienne, avant qu'elle ne descende. Qui le porte sent la pierre de travers avant de la voir. Personne ne l'a gardé longtemps.", "Made in the image of the guardian, before she went down. Whoever wears it feels the crooked stone before seeing it. No one has kept it long."}
+	{"casque_moulinette", "Fait à l'image de la gardienne, avant qu'elle ne descende. Qui le porte sent la pierre de travers avant de la voir. Personne ne l'a gardé longtemps.", "Made in the image of the guardian, before she went down. Whoever wears it feels the crooked stone before seeing it. No one has kept it long."},
+	{"casque_noel", "Cousu par les veilleurs pour la plus longue nuit de l'année. On ne l'achète pas : on le gagne avec les 5 premiers défis de Noël.", "Sewn by the watchers for the longest night of the year. It cannot be bought: it is won with the first 5 Christmas challenges."},
+	{"deco_echarpe_noel", "Tricotée maille après maille, comme un code qu'on relit. Elle revient à qui a réussi 10 défis de Noël.", "Knitted stitch after stitch, like code you read again. It goes to whoever passed 10 Christmas challenges."},
+	{"cape_noel", "Rouge comme les lanternes de la Cité les soirs de fête. Elle se gagne avec 15 défis de Noël réussis.", "Red like the City lanterns on festive nights. It is won with 15 Christmas challenges passed."},
+	{"aura_neige", "Une neige qui tombe sans jamais toucher le sol. Elle suit qui a réussi 20 défis de Noël.", "Snow that falls without ever reaching the ground. It follows whoever passed 20 Christmas challenges."},
+	{"arme_sucre_orge", "Rayée de rouge et de blanc, plus dure qu'elle n'en a l'air. Elle attend qui a vaincu ft_noel et réussi les 25 défis.", "Striped red and white, harder than it looks. It waits for whoever beat ft_noel and passed all 25 challenges."}
 };
 
-const int	g_nhistoires = 230;
+const int	g_nhistoires = 235;
 
 const char	*item_histoire(int i)
 {
@@ -703,4 +714,41 @@ const char	*item_histoire(int i)
 		if (!strcmp(g_histoires[k].id, g_items[i].id))
 			return (L(g_histoires[k].fr, g_histoires[k].en));
 	return (NULL);
+}
+
+int	tdf_promo_coll(void)
+{
+	return (2 + (int)((tdf_semaine() % 16 + 16) % 16));
+}
+
+int	tdf_promo_objet(void)
+{
+	unsigned int	h;
+	int				n;
+	int				i;
+	int				c;
+
+	c = tdf_promo_coll();
+	for (n = 0, i = 0; i < g_nitems; i++)
+		n += g_items[i].price > 0 && g_items[i].collection != c;
+	if (!n)
+		return (-1);
+	h = ((unsigned int)tdf_semaine() * 2654435761u >> 8) % (unsigned int)n;
+	for (i = 0; i < g_nitems; i++)
+		if (g_items[i].price > 0 && g_items[i].collection != c && h-- == 0)
+			return (i);
+	return (-1);
+}
+
+int	tdf_promo(int i)
+{
+	return (i >= 0 && i < g_nitems && g_items[i].price > 0
+		&& (g_items[i].collection == tdf_promo_coll() || i == tdf_promo_objet()));
+}
+
+int	item_prix(int i)
+{
+	if (i < 0 || i >= g_nitems)
+		return (0);
+	return (tdf_promo(i) ? g_items[i].price * 4 / 5 : g_items[i].price);
 }

@@ -1245,6 +1245,9 @@ static int	en_trop(const t_xexo *x, const char *srcdir, char *liste, size_t n)
 	return (nb);
 }
 
+static int	g_tests_ok;
+static int	g_tests_n;
+
 static int	grade(const t_xexo *x, const char *srcdir, int generate)
 {
 	static char	out[XOUT];
@@ -1355,6 +1358,8 @@ static int	grade(const t_xexo *x, const char *srcdir, int generate)
 		}
 	}
 	r = i < ntests;
+	g_tests_ok = i;
+	g_tests_n = ntests;
 	if (!r)
 	{
 		i = memory_bonus(x, srcdir, argv, ntests);
@@ -2852,6 +2857,26 @@ static int	b_ext_grade(const t_bexo *b)
 	return (ok);
 }
 
+static void	boss_pv(int ok)
+{
+	int	crans;
+	int	i;
+
+	crans = g_tests_n > 0 ? g_tests_ok * 3 / g_tests_n : 0;
+	if (ok)
+		crans = 3;
+	else if (crans > 2)
+		crans = 2;
+	printf(L("\n   %sft_noel, le boss de Noël%s   ", "\n   %sft_noel, the Christmas boss%s   "), C_AC, C_R);
+	for (i = 0; i < 3; i++)
+		printf("%s%s%s", i < 3 - crans ? C_KO : C_D, i < 3 - crans ? "♥ " : "♡ ", C_R);
+	if (crans == 3)
+		printf(L("  %svaincu !%s\n\n", "  %sdefeated!%s\n\n"), C_OK, C_R);
+	else
+		printf(L("  %s%d cran(s) sur 3 enlevé(s) · %d/%d tests passés%s\n\n", "  %s%d of 3 notches taken · %d/%d tests passed%s\n\n"),
+			C_D, crans, g_tests_ok, g_tests_n, C_R);
+}
+
 static int	b_noel_grade(const t_bexo *b)
 {
 	t_xexo	x;
@@ -2865,8 +2890,12 @@ static int	b_noel_grade(const t_bexo *b)
 	ok = exo_lire(g_bankdir, b->name, &x);
 	g_st.trace = 2;
 	g_mem_strict = 1;
+	g_tests_ok = 0;
+	g_tests_n = 0;
 	ok = ok && grade(&x, src, 0) == 0;
 	g_mem_strict = 0;
+	if (b->jour == 25)
+		boss_pv(ok);
 	if (!ok)
 		trace_show(&x);
 	snprintf(g_bankdir, sizeof(g_bankdir), "%s", sauve);

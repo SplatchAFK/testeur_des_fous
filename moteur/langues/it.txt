@@ -2870,3 +2870,48 @@ CHRISTMAS CHALLENGES	SFIDE DI NATALE
 This challenge opens on December %d.	Questa sfida si apre il %d dicembre.
 ◀ ▶ ▲ ▼ pick a day   Enter open the challenge   Esc back	◀ ▶ ▲ ▼ scegli un giorno   Invio apri la sfida   Esc indietro
 Christmas challenges|One challenge a day until December 25: Octets, a Christmas outfit and a badge to earn.	Sfide di Natale|Una sfida al giorno fino al 25 dicembre: Octets, un completo natalizio e un distintivo da ottenere.
+\n   %sft_noel, the Christmas boss%s   	\n   %sft_noel, il boss di Natale%s   
+  %sdefeated!%s\n\n	  %ssconfitto!%s\n\n
+  %s%d of 3 notches taken · %d/%d tests passed%s\n\n	  %s%d tacche su 3 tolte · %d/%d test superati%s\n\n
+Christmas hat	Cappello di Natale
+Christmas scarf	Sciarpa di Natale
+Red Christmas cape	Mantello rosso di Natale
+Snow aura	Aura di neve
+Candy cane sword	Spada bastoncino di zucchero
+Sewn by the watchers for the longest night of the year. It cannot be bought: it is won with the first 5 Christmas challenges.	Cucito dai vegliatori per la notte più lunga dell'anno. Non si compra: si vince con le prime 5 sfide di Natale.
+Knitted stitch after stitch, like code you read again. It goes to whoever passed 10 Christmas challenges.	Lavorata a maglia punto dopo punto, come un codice che si rilegge. Va a chi ha superato 10 sfide di Natale.
+Red like the City lanterns on festive nights. It is won with 15 Christmas challenges passed.	Rosso come le lanterne della Città nelle notti di festa. Si vince con 15 sfide di Natale superate.
+Snow that falls without ever reaching the ground. It follows whoever passed 20 Christmas challenges.	Una neve che cade senza mai toccare terra. Segue chi ha superato 20 sfide di Natale.
+Striped red and white, harder than it looks. It waits for whoever beat ft_noel and passed all 25 challenges.	A strisce rosse e bianche, più dura di quanto sembri. Aspetta chi ha battuto ft_noel e superato tutte le 25 sfide.
+%d Christmas challenges passed: %s joins your wardrobe	%d sfide di Natale superate: %s entra nel tuo guardaroba
+CHRISTMAS OUTFIT	TENUTA DI NATALE
+Christmas outfit complete: all 5 pieces are in your wardrobe.	Tenuta di Natale completa: tutti i 5 pezzi sono nel tuo guardaroba.
+Christmas outfit: %d/5 pieces · next piece, %s, at %d challenges passed	Tenuta di Natale: %d/5 pezzi · prossimo pezzo, %s, a %d sfide superate
+All 5 pieces are yours	Tutti i 5 pezzi sono tuoi
+Hat, scarf, cape, aura and sword: the outfit is complete.	Cappello, sciarpa, mantello, aura e spada: la tenuta è completa.
+Piece %d/5: %s	Pezzo %d/5: %s
+TODAY'S CHALLENGE	SFIDA DEL GIORNO
+December %d: %s	%d dicembre: %s
+Level %d · already passed. Come back tomorrow for the next one.	Livello %d · già superata. Torna domani per la prossima.
+Level %d · passed today, it earns extra Octets. Christmas challenges button.	Livello %d · superata oggi, dà Octets in più. Pulsante Sfide di Natale.
+A new challenge every day	Una nuova sfida ogni giorno
+DEAL OF THE WEEK	OFFERTA DELLA SETTIMANA
+NEW · v%s	NOVITÀ · v%s
+Christmas challenges and showcase	Sfide di Natale e vetrina
+ SHOWCASE 	 VETRINA 
+won with the Christmas challenges: one piece every 5 challenges passed	si vince con le sfide di Natale: un pezzo ogni 5 sfide superate
+Christmas calendar 2026	Calendario di Natale 2026
+all 25 Christmas challenges passed	tutte le 25 sfide di Natale superate
+%d more Christmas challenge(s) to win it. It cannot be bought.	Ancora %d sfida/e di Natale per vincerlo. Non si compra.
+The set at -20 %%, and also %s. Until Sunday, in Knight.	L'insieme a -20 %%, e anche %s. Fino a domenica, in Cavaliere.
+25 challenges, an outfit to win, a badge and a deal every week. Details: Settings, What's new.	25 sfide, una tenuta da vincere, un distintivo e un'offerta ogni settimana. Dettagli: Impostazioni, Novità.
+The Christmas update. From December 1 to 25, a challenge a day waits for you in the menu.\n\nInside:\n• 25 Christmas challenges, made for the occasion, in the 8 languages\n• ft_noel, the December 25 boss, and its 3 notches of life\n• a Christmas outfit to win piece by piece, and a badge\n• the main menu showcase and a deal every week\n• the fool's hat and a little snow\n\n◀ ▶ to turn the pages.	L'aggiornamento di Natale. Dal 1 al 25 dicembre, ogni giorno una sfida ti aspetta nel menu.\n\nIn programma:\n• 25 sfide di Natale, create per l'occasione, nelle 8 lingue\n• ft_noel, il boss del 25 dicembre, e le sue 3 tacche di vita\n• una tenuta di Natale da vincere pezzo per pezzo, e un distintivo\n• la vetrina del menu principale e un'offerta ogni settimana\n• il cappello del giullare e un po' di neve\n\n◀ ▶ per sfogliare le pagine.
+The Christmas challenges	Le sfide di Natale
+Menu › Christmas challenges: a calendar of 25 boxes. Each day of December opens a new challenge, from level 1 to level 4.\n\nEnter on a box opens the subject. Write your code in the given folder, then 'Grade my code': the same grader as the exam, memory included.\n\nA challenge passed on the day it opens earns extra Octets.\n\nOn December 27, the calendar is put away: the 25 challenges stay in the Exercise bank, Christmas tab.	Menu › Sfide di Natale: un calendario di 25 caselle. Ogni giorno di dicembre apre una nuova sfida, dal livello 1 al livello 4.\n\nInvio su una casella apre il testo. Scrivi il tuo codice nella cartella indicata, poi «Correggi il mio codice»: lo stesso correttore dell'esame, memoria compresa.\n\nUna sfida superata il giorno in cui si apre dà Octets in più.\n\nIl 27 dicembre il calendario viene riposto: le 25 sfide restano nella Banca degli esercizi, scheda Natale.
+The ft_noel boss	Il boss ft_noel
+On December 25, the last box hides ft_noel: the letter, the round of the houses and the sack, in a single program.\n\nIt has 3 notches of life. At each grading, the tester shows how many you took, and how many tests pass.\n\nAll its tests passed, with no leak: it is defeated.	Il 25 dicembre, l'ultima casella nasconde ft_noel: la lettera, il giro delle case e il sacco, in un solo programma.\n\nHa 3 tacche di vita. A ogni correzione, il tester mostra quante gliene hai tolte e quanti test passano.\n\nTutti i test superati, senza perdite: è sconfitto.
+The Christmas outfit	La tenuta di Natale
+It cannot be bought: it is won.\n\n• 5 challenges passed: the Christmas hat\n• 10: the Christmas scarf\n• 15: the red cape\n• 20: the snow aura\n• 25: the candy cane sword\n\nAll 25 challenges passed also give the 'Christmas calendar 2026' badge, in Stats › Badges.	Non si compra: si vince.\n\n• 5 sfide superate: il cappello di Natale\n• 10: la sciarpa di Natale\n• 15: il mantello rosso\n• 20: l'aura di neve\n• 25: la spada bastoncino di zucchero\n\nTutte le 25 sfide superate danno anche il distintivo «Calendario di Natale 2026», in Stats › Distintivi.
+The showcase and the deals	La vetrina e le offerte
+On the right of the main menu, the showcase scrolls through what matters right now: the next piece of your outfit, today's challenge, the deal of the week and what's new.\n\nEvery Monday, a whole collection drops to -20 %, along with one piece from another collection. In the shop, lowered prices are marked '-20 %'.\n\nOn a small terminal, the showcase becomes a banner under the menu.	A destra del menu principale, la vetrina fa scorrere ciò che conta in questo momento: il prossimo pezzo della tua tenuta, la sfida del giorno, l'offerta della settimana e le novità.\n\nOgni lunedì un'intera collezione scende a -20 %, insieme a un pezzo di un'altra collezione. Nel negozio, i prezzi ribassati sono segnati «-20 %».\n\nSu un terminale piccolo, la vetrina diventa una fascia sotto il menu.
+Go there: Christmas challenges|	Vai: Sfide di Natale|

@@ -923,6 +923,201 @@ static void	bulle(t_zone *z, int nz, long anim)
 	}
 }
 
+static int	vitrine_cartes(int *c)
+{
+	int	n;
+
+	n = 0;
+	if (tdf_noel() && tdf_noel_jour() <= 25)
+	{
+		c[n++] = 0;
+		c[n++] = 1;
+	}
+	c[n++] = 2;
+	if (tdf_nouveau("3.7"))
+		c[n++] = 3;
+	return (n);
+}
+
+static void	vitrine_avatar(int x, int y, const t_look *lk, long t)
+{
+	t_canvas	cv;
+
+	cv_init(&cv, 28, 32);
+	avatar_draw(&cv, 0, 0, lk, t);
+	cv_print(&cv, x, y, theme()->bg);
+	cv_free(&cv);
+}
+
+typedef struct s_vit
+{
+	int		k;
+	int		nc;
+	int		cartes[4];
+	t_rgb	c;
+	t_look	lk;
+	char	tt[200];
+	char	st[200];
+	char	tx[300];
+}	t_vit;
+
+static void	vitrine_noel(t_vit *v, int faits)
+{
+	char	nom[64];
+	int		i;
+	int		niv;
+
+	if (v->k == 0)
+	{
+		v->c = rgb(230, 70, 80);
+		snprintf(v->tt, sizeof(v->tt), "%s", L("TENUE DE NOËL", "CHRISTMAS OUTFIT"));
+		i = tdf_noel_piece(faits / 5);
+		if (faits >= 25)
+		{
+			snprintf(v->st, sizeof(v->st), "%s", L("Les 5 pièces sont à toi", "All 5 pieces are yours"));
+			snprintf(v->tx, sizeof(v->tx), "%s", L("Bonnet, écharpe, cape, aura et épée : la tenue est complète.",
+					"Hat, scarf, cape, aura and sword: the outfit is complete."));
+		}
+		else
+		{
+			snprintf(v->st, sizeof(v->st), L("Pièce %d/5 : %s", "Piece %d/5: %s"), faits / 5 + 1, L(g_items[i].fr, g_items[i].en));
+			snprintf(v->tx, sizeof(v->tx), L("Encore %d défi(s) de Noël pour la gagner. Elle ne s'achète pas.",
+					"%d more Christmas challenge(s) to win it. It cannot be bought."), (faits / 5 + 1) * 5 - faits);
+		}
+		for (niv = 0; niv < 5; niv++)
+			if (tdf_noel_piece(niv) >= 0 && (niv <= faits / 5 || faits >= 25))
+				v->lk.eq[g_items[tdf_noel_piece(niv)].slot] = tdf_noel_piece(niv);
+		return ;
+	}
+	v->c = rgb(255, 205, 90);
+	snprintf(v->tt, sizeof(v->tt), "%s", L("DÉFI DU JOUR", "TODAY'S CHALLENGE"));
+	snprintf(v->st, sizeof(v->st), "%s", L("Un nouveau défi chaque jour", "A new challenge every day"));
+	if (!tdf_noel_du_jour(tdf_noel_jour(), nom, sizeof(nom), &niv))
+		return ;
+	snprintf(v->st, sizeof(v->st), L("%d décembre : %s", "December %d: %s"), tdf_noel_jour(), nom);
+	if (tdf_noel_fait(nom))
+		snprintf(v->tx, sizeof(v->tx), L("Niveau %d · déjà réussi. Reviens demain pour le suivant.",
+				"Level %d · already passed. Come back tomorrow for the next one."), niv);
+	else
+		snprintf(v->tx, sizeof(v->tx), L("Niveau %d · réussi aujourd'hui, il rapporte des Octets en plus. Bouton Défis de Noël.",
+				"Level %d · passed today, it earns extra Octets. Christmas challenges button."), niv);
+}
+
+static void	vitrine_remplir(t_vit *v, long anim)
+{
+	static long	cache_t = -100000;
+	static int	faits;
+	int			i;
+
+	v->nc = vitrine_cartes(v->cartes);
+	v->k = v->cartes[(anim / 7000) % v->nc];
+	if (anim - cache_t > 3000 || anim < cache_t)
+	{
+		faits = tdf_noel_faits();
+		cache_t = anim;
+	}
+	v->lk = g_save.look;
+	v->tx[0] = '\0';
+	if (v->k <= 1)
+		vitrine_noel(v, faits);
+	else if (v->k == 2)
+	{
+		v->c = rgb(255, 120, 200);
+		snprintf(v->tt, sizeof(v->tt), "%s", L("PROMO DE LA SEMAINE", "DEAL OF THE WEEK"));
+		snprintf(v->st, sizeof(v->st), "%s · -20 %%", L(g_collections[tdf_promo_coll()].fr, g_collections[tdf_promo_coll()].en));
+		i = tdf_promo_objet();
+		if (i >= 0)
+			snprintf(v->tx, sizeof(v->tx), L("L'ensemble à -20 %%, et aussi %s. Jusqu'à dimanche, dans Chevalier.",
+					"The set at -20 %%, and also %s. Until Sunday, in Knight."), L(g_items[i].fr, g_items[i].en));
+		tdf_look_collection(tdf_promo_coll(), &v->lk);
+	}
+	else
+	{
+		v->c = theme()->accent2;
+		snprintf(v->tt, sizeof(v->tt), L("NOUVEAU · v%s", "NEW · v%s"), TDF_VERSION);
+		snprintf(v->st, sizeof(v->st), "%s", L("Défis de Noël et vitrine", "Christmas challenges and showcase"));
+		snprintf(v->tx, sizeof(v->tx), "%s", L("25 défis, une tenue à gagner, un badge et une promo chaque semaine. Détails : Paramètres, Nouveautés.",
+				"25 challenges, an outfit to win, a badge and a deal every week. Details: Settings, What's new."));
+		for (i = 0; i < 5; i++)
+			if (tdf_noel_piece(i) >= 0)
+				v->lk.eq[g_items[tdf_noel_piece(i)].slot] = tdf_noel_piece(i);
+	}
+}
+
+static void	vitrine_points(const t_vit *v, int x, int y)
+{
+	int	i;
+
+	for (i = 0; i < v->nc; i++)
+		text_at(x + i * 2, y, v->cartes[i] == v->k ? v->c : theme()->dim, v->cartes[i] == v->k ? "●" : "○");
+}
+
+static void	vitrine(int x, int y, int w, int h, long anim)
+{
+	t_vit	v;
+
+	vitrine_remplir(&v, anim);
+	fill(x, y, w, h, theme()->bg);
+	box(x, y, w, h, mix(theme()->bg, v.c, 0.55));
+	text_at(x + 2, y, v.c, L(" VITRINE ", " SHOWCASE "));
+	vitrine_points(&v, x + w - 2 - v.nc * 2, y);
+	text_clip(x + 2, y + 1, v.c, v.tt, w - 4);
+	text_clip(x + 2, y + 2, theme()->text, v.st, w - 4);
+	if (h >= 23 && v.k == 1)
+		fou_petit(x + (w - g_fou_bloc_w) / 2, y + 4);
+	else if (h >= 23)
+		vitrine_avatar(x + (w - 28) / 2, y + 3, &v.lk, now_ms());
+	text_wrap(x + 2, h >= 23 ? y + 19 : y + 3, y + h - 1, w - 4, mix(theme()->text, theme()->dim, 0.3), v.tx);
+}
+
+static void	defile(int x, int y, int w, t_rgb c, const char *s, long anim)
+{
+	char		b[1400];
+	char		o[1400];
+	const char	*p;
+	int			n;
+	int			k;
+	size_t		i;
+
+	n = ulen(s);
+	if (n <= w || anim_off())
+	{
+		text_clip(x, y, c, s, w);
+		return ;
+	}
+	snprintf(b, sizeof(b), "%s     %s", s, s);
+	k = (int)((anim / 200) % (n + 5));
+	for (p = b; k > 0 && *p; k--)
+		for (p++; ((unsigned char)*p & 0xC0) == 0x80; p++)
+			;
+	for (i = 0, k = 0; p[i] && i < sizeof(o) - 1; i++)
+	{
+		if (((unsigned char)p[i] & 0xC0) != 0x80 && k++ == w)
+			break ;
+		o[i] = p[i];
+	}
+	o[i] = '\0';
+	text_at(x, y, c, o);
+}
+
+static void	vitrine_ligne(int x, int y, int w, long anim)
+{
+	t_vit	v;
+	char	l[500];
+
+	vitrine_remplir(&v, anim);
+	fill(x, y, w, 2, theme()->bg);
+	bgc(mix(theme()->bg, v.c, 0.35));
+	fg(rgb(255, 255, 255));
+	at(x, y);
+	out(L(" VITRINE ", " SHOWCASE "));
+	bgc(theme()->bg);
+	snprintf(l, sizeof(l), " %s · %s", v.tt, v.st);
+	text_clip(x + ulen(L(" VITRINE ", " SHOWCASE ")), y, v.c, l, w - ulen(L(" VITRINE ", " SHOWCASE ")) - v.nc * 2 - 2);
+	vitrine_points(&v, x + w - v.nc * 2, y);
+	defile(x + 1, y + 1, w - 1, mix(theme()->text, theme()->dim, 0.3), v.tx, anim);
+}
+
 static int	mu_largeur(t_mu *m)
 {
 	char	lab[200];
@@ -977,6 +1172,8 @@ static int	mu_ecran(t_mu *m, int *sel)
 	int		dw;
 	int		cx;
 	int		cy;
+	int		vh;
+	int		vx;
 
 	anim = 0;
 	prec = now_ms();
@@ -1063,7 +1260,13 @@ static int	mu_ecran(t_mu *m, int *sel)
 			}
 		}
 		nz = 0;
-		if (cols - (ix + iw + 3) - 3 >= 22)
+		vh = 0;
+		vx = ix + iw + 3;
+		if (!tdf_correction(NULL, 0) && cols - vx - 2 >= 34)
+			vh = rows - 4 >= y + 23 ? 23 : (rows - 4 >= y + 7 ? 7 : 0);
+		if (vh)
+			vitrine(vx, y, cols - vx - 2 > 40 ? 40 : cols - vx - 2, vh, anim);
+		if (!vh && cols - (ix + iw + 3) - 3 >= 22)
 			zones[nz++] = (t_zone){ix + iw + 3, y + 1, y + 1 + m->n * (rows >= y + 2 * m->n + 10 ? 2 : 1), cols - (ix + iw + 3) - 3};
 		if (bx - 4 >= 22)
 			zones[nz++] = (t_zone){2, y + 1, y + 21 < rows - 3 ? (y + 21 < y + 2 + m->n * (rows >= y + 2 * m->n + 10 ? 2 : 1)
@@ -1077,9 +1280,12 @@ static int	mu_ecran(t_mu *m, int *sel)
 		i = y + 2 + m->n * (rows >= y + 2 * m->n + 10 ? 2 : 1);
 		if (strchr(m->items[*sel], '|') && i < rows - 2)
 		{
-			fill(ix, i, cols - ix - 1, 2, theme()->bg);
-			text_wrap(ix + 1, i, i + 2, cols - ix - 3 > 60 ? 60 : cols - ix - 3, theme()->accent, strchr(m->items[*sel], '|') + 1);
+			k = vh ? vx - ix - 3 : (cols - ix - 3 > 60 ? 60 : cols - ix - 3);
+			fill(ix, i, vh ? vx - ix - 1 : cols - ix - 1, vh ? 4 : 2, theme()->bg);
+			text_wrap(ix + 1, i, i + (vh ? 4 : 2), k, theme()->accent, strchr(m->items[*sel], '|') + 1);
 		}
+		if (!vh && !tdf_correction(NULL, 0) && i + 4 < rows - 3 && cols - ix - 2 >= 40)
+			vitrine_ligne(ix, i + 3, cols - ix - 2 > 64 ? 64 : cols - ix - 2, anim);
 		dq = rows - 2;
 		dz = 0;
 		dx = 0;
@@ -1153,6 +1359,7 @@ int	tdf_menu_principal(void (*profile)(void), void (*boss)(void), void (*credits
 	}
 	while (1)
 	{
+		tdf_noel_recompenses();
 		mu_charger(&m);
 		if (sel >= m.n)
 			sel = 0;
@@ -1362,7 +1569,7 @@ static void	coll_compte(int c, int g, int *own, int *tot, long *manque)
 			if (item_owned(i))
 				(*own)++;
 			else if (g_items[i].price > 0)
-				*manque += g_items[i].price;
+				*manque += item_prix(i);
 		}
 }
 
@@ -1513,7 +1720,7 @@ static int	price_of(const t_shopst *s, int id)
 	if (s->tab == TAB_PERSO)
 		return (g_perso[id].prix);
 	if (tab_slot(s->tab) >= 0)
-		return (g_items[id].price);
+		return (g_items[id].price < 0 ? -1 : item_prix(id));
 	if (s->tab == NSLOT)
 		return (g_themes[id].price);
 	return (title_price(id));
@@ -1616,7 +1823,7 @@ static void	coll_entree(const t_shopst *s, int code, int x, int y)
 		for (i = 0; i < g_nitems; i++)
 			if (coll_piece(code / 3, code % 3, i) && !item_owned(i) && g_items[i].price > 0)
 			{
-				g_save.octets -= g_items[i].price;
+				g_save.octets -= item_prix(i);
 				item_own(i);
 			}
 	}
@@ -1936,6 +2143,11 @@ void	screen_shop(int wardrobe)
 					out(L("complète", "complete"));
 				else
 					outf("%d/%d", r1, rt);
+				if (ids[i] / 3 == tdf_promo_coll() && r1 < rt)
+				{
+					fg(rgb(255, 120, 200));
+					out("  -20 %");
+				}
 			}
 			else if (equipped(&s, ids[i]))
 				out(L("ÉQUIPÉ  ", "EQUIPPED"));
@@ -1950,6 +2162,11 @@ void	screen_shop(int wardrobe)
 			{
 				fg(g_save.octets >= price_of(&s, ids[i]) ? rgb(255, 215, 0) : theme()->dim);
 				outf("%4d ◈  ", price_of(&s, ids[i]));
+				if (tab_slot(s.tab) >= 0 && tdf_promo(ids[i]))
+				{
+					fg(rgb(255, 120, 200));
+					out("-20 %");
+				}
 			}
 			bgc(theme()->bg);
 		}
@@ -2108,8 +2325,12 @@ void	screen_shop(int wardrobe)
 			{
 				if (price_of(&s, id) < 0)
 				{
-					toast(L("EXCLUSIF", "EXCLUSIVE"), L("réservé aux Vétérans de la Libft (testeur printf)",
-							"for Libft Veterans only (printf tester)"), rgb(255, 200, 80));
+					if (tab_slot(s.tab) >= 0 && g_items[id].collection == 18)
+						toast(L("EXCLUSIF", "EXCLUSIVE"), L("à gagner avec les Défis de Noël : une pièce tous les 5 défis réussis",
+								"won with the Christmas challenges: one piece every 5 challenges passed"), rgb(230, 70, 80));
+					else
+						toast(L("EXCLUSIF", "EXCLUSIVE"), L("réservé aux Vétérans de la Libft (testeur printf)",
+								"for Libft Veterans only (printf tester)"), rgb(255, 200, 80));
 					cls();
 					continue ;
 				}

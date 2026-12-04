@@ -153,6 +153,11 @@ static void	aura(t_canvas *c, int x, int y, int item, long t)
 			if (k % 2)
 				cv_px(c, px, py + 1, mix(rgb(234, 142, 72), rgb(90, 30, 14), ph));
 		}
+		else if (!strcmp(id, "aura_neige"))
+		{
+			py = y + (int)(ph * 30);
+			cv_px(c, px + (int)lround(sin(ph * 6.28 + k)), py, mix(rgb(250, 252, 255), rgb(150, 170, 200), ph * 0.6));
+		}
 		else if (g_items[item].collection > 1)
 		{
 			if (k % 2)

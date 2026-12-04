@@ -1,6 +1,6 @@
 # Le testeur des fous
 
-> **Version 3.6.6** · [nouveautés](docs/nouveautes/3.6.md) · [historique](CHANGELOG.md) · créé et vibe-codé par **Splatch** (`romasant`) pour les étudiants de 42 Next · projet étudiant non officiel.
+> **Version 3.7.0** · [nouveautés](docs/nouveautes/3.7.md) · [historique](CHANGELOG.md) · créé et vibe-codé par **Splatch** (`romasant`) pour les étudiants de 42 Next · projet étudiant non officiel.
 
 **Un seul testeur pour Libft, ft_printf et get_next_line, un examshell en C, une banque d'exercices et un mode correction.** Il teste comme la moulinette, ne contient aucune solution et n'écrit rien à ta place : il casse ton code et te montre où regarder. Tout se fait aux flèches, dans un seul menu.
 
@@ -25,7 +25,7 @@ Mets ton terminal en plein écran, choisis ta langue, suis le tuto (7 écrans, t
 
 Astuce : Paramètres › « Installer la commande tdf », puis `tdf` suffit dans n'importe quel dossier. Le testeur se met à jour tout seul au lancement (une vérification par heure au plus) ; `tdf maj` force la mise à jour. Tu as supprimé puis recloné le testeur ailleurs ? Paramètres › « Réinstaller la commande tdf ».
 
-Après chaque mise à jour, Paramètres › « Nouveautés » montre ce qui a changé, page par page, avec un bouton pour y aller ([nouveautés de la 3.6](docs/nouveautes/3.6.md)).
+Après chaque mise à jour, Paramètres › « Nouveautés » montre ce qui a changé, page par page, avec un bouton pour y aller ([nouveautés de la 3.7](docs/nouveautes/3.7.md)).
 
 ## Tester ton projet
 
@@ -82,11 +82,17 @@ La correction compile avec `cc -Wall -Wextra -Werror`, refuse les fonctions non 
 
 ## La banque d'exercices
 
-95 exercices au choix, en 8 langues : 58 pour l'exam, 21 d'entraînement Libft, 16 d'entraînement printf. ◀ ▶ change d'onglet, Entrée ouvre le sujet, puis « Corriger mon code ». Un exercice qui fuit ou qui a une erreur mémoire (ASan, UBSan) est refusé, avec le rapport dans la trace.
+120 exercices au choix, en 8 langues : 58 pour l'exam, 21 d'entraînement Libft, 16 d'entraînement printf et les 25 défis de Noël. ◀ ▶ change d'onglet, Entrée ouvre le sujet, puis « Corriger mon code ». Un exercice qui fuit ou qui a une erreur mémoire (ASan, UBSan) est refusé, avec le rapport dans la trace.
+
+## Les défis de Noël
+
+Du 1er au 25 décembre, menu principal › **Défis de Noël** : un calendrier de 25 cases, un nouveau défi chaque jour, écrit pour l'occasion dans les 8 langues, corrigé comme à l'exam. Le 25, le boss **ft_noel** et ses 3 crans de vie. Tous les 5 défis réussis, une pièce de la tenue de Noël (elle ne s'achète pas), et le badge « Calendrier de Noël 2026 » pour les 25. Le 27 décembre, le calendrier se range : les défis restent dans la banque, onglet Noël.
+
+<p align="center"><img src="docs/captures/noel.png" width="720" alt="Le calendrier des défis de Noël"></p>
 
 ## Ta progression
 
-Chaque test réussi rapporte de l'expérience et des Octets. Dépense-les dans la boutique : 17 collections de tenues (dont le voyageur galactique) à essayer en entier, une recherche par nom (touche /), et un rayon Personnalisation qui change le testeur lui-même (couleurs du menu, curseur, emblème, teintures), avec un aperçu avant l'achat. Habille ton chevalier dans la garde-robe (il est animé, ça se coupe dans Paramètres › Réglages › Animations) et exporte-le en image SVG animée avec la touche E pour ton profil GitHub, suis tes courbes dans Stats (par tentative, par jour ou par semaine, touche t) et tes compétences (chaînes, mémoire, listes chaînées…), et découvre l'histoire de « la Cité qui compile » en pixel art (c'est un testeur, pas un jeu vidéo : tout se coupe dans les options).
+Chaque test réussi rapporte de l'expérience et des Octets. Dépense-les dans la boutique : 18 collections de tenues (dont le voyageur galactique) à essayer en entier, une promo chaque semaine (une collection et une pièce à -20 %, annoncées dans la vitrine du menu principal), une recherche par nom (touche /), et un rayon Personnalisation qui change le testeur lui-même (couleurs du menu, curseur, emblème, teintures), avec un aperçu avant l'achat. Habille ton chevalier dans la garde-robe (il est animé, ça se coupe dans Paramètres › Réglages › Animations) et exporte-le en image SVG animée avec la touche E pour ton profil GitHub, suis tes courbes dans Stats (par tentative, par jour ou par semaine, touche t) et tes compétences (chaînes, mémoire, listes chaînées…), et découvre l'histoire de « la Cité qui compile » en pixel art (c'est un testeur, pas un jeu vidéo : tout se coupe dans les options).
 
 <p align="center"><img src="docs/captures/boutique.png" width="720" alt="La boutique : chaque collection s'essaie en entier sur ton chevalier avant l'achat"></p>
 

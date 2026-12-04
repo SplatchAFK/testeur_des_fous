@@ -456,7 +456,7 @@ extern t_caps	g_caps;
 # define NEXO 21
 # define NACH 18
 
-# define NBADGE 12
+# define NBADGE 13
 
 typedef struct s_badge
 {
@@ -812,6 +812,17 @@ int				tdf_noel(void);
 int				tdf_noel_jour(void);
 int				tdf_noel_fini(void);
 int				tdf_noel_visible(int jour);
+int				tdf_aujourdhui(int *a, int *m, int *j);
+long			tdf_semaine(void);
+int				tdf_promo_coll(void);
+int				tdf_promo_objet(void);
+int				tdf_promo(int i);
+int				item_prix(int i);
+int				tdf_noel_piece(int i);
+int				tdf_noel_faits(void);
+int				tdf_noel_fait(const char *nom);
+int				tdf_noel_du_jour(int jour, char *nom, size_t n, int *niv);
+void			tdf_noel_recompenses(void);
 const unsigned char	(*tdf_fou_bloc(void))[30][2][4];
 const unsigned char	(*tdf_fou_bloc_anim(long t))[30][2][4];
 int				entete_police_largeur(const char *mot);

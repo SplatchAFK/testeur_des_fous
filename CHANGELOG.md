@@ -2,6 +2,18 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.7.0 · 2026-12-04
+
+Mise à jour de Noël :
+- Défis de Noël : nouvelle entrée du menu principal, un calendrier de 25 cases. Du 1er au 25 décembre, un défi s'ouvre chaque jour (niveaux 1 à 4), écrit pour l'occasion dans les 8 langues, corrigé avec le correcteur de l'exam (mémoire comprise). Un défi réussi le jour de son ouverture rapporte des Octets en plus. Le 27 décembre, le calendrier se range ; les 25 défis restent dans la banque, nouvel onglet Noël.
+- Le 25 décembre, le boss ft_noel : 3 crans de vie, et à chaque correction le nombre de crans enlevés et de tests passés.
+- Tenue de Noël (bonnet, écharpe, cape rouge, aura de neige, épée sucre d'orge) : une pièce tous les 5 défis réussis, elle ne s'achète pas. Nouvelle collection Noël dans la boutique pour l'essayer en entier. Badge « Calendrier de Noël 2026 » pour les 25 défis.
+- Vitrine dans le menu principal : la prochaine pièce de la tenue, le défi du jour, la promo de la semaine et les nouveautés, qui défilent. Sur un terminal plus petit, une version compacte ou un bandeau sous le menu.
+- Promos : chaque lundi, une collection entière et une pièce d'une autre collection passent à -20 % jusqu'au dimanche, marquées « -20 % » dans la boutique.
+- Le fou porte un bonnet de Noël, dont le pompon bouge, et un peu de neige tombe sur le menu en décembre.
+- Paramètres › Nouveautés : 6 pages sur la 3.7, avec un bouton vers les défis et la boutique.
+- Correction : après « Corriger mon code » dans la banque, la sauvegarde est relue, pour ne plus perdre les Octets gagnés pendant la correction en revenant au menu.
+
 ## 3.6.6 · 2026-12-02
 
 - ft_printf : le mode valgrind (et le passage 2/2 du debug avancé) ne casse plus tous les tests quand valgrind est installé sans ses en-têtes (`valgrind/memcheck.h`, paquet valgrind-devel, souvent absent des postes 42). Avant, le testeur ne se liait plus : 0 test, et rien dans les Stats. Maintenant il le dit et teste avec ASan + UBSan à la place ; en debug avancé, le passage 2/2 est sauté.
