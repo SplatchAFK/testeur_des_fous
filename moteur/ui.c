@@ -155,14 +155,16 @@ static void	fou_petit(int x, int y)
 	t_rgb				cb;
 	int					r;
 	int					c;
+	const unsigned char	(*fb)[30][2][4];
 
+	fb = anim_off() || tdf_correction(NULL, 0) ? tdf_fou_bloc() : tdf_fou_bloc_anim(now_ms());
 	for (r = 0; r < g_fou_bloc_h; r++)
 	{
 		at(x, y + r);
 		for (c = 0; c < g_fou_bloc_w; c++)
 		{
-			h = tdf_fou_bloc()[r][c][0];
-			b = tdf_fou_bloc()[r][c][1];
+			h = fb[r][c][0];
+			b = fb[r][c][1];
 			ch = perso_fou(rgb(h[0], h[1], h[2]));
 			cb = perso_fou(rgb(b[0], b[1], b[2]));
 			bgc(b[3] && h[3] ? lumiere(x + c, y + r, cb.r, cb.g, cb.b) : theme()->bg);
@@ -807,33 +809,6 @@ static int	bulle_couper(const char *s, int w, char l[][200], int max)
 	return (*s ? -1 : n);
 }
 
-static const char	*astuce_noel(int i)
-{
-	if (i == 0)
-		return (L("Un nouveau défi de Noël s'ouvre chaque jour jusqu'au 25 décembre : bouton ✦ du menu.",
-				"A new Christmas challenge opens every day until December 25: the ✦ button of the menu."));
-	if (i == 1)
-		return (L("Un défi de Noël réussi le jour même rapporte deux fois plus d'Octets.",
-				"A Christmas challenge passed on its own day earns twice the Octets."));
-	if (i == 2)
-		return (L("Tous les 5 défis de Noël réussis, une pièce de la tenue de Noël rejoint ta garde-robe.",
-				"Every 5 Christmas challenges passed, a piece of the Christmas outfit joins your wardrobe."));
-	if (i == 3)
-		return (L("Le 25 décembre, un boss t'attend derrière la dernière case du calendrier.",
-				"On December 25, a boss waits behind the last box of the calendar."));
-	if (i == 4)
-		return (L("Après Noël, les défis restent dans la Banque d'exercices, onglet Noël.",
-				"After Christmas, the challenges stay in the Exercise bank, Christmas tab."));
-	if (i == 5)
-		return (L("Une fuite mémoire, c'est un cadeau jamais ouvert : il prend de la place pour rien.",
-				"A memory leak is a gift never opened: it takes up space for nothing."));
-	if (i == 6)
-		return (L("Le Père Noël vérifie sa liste deux fois. Ton code mérite aussi deux relectures.",
-				"Santa checks his list twice. Your code deserves two reviews too."));
-	return (L("Un malloc sans free, c'est une guirlande qui reste allumée toute l'année.",
-			"A malloc with no free is a garland left on all year long."));
-}
-
 static void	neige(int cols, int rows, long anim)
 {
 	unsigned int	h;
@@ -879,13 +854,11 @@ static void	bulle_choisir(t_zone *z, int nz, long anim)
 		i = rand() % 100 < 35 ? NB_ASTUCES + (rand() % 12 == 0 ? rand() % NB_BLAGUES
 				: NB_BLAGUES + rand() % (NB_ROSES - NB_BLAGUES)) : rand() % NB_ASTUCES;
 	while (i == g_bulle.prec);
-	if (tdf_noel() && rand() % 100 < 35)
-		i = 1000 + rand() % 8;
 	g_bulle.w = q->w < 34 ? q->w : 34;
 	g_bulle.n = 0;
-	if (i < NB_ASTUCES || i >= 1000)
+	if (i < NB_ASTUCES)
 		snprintf(g_bulle.l[g_bulle.n++], 200, "%s", L("Le savais-tu ?", "Did you know?"));
-	k = bulle_couper(i >= 1000 ? astuce_noel(i - 1000) : astuce(i), g_bulle.w, g_bulle.l + g_bulle.n, 9 - g_bulle.n);
+	k = bulle_couper(astuce(i), g_bulle.w, g_bulle.l + g_bulle.n, 9 - g_bulle.n);
 	if (k < 0 || q->y1 - q->y0 < g_bulle.n + k)
 	{
 		g_bulle.suite = anim + 500;
@@ -939,10 +912,7 @@ static void	bulle(t_zone *z, int nz, long anim)
 		box(g_bulle.x - 1, g_bulle.y - 1, g_bulle.w + 2, g_bulle.n + 2, c);
 	for (i = 0; i < g_bulle.n; i++)
 	{
-		if (g_bulle.cur >= 1000)
-			base = i == 0 ? rgb(255, 120, 120) : rgb(175, 245, 190);
-		else
-			base = g_bulle.cur >= NB_ASTUCES ? rgb(255, 140, 220) : (i == 0 ? rgb(255, 190, 70) : rgb(255, 255, 85));
+		base = g_bulle.cur >= NB_ASTUCES ? rgb(255, 140, 220) : (i == 0 ? rgb(255, 190, 70) : rgb(255, 255, 85));
 		if (dt < 350)
 			c = mix(theme()->bg, base, dt / 350.0);
 		else if (dt > 14000)
