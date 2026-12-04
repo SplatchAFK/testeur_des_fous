@@ -261,6 +261,8 @@ void	toast(const char *title, const char *msg, t_rgb c)
 	w = ulen(msg) + 8;
 	if (w < ulen(title) + 8)
 		w = ulen(title) + 8;
+	if (w > term_cols())
+		w = term_cols();
 	t0 = now_ms();
 	while ((t = now_ms() - t0) < anim_ms(1700) + 300)
 	{
@@ -274,8 +276,8 @@ void	toast(const char *title, const char *msg, t_rgb c)
 			fill(x, y, w, 4, mix(theme()->bg, c, 0.25));
 			box(x, y, w, 4, c);
 			bgc(mix(theme()->bg, c, 0.25));
-			text_at(x + 3, y + 1, mix(c, rgb(255, 255, 255), 0.5 + 0.5 * sin(t / 80.0)), title);
-			text_at(x + 3, y + 2, theme()->text, msg);
+			text_clip(x + 3, y + 1, mix(c, rgb(255, 255, 255), 0.5 + 0.5 * sin(t / 80.0)), title, w - 5);
+			text_clip(x + 3, y + 2, theme()->text, msg, w - 5);
 			bgc(theme()->bg);
 		}
 		flush();

@@ -17,7 +17,7 @@ void	avatar_panel(int x, int y, const t_look *lk, int title, long t)
 	char		tmp[120];
 	char		tn[80];
 	int			lv;
-
+	int			k;
 	t_rgb		cc;
 
 	cv_init(&cv, 28, 32);
@@ -34,7 +34,8 @@ void	avatar_panel(int x, int y, const t_look *lk, int title, long t)
 	lv = level_of(g_save.xp);
 	snprintf(tmp, sizeof(tmp), L("Niveau %d", "Level %d"), lv);
 	text_at(x, y + 18, theme()->text, tmp);
-	bar(x + 10, y + 18, 18, (g_save.xp - xp_for(lv)) / (double)(xp_for(lv + 1) - xp_for(lv)),
+	k = ulen(tmp) + 1 < 10 ? 10 : ulen(tmp) + 1;
+	bar(x + k, y + 18, 28 - k, (g_save.xp - xp_for(lv)) / (double)(xp_for(lv + 1) - xp_for(lv)),
 		theme()->accent, theme()->accent2);
 	snprintf(tmp, sizeof(tmp), "%ld ◈", g_save.octets);
 	text_at(x + 28 - ulen(tmp), y + 16, rgb(255, 215, 0), tmp);
@@ -1072,6 +1073,7 @@ static int	mu_ecran(t_mu *m, int *sel)
 	int		cx;
 	int		cy;
 	int		bs;
+	int		n3;
 	t_rgb	cc;
 	int		ids[8];
 	int		nb;
@@ -1186,8 +1188,10 @@ static int	mu_ecran(t_mu *m, int *sel)
 		if (strchr(m->items[*sel], '|') && i < rows - 2)
 		{
 			k = cols - ix - 3 > 60 ? 60 : cols - ix - 3;
-			fill(ix, i, cols - ix - 1, 2, theme()->bg);
-			text_wrap(ix + 1, i, i + 2, k, theme()->accent, strchr(m->items[*sel], '|') + 1);
+			n3 = rows - 2 - i > 6 ? 6 : rows - 2 - i;
+			n3 = n3 < 2 ? 2 : n3;
+			fill(ix, i, cols - ix - 1, n3, theme()->bg);
+			text_wrap(ix + 1, i, i + n3, k, theme()->accent, strchr(m->items[*sel], '|') + 1);
 		}
 		dq = rows - 2;
 		dz = 0;

@@ -811,6 +811,7 @@ extern const unsigned char	g_fou_bloc_noel[3][15][30][2][4];
 int				tdf_noel(void);
 int				tdf_noel_jour(void);
 int				tdf_noel_fini(void);
+int				tdf_noel_saison(void);
 int				tdf_noel_visible(int jour);
 int				tdf_aujourdhui(int *a, int *m, int *j);
 long			tdf_semaine(void);

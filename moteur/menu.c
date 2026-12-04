@@ -2867,7 +2867,7 @@ void	tdf_noel_recompenses(void)
 	int		it;
 	int		neuf;
 
-	if (tdf_correction(NULL, 0))
+	if (tdf_correction(NULL, 0) || !tdf_noel_saison())
 		return ;
 	n = tdf_noel_faits();
 	neuf = 0;

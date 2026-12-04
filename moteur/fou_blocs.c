@@ -28,7 +28,7 @@ int	tdf_noel_jour(void)
 	int	m;
 	int	j;
 
-	if (!tdf_aujourdhui(&a, &m, &j) || a != 2026 || m != 12 || j < 1 || j > 26)
+	if (!tdf_aujourdhui(&a, &m, &j) || a != TDF_NOEL_AN || m != 12 || j < 1 || j > 26)
 		return (0);
 	return (j);
 }
@@ -46,7 +46,16 @@ int	tdf_noel_fini(void)
 
 	if (!tdf_aujourdhui(&a, &m, &j))
 		return (1);
-	return (a * 10000 + m * 100 + j >= 20261227);
+	return (a * 10000 + m * 100 + j >= TDF_NOEL_AN * 10000 + 1227);
+}
+
+int	tdf_noel_saison(void)
+{
+	int	a;
+	int	m;
+	int	j;
+
+	return (tdf_aujourdhui(&a, &m, &j) && a == TDF_NOEL_AN);
 }
 
 long	tdf_semaine(void)

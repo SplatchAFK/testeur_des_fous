@@ -2,6 +2,15 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.7.1 · 2026-12-04
+
+- Menu principal : la description de l'entrée choisie prend toute la place libre sous la liste (jusqu'à 6 lignes). En 80x24 et 100x30, elle n'est plus coupée au milieu d'une phrase.
+- Chevalier : la barre de niveau se place après le texte « Niveau 17 ». En russe et en italien, le texte ne touche plus la barre.
+- Libft : les messages de récompense (tenue, badges) ne dépassent plus la largeur du terminal, comme dans ft_printf.
+- Noël : l'année du calendrier est écrite à un seul endroit (`TDF_NOEL_AN` dans `moteur/version.h`). La tenue et le badge « Calendrier de Noël 2026 » se gagnent jusqu'au 31 décembre 2026 ; ensuite, les défis restent dans la banque, sans ces récompenses.
+- Au lancement, le testeur supprime ses propres dossiers temporaires vieux de plus d'un jour (`/tmp/testeur_des_fous.*`, `tdf_gnl.*`…), restés après un arrêt brutal avec une ancienne version.
+- `outils/verif.sh` compile aussi le suivi mémoire de ft_printf dans sa version macOS, pour repérer sous Linux une erreur comme celle de la 3.7.0.
+
 ## 3.7.0 · 2026-12-04
 
 Mise à jour de Noël :

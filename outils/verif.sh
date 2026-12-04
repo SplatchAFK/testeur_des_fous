@@ -48,6 +48,9 @@ if command -v cc >/dev/null 2>&1; then
 	for f in modules/printf/game/*.c; do
 		cc -fsyntax-only -w -DTDF_PRINTF -I modules/printf/game -I moteur "$f" 2>/dev/null || signaler "ne compile pas : $f"
 	done
+	for r in "-DTDF_TRACK=1 -DTDF_GUARD=0" "-DTDF_TRACK=1 -DTDF_GUARD=1" "-DTDF_TRACK=0 -DTDF_GUARD=0" "-DTDF_TRACK=0 -DTDF_GUARD=1"; do
+		cc -fsyntax-only -Wall -Wextra -Werror $r -I modules/printf/src modules/printf/src/tdf_alloc.c 2>/dev/null 			|| signaler "ne compile pas : modules/printf/src/tdf_alloc.c ($r)"
+	done
 fi
 
 [ -f LICENSE ] || signaler "LICENSE absent"

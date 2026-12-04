@@ -21,6 +21,13 @@ if [ -n "$MANQUE_OUTILS" ]; then
 	exit 1
 fi
 
+nettoie_vieux_tmp() {
+	local t="${TMPDIR:-/tmp}"
+	[ -d "$t" ] || return 0
+	find "${t%/}" -maxdepth 1 -type d \( -name 'testeur_des_fous.*' -o -name 'tdf_gnl.*' -o -name 'tdf_vg.*' -o -name 'tdf_san.*' -o -name 'tdf_pousse.*' \) 		-user "$(id -u)" -mmin +1440 -exec rm -rf {} + >/dev/null 2>&1
+}
+( nettoie_vieux_tmp ) >/dev/null 2>&1 &
+
 lire_version() {
 	sed -n "s/^# *define $1 \"\(.*\)\"/\1/p" "$VERSION_H" | head -1
 }
