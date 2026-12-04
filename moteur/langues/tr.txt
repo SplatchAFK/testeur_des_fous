@@ -2903,3 +2903,7 @@ The Christmas update. From December 1 to 25, a challenge a day waits for you in 
 It cannot be bought: it is won.\n\n• 5 challenges passed: the Christmas hat\n• 10: the Christmas scarf\n• 15: the red cape\n• 20: the snow aura\n• 25: the candy cane sword\n\nAll 25 challenges passed also give the 'Christmas calendar 2026' badge (Stats › Badges) and a small hat under your knight, in the main menu: ◀ to see it.	Satın alınamaz: kazanılır.\n\n• 5 görev geçildi: Noel şapkası\n• 10: Noel atkısı\n• 15: kırmızı pelerin\n• 20: kar aurası\n• 25: şeker baston kılıç\n\n25 görevin hepsi ayrıca «Noel takvimi 2026» rozetini (Stats › Rozetler) ve ana menüde şövalyenin altında küçük bir şapka verir: görmek için ◀.
 The deals of the week	Haftanın fırsatları
 Every Monday, a whole collection drops to -20 %, along with one piece from another collection, until Sunday.\n\nIn the shop, lowered prices are marked '-20 %'.	Her pazartesi, bütün bir koleksiyon ve başka bir koleksiyondan bir parça: -20 %, pazara kadar.\n\nMağazada indirilen fiyatlar «-20 %» ile işaretlidir.
+The series and the difficulty are now set in the menu: C exam › Mode.	Seri ve zorluk artık menüden ayarlanıyor: C sınavı › Mode.
+test the get_next_line in this folder	bu klasördeki get_next_line'ı test et
+only these BUFFER_SIZE values	yalnızca bu BUFFER_SIZE değerleri
+every detail	tüm ayrıntılar

@@ -414,7 +414,7 @@ static const t_jalon	g_jal[8] = {
 	{{"ft_resume", "ft_transcendence", NULL}, {NULL, NULL, NULL}, 2, 0, 0},
 };
 
-static const char	*g_jdef[9] = {"2026-12-12", "2027-01-21", "2027-02-28", "2027-06-14", "2027-10-18",
+const char	*g_jdef[9] = {"2026-12-12", "2027-01-21", "2027-02-28", "2027-06-14", "2027-10-18",
 	"2028-02-07", "2028-07-10", "2028-10-02", "2028-11-01"};
 
 static t_preuve		g_pv[4];

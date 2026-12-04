@@ -2940,7 +2940,7 @@ static void	b_grademe(void)
 		b_mark(b);
 		if (first)
 			reward(10 + 5 * b->niv, L("nouvel exercice de la banque", "new bank exercise"));
-		if (first && !strcmp(b->src, "noel") && b->jour == tdf_noel_jour())
+		if (first && !strcmp(b->src, "noel") && b->jour == tdf_noel_jour() && !tdf_date_forcee())
 			reward(10 + 5 * b->niv, L("défi de Noël réussi le jour même", "Christmas challenge passed on its own day"));
 		save_write();
 	}
@@ -3258,7 +3258,6 @@ int	main(int ac, char **av)
 	char		line[40];
 	char		*abs;
 	int			i;
-	int			direct;
 
 	srand((unsigned int)(time(NULL) ^ getpid()));
 	for (i = 1; i + 1 < ac; i += 2)
@@ -3306,25 +3305,8 @@ int	main(int ac, char **av)
 		return (banque());
 	if (i < ac && !strncmp(av[i], "--banque-", 9))
 		return (banque_cli(av[i] + 9, i + 1 < ac ? av[i + 1] : "", i + 2 < ac ? av[i + 2] : ""));
-	direct = 0;
-	for (; i + 1 < ac; i += 2)
-	{
-		if (!strcmp(av[i], "--serie") && atoi(av[i + 1]) >= 1 && atoi(av[i + 1]) <= 5)
-			g_cfg.serie = atoi(av[i + 1]);
-		else if (!strcmp(av[i], "--difficulte") && !strcmp(av[i + 1], "croissante"))
-			g_cfg.diff = 0;
-		else if (!strcmp(av[i], "--difficulte") && atoi(av[i + 1]) >= 1 && atoi(av[i + 1]) <= XLEVELS)
-			g_cfg.diff = atoi(av[i + 1]);
-		else
-			die("options : --serie 1..5   --difficulte croissante|1..4");
-		g_cfg.mode = 2;
-		g_cfg.real = 0;
-		direct = 1;
-	}
 	if (i < ac)
-		die("options : --serie 1..5   --difficulte croissante|1..4");
-	if (direct)
-		cfg_save();
+		die(L("La série et la difficulté se règlent maintenant dans le menu : Exam en C › Mode.", "The series and the difficulty are now set in the menu: C exam › Mode."));
 	if (state_load())
 	{
 		printf(L("\n  Une session est en cours (%s, niveau %d). La reprendre ? (o/n) ", "\n  A session is in progress (%s, level %d). Resume it? (y/n) "), g_bank[g_st.exo].name, g_st.level);
@@ -3336,7 +3318,7 @@ int	main(int ac, char **av)
 	}
 	if (!g_st.active)
 	{
-		if (!direct && !settings())
+		if (!settings())
 			return (0);
 		start();
 	}

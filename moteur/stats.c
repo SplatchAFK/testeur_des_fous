@@ -782,8 +782,6 @@ int	tdf_echeances(t_ech *e, int max)
 	f = fopen(p, "r");
 	if (!f)
 	{
-		const char	*d[9] = {"2026-12-12", "2027-01-21", "2027-02-28", "2027-06-14", "2027-10-18",
-			"2028-02-07", "2028-07-10", "2028-10-02", "2028-11-01"};
 		const char	*nm[9];
 
 		nm[0] = L("Milestone 1 · Libft", "Milestone 1 · Libft");
@@ -797,7 +795,7 @@ int	tdf_echeances(t_ech *e, int max)
 		nm[8] = L("Fin du Common Core", "End of the Common Core");
 		for (n = 0; n < 9 && n < max; n++)
 		{
-			snprintf(e[n].date, sizeof(e[n].date), "%s", d[n]);
+			snprintf(e[n].date, sizeof(e[n].date), "%s", g_jdef[n]);
 			snprintf(e[n].nom, sizeof(e[n].nom), "%s", nm[n]);
 		}
 	}

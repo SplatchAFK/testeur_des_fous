@@ -383,7 +383,7 @@ fingerprint() {
 }
 cache_run() {
 	local tdf_cf="$CACHE/$1.$2" tdf_cm="$MACHINE"
-	if [ "${TDF_CACHE:-1}" != 1 ] || [ ! -d "$CACHE" ] || [ -z "$2" ]; then
+	if [ ! -d "$CACHE" ] || [ -z "$2" ]; then
 		"$3"
 		return 0
 	fi
@@ -780,7 +780,7 @@ RUNNER_SRC="$TDF_DIR/src"
 RUNNER_OBJ=""
 runner_objs() {
 	local key f o ok=1
-	[ "${TDF_CACHE:-1}" = 1 ] && [ -d "$CACHE" ] || return 1
+	[ -d "$CACHE" ] || return 1
 	key=$(fingerprint "$RUNNER_SRC"/*.c "$RUNNER_SRC"/*.h <(echo "$CC_T $CFLAGS_COMMON $SAN $TRACK $MODE"))
 	RUNNER_OBJ="$CACHE/runner.$key"
 	[ -f "$RUNNER_OBJ/ok" ] && return 0

@@ -812,6 +812,8 @@ int				tdf_noel(void);
 int				tdf_noel_jour(void);
 int				tdf_noel_fini(void);
 int				tdf_noel_saison(void);
+int				tdf_date_forcee(void);
+extern const char	*g_jdef[9];
 int				tdf_noel_visible(int jour);
 int				tdf_aujourdhui(int *a, int *m, int *j);
 long			tdf_semaine(void);

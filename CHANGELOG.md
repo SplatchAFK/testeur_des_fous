@@ -10,6 +10,8 @@ Le numéro de version est dans `moteur/version.h`.
 - Noël : l'année du calendrier est écrite à un seul endroit (`TDF_NOEL_AN` dans `moteur/version.h`). La tenue et le badge « Calendrier de Noël 2026 » se gagnent jusqu'au 31 décembre 2026 ; ensuite, les défis restent dans la banque, sans ces récompenses.
 - Au lancement, le testeur supprime ses propres dossiers temporaires vieux de plus d'un jour (`/tmp/testeur_des_fous.*`, `tdf_gnl.*`…), restés après un arrêt brutal avec une ancienne version.
 - `outils/verif.sh` compile aussi le suivi mémoire de ft_printf dans sa version macOS, pour repérer sous Linux une erreur comme celle de la 3.7.0.
+- Nettoyage : `exam --serie` et `--difficulte` sont retirés (les réglages de l'exam font la même chose, une ligne en 8 langues l'indique) ; `--menu` n'est plus dans l'aide (lancer sans argument ouvre déjà le menu) ; l'aide de get_next_line est traduite ; les variables de dépannage `TDF_CACHE`, `TDF_COLORS`, `TDF_IMAGES`, `TDF_SANS_SONDE` et `TDF_LENT_VOIR` sont retirées ; les dates des milestones sont écrites à un seul endroit.
+- Noël : une date forcée à la main (`TDF_AUJOURDHUI`) ne donne plus la tenue, le badge ni les Octets du jour, comme un cheat.
 
 ## 3.7.0 · 2026-12-04
 

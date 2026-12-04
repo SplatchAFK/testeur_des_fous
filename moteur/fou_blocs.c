@@ -55,7 +55,17 @@ int	tdf_noel_saison(void)
 	int	m;
 	int	j;
 
-	return (tdf_aujourdhui(&a, &m, &j) && a == TDF_NOEL_AN);
+	return (tdf_aujourdhui(&a, &m, &j) && a == TDF_NOEL_AN && !tdf_date_forcee());
+}
+
+int	tdf_date_forcee(void)
+{
+	const char	*a;
+	const char	*b;
+
+	a = getenv("TDF_AUJOURDHUI");
+	b = getenv("TDF_BANC");
+	return (a && *a && !(b && *b));
 }
 
 long	tdf_semaine(void)

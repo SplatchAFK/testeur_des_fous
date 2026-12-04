@@ -19,14 +19,11 @@ VERBEUX=0
 GARDER=0
 
 usage() {
-	cat <<EOF
-Le testeur des fous · get_next_line
-
-  bash $NOM/run.sh gnl                      tester ton get_next_line
-  bash $NOM/run.sh gnl --projet CHEMIN      tester le get_next_line de ce dossier
-  bash $NOM/run.sh gnl --tailles "1 42"     seulement ces BUFFER_SIZE
-  bash $NOM/run.sh gnl -v                   tous les détails
-EOF
+	printf '%s\n\n' "Le testeur des fous · get_next_line"
+	printf '  %-50s %s\n' "bash $NOM/run.sh gnl" "$(tt "tester ton get_next_line" "test your get_next_line")"
+	printf '  %-50s %s\n' "bash $NOM/run.sh gnl --projet CHEMIN" "$(tt "tester le get_next_line de ce dossier" "test the get_next_line in this folder")"
+	printf '  %-50s %s\n' "bash $NOM/run.sh gnl --tailles \"1 42\"" "$(tt "seulement ces BUFFER_SIZE" "only these BUFFER_SIZE values")"
+	printf '  %-50s %s\n' "bash $NOM/run.sh gnl -v" "$(tt "tous les détails" "every detail")"
 }
 
 while [ $# -gt 0 ]; do

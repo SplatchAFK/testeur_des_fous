@@ -2903,3 +2903,7 @@ The Christmas update. From December 1 to 25, a challenge a day waits for you in 
 It cannot be bought: it is won.\n\n• 5 challenges passed: the Christmas hat\n• 10: the Christmas scarf\n• 15: the red cape\n• 20: the snow aura\n• 25: the candy cane sword\n\nAll 25 challenges passed also give the 'Christmas calendar 2026' badge (Stats › Badges) and a small hat under your knight, in the main menu: ◀ to see it.	Его не купить: его выигрывают.\n\n• 5 пройденных заданий: рождественский колпак\n• 10: рождественский шарф\n• 15: красный плащ\n• 20: снежная аура\n• 25: меч-леденец\n\nВсе 25 пройденных заданий дают ещё и значок «Рождественский календарь 2026» (Stats › Значки) и маленький колпак под твоим рыцарем в главном меню: ◀, чтобы посмотреть.
 The deals of the week	Скидки недели
 Every Monday, a whole collection drops to -20 %, along with one piece from another collection, until Sunday.\n\nIn the shop, lowered prices are marked '-20 %'.	Каждый понедельник целая коллекция дешевеет на -20 %, вместе с одним предметом из другой коллекции, до воскресенья.\n\nВ магазине сниженные цены отмечены «-20 %».
+The series and the difficulty are now set in the menu: C exam › Mode.	Серия и сложность теперь настраиваются в меню: Экзамен по C › Mode.
+test the get_next_line in this folder	проверить get_next_line в этой папке
+only these BUFFER_SIZE values	только эти значения BUFFER_SIZE
+every detail	все подробности

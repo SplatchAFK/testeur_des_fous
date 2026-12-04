@@ -719,8 +719,8 @@ void	term_resume(void)
 	g_raw = 1;
 	g_inval = 1;
 	g_len = 0;
-	e = getenv("TDF_COLORS");
-	if (!e && getenv("TERM") && (!strcmp(getenv("TERM"), "linux") || !strncmp(getenv("TERM"), "vt", 2)))
+	e = NULL;
+	if (getenv("TERM") && (!strcmp(getenv("TERM"), "linux") || !strncmp(getenv("TERM"), "vt", 2)))
 		e = "16";
 	if (!e && getenv("TERM_PROGRAM") && !strcmp(getenv("TERM_PROGRAM"), "Apple_Terminal"))
 		e = "256";

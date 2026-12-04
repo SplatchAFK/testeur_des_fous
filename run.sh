@@ -104,10 +104,8 @@ usage() {
 	u "printf" "$(tt "tester ton ft_printf" "test your ft_printf")"
 	u "gnl" "$(tt "tester ton get_next_line" "test your get_next_line")"
 	u "exam" "$(tt "passer un exam en C (4 niveaux, grademe)" "take a C exam (4 levels, grademe)")"
-	u "exam --serie 3 --difficulte croissante" "$(tt "une série de 1 à 5 exos (croissante ou 1 à 4)" "a series of 1 to 5 exercises (croissante or 1 to 4)")"
 	u "banque" "$(tt "la banque d'exercices (exam, Libft, printf)" "the exercise bank (exam, Libft, printf)")"
 	u "correction [CHEMIN]" "$(tt "le mode correction, sur le dossier du corrigé" "grading mode, on the graded folder")"
-	u "--menu" "$(tt "ouvrir le menu sans lancer de tests (stats, chevalier...)" "open the menu without running tests (stats, knight...)")"
 	u "debug" "$(tt "le journal de la dernière session (debug aide : tout)" "the log of the last session (debug aide: everything)")"
 	u "--projet CHEMIN" "$(tt "tester le projet de ce dossier" "test the project in this folder")"
 	u "--version" "$(tt "le numéro de version" "the version number")"
@@ -864,6 +862,10 @@ while [ $# -gt 0 ]; do
 			;;
 		--no-lore|--lore-off|--no-lord|--ci)
 			tl "L'histoire se coupe maintenant dans le menu : Paramètres › Réglages › Histoire et cinématiques." "The story is now turned off in the menu: Settings › Settings › Story and cutscenes."
+			exit 2
+			;;
+		--serie|--difficulte)
+			tl "La série et la difficulté se règlent maintenant dans le menu : Exam en C › Mode." "The series and the difficulty are now set in the menu: C exam › Mode."
 			exit 2
 			;;
 		--debug)

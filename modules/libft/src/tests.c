@@ -2565,8 +2565,6 @@ static void	lenteur(void)
 	for (k = 0; k < 4; k++)
 		lent_appel(8000);
 	b = (lent_ms() - t0) / 4;
-	if (getenv("TDF_LENT_VOIR"))
-		printf("  lt| %s %.4f %.4f %.1f\n", LENT_NOM, a, b, b / (a < 0.0005 ? 0.0005 : a));
 	if (a < 0.0005)
 		a = 0.0005;
 	if (b / a > 100)

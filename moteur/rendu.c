@@ -83,7 +83,7 @@ static void	probe_term(void)
 	long				fin;
 
 	t = getenv("TERM");
-	if (!isatty(0) || !isatty(1) || getenv("TDF_SANS_SONDE")
+	if (!isatty(0) || !isatty(1)
 		|| (t && (!strcmp(t, "linux") || !strcmp(t, "dumb") || !strncmp(t, "vt", 2))))
 		return ;
 	(void)!write(1, q, sizeof(q) - 1);
@@ -186,11 +186,6 @@ void	rendu_sonde(void)
 	memset(&g_caps, 0, sizeof(g_caps));
 	probe_env();
 	probe_term();
-	if (getenv("TDF_IMAGES") && *getenv("TDF_IMAGES"))
-	{
-		g_caps.kitty = !strcmp(getenv("TDF_IMAGES"), "kitty");
-		g_caps.sixel = !strcmp(getenv("TDF_IMAGES"), "sixel");
-	}
 	caps_write();
 }
 

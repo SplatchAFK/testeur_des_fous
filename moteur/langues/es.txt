@@ -2903,3 +2903,7 @@ The Christmas update. From December 1 to 25, a challenge a day waits for you in 
 It cannot be bought: it is won.\n\n• 5 challenges passed: the Christmas hat\n• 10: the Christmas scarf\n• 15: the red cape\n• 20: the snow aura\n• 25: the candy cane sword\n\nAll 25 challenges passed also give the 'Christmas calendar 2026' badge (Stats › Badges) and a small hat under your knight, in the main menu: ◀ to see it.	No se compra: se gana.\n\n• 5 retos superados: el gorro de Navidad\n• 10: la bufanda de Navidad\n• 15: la capa roja\n• 20: el aura de nieve\n• 25: la espada bastón de caramelo\n\nLos 25 retos superados dan también la insignia «Calendario de Navidad 2026» (Stats › Insignias) y un gorrito bajo tu caballero, en el menú principal: ◀ para verlo.
 The deals of the week	Las ofertas de la semana
 Every Monday, a whole collection drops to -20 %, along with one piece from another collection, until Sunday.\n\nIn the shop, lowered prices are marked '-20 %'.	Cada lunes, una colección entera baja un -20 %, con una pieza de otra colección, hasta el domingo.\n\nEn la tienda, los precios rebajados llevan «-20 %».
+The series and the difficulty are now set in the menu: C exam › Mode.	La serie y la dificultad se ajustan ahora en el menú: Examen en C › Mode.
+test the get_next_line in this folder	probar el get_next_line de esta carpeta
+only these BUFFER_SIZE values	solo estos valores de BUFFER_SIZE
+every detail	todos los detalles
