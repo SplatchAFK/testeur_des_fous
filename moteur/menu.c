@@ -740,8 +740,8 @@ void	tdf_nouveautes(void)
 		L("Merci d'utiliser le testeur des fous. Une idée, un bug, une question ?", "Thanks for using the testeur des fous. An idea, a bug, a question?"),
 		L("Viens sur le serveur Discord, le lien est aussi en bas du menu principal :", "Join the Discord server, the link is also at the bottom of the main menu:"));
 	p[0] = (t_news){L("Bienvenue", "Welcome"),
-		L("La mise à jour de Noël. Du 1er au 25 décembre, un défi par jour t'attend dans le menu.\n\nAu programme :\n• 25 défis de Noël, inventés pour l'occasion, dans les 8 langues\n• ft_noel, le boss du 25 décembre, et ses 3 crans de vie\n• une tenue de Noël à gagner pièce par pièce, et un badge\n• la vitrine du menu principal et une promo chaque semaine\n• le bonnet du fou et un peu de neige\n\n◀ ▶ pour tourner les pages.",
-			"The Christmas update. From December 1 to 25, a challenge a day waits for you in the menu.\n\nInside:\n• 25 Christmas challenges, made for the occasion, in the 8 languages\n• ft_noel, the December 25 boss, and its 3 notches of life\n• a Christmas outfit to win piece by piece, and a badge\n• the main menu showcase and a deal every week\n• the fool's hat and a little snow\n\n◀ ▶ to turn the pages."), 1, 0, 0};
+		L("La mise à jour de Noël. Du 1er au 25 décembre, un défi par jour t'attend dans le menu.\n\nAu programme :\n• 25 défis de Noël, inventés pour l'occasion, dans les 8 langues\n• ft_noel, le boss du 25 décembre, et ses 3 crans de vie\n• une tenue de Noël à gagner pièce par pièce, et un badge\n• une promo chaque semaine dans la boutique\n• le bonnet du fou et un peu de neige\n\n◀ ▶ pour tourner les pages.",
+			"The Christmas update. From December 1 to 25, a challenge a day waits for you in the menu.\n\nInside:\n• 25 Christmas challenges, made for the occasion, in the 8 languages\n• ft_noel, the December 25 boss, and its 3 notches of life\n• a Christmas outfit to win piece by piece, and a badge\n• a deal every week in the shop\n• the fool's hat and a little snow\n\n◀ ▶ to turn the pages."), 1, 0, 0};
 	p[1] = (t_news){L("Les défis de Noël", "The Christmas challenges"),
 		L("Menu › Défis de Noël : un calendrier de 25 cases. Chaque jour de décembre ouvre un nouveau défi, du niveau 1 au niveau 4.\n\nEntrée sur une case ouvre le sujet. Écris ton code dans le dossier indiqué, puis « Corriger mon code » : le même correcteur que l'exam, mémoire comprise.\n\nUn défi réussi le jour de son ouverture rapporte des Octets en plus.\n\nLe 27 décembre, le calendrier se range : les 25 défis restent dans la Banque d'exercices, onglet Noël.",
 			"Menu › Christmas challenges: a calendar of 25 boxes. Each day of December opens a new challenge, from level 1 to level 4.\n\nEnter on a box opens the subject. Write your code in the given folder, then 'Grade my code': the same grader as the exam, memory included.\n\nA challenge passed on the day it opens earns extra Octets.\n\nOn December 27, the calendar is put away: the 25 challenges stay in the Exercise bank, Christmas tab."), 1, 0, 3};
@@ -749,11 +749,11 @@ void	tdf_nouveautes(void)
 		L("Le 25 décembre, la dernière case cache ft_noel : la lettre, la tournée des maisons et la hotte, dans un seul programme.\n\nIl a 3 crans de vie. À chaque correction, le testeur montre combien tu en as enlevé, et combien de tests passent.\n\nTous ses tests réussis, sans fuite : il est vaincu.",
 			"On December 25, the last box hides ft_noel: the letter, the round of the houses and the sack, in a single program.\n\nIt has 3 notches of life. At each grading, the tester shows how many you took, and how many tests pass.\n\nAll its tests passed, with no leak: it is defeated."), 1, 0, 0};
 	p[3] = (t_news){L("La tenue de Noël", "The Christmas outfit"),
-		L("Elle ne s'achète pas : elle se gagne.\n\n• 5 défis réussis : le bonnet de Noël\n• 10 : l'écharpe de Noël\n• 15 : la cape rouge\n• 20 : l'aura de neige\n• 25 : l'épée sucre d'orge\n\nLes 25 défis réussis donnent aussi le badge « Calendrier de Noël 2026 », dans Stats › Badges.",
-			"It cannot be bought: it is won.\n\n• 5 challenges passed: the Christmas hat\n• 10: the Christmas scarf\n• 15: the red cape\n• 20: the snow aura\n• 25: the candy cane sword\n\nAll 25 challenges passed also give the 'Christmas calendar 2026' badge, in Stats › Badges."), 1, 18, 1};
-	p[4] = (t_news){L("La vitrine et les promos", "The showcase and the deals"),
-		L("À droite du menu principal, la vitrine fait défiler ce qui compte en ce moment : la prochaine pièce de ta tenue, le défi du jour, la promo de la semaine et les nouveautés.\n\nChaque lundi, une collection entière passe à -20 %, avec une pièce d'une autre collection. Dans la boutique, les prix baissés sont marqués « -20 % ».\n\nSur un petit terminal, la vitrine devient un bandeau sous le menu.",
-			"On the right of the main menu, the showcase scrolls through what matters right now: the next piece of your outfit, today's challenge, the deal of the week and what's new.\n\nEvery Monday, a whole collection drops to -20 %, along with one piece from another collection. In the shop, lowered prices are marked '-20 %'.\n\nOn a small terminal, the showcase becomes a banner under the menu."), 1, tdf_promo_coll(), 1};
+		L("Elle ne s'achète pas : elle se gagne.\n\n• 5 défis réussis : le bonnet de Noël\n• 10 : l'écharpe de Noël\n• 15 : la cape rouge\n• 20 : l'aura de neige\n• 25 : l'épée sucre d'orge\n\nLes 25 défis réussis donnent aussi le badge « Calendrier de Noël 2026 » (Stats › Badges) et un petit bonnet sous ton chevalier, dans le menu principal : ◀ pour le voir.",
+			"It cannot be bought: it is won.\n\n• 5 challenges passed: the Christmas hat\n• 10: the Christmas scarf\n• 15: the red cape\n• 20: the snow aura\n• 25: the candy cane sword\n\nAll 25 challenges passed also give the 'Christmas calendar 2026' badge (Stats › Badges) and a small hat under your knight, in the main menu: ◀ to see it."), 1, 18, 1};
+	p[4] = (t_news){L("Les promos de la semaine", "The deals of the week"),
+		L("Chaque lundi, une collection entière passe à -20 %, avec une pièce d'une autre collection, jusqu'au dimanche.\n\nDans la boutique, les prix baissés sont marqués « -20 % ».",
+			"Every Monday, a whole collection drops to -20 %, along with one piece from another collection, until Sunday.\n\nIn the shop, lowered prices are marked '-20 %'."), 1, tdf_promo_coll(), 1};
 	p[5] = (t_news){L("Et maintenant ?", "What now?"), discord, 1, 0, 0};
 	k = 0;
 	sel = 0;
@@ -2846,75 +2846,6 @@ int	tdf_noel_faits(void)
 	for (n = 0, p = v; (p = strstr(p, "noel:")); p += 5)
 		n += p == v || p[-1] == ',';
 	return (n);
-}
-
-int	tdf_noel_fait(const char *nom)
-{
-	char		v[2600];
-	char		k[80];
-	const char	*p;
-	size_t		l;
-
-	noel_bdone(v, sizeof(v));
-	snprintf(k, sizeof(k), "noel:%s", nom);
-	l = strlen(k);
-	for (p = v; (p = strstr(p, k)); p += l)
-		if ((p == v || p[-1] == ',') && (p[l] == ',' || p[l] == '\0'))
-			return (1);
-	return (0);
-}
-
-int	tdf_noel_du_jour(int jour, char *nom, size_t n, int *niv)
-{
-	static char		noms[26][48];
-	static int		nivs[26];
-	static int		pret;
-	char			p[1200];
-	char			l[200];
-	const char		*r;
-	DIR				*d;
-	struct dirent	*e;
-	FILE			*f;
-	int				j;
-	int				v;
-
-	r = getenv("TDF_RACINE") ? getenv("TDF_RACINE") : ".";
-	if (!pret)
-	{
-		pret = 1;
-		snprintf(p, sizeof(p), "%s/banque/noel", r);
-		d = opendir(p);
-		while (d && (e = readdir(d)))
-		{
-			if (e->d_name[0] == '.')
-				continue ;
-			snprintf(p, sizeof(p), "%s/banque/noel/%.200s/meta", r, e->d_name);
-			f = fopen(p, "r");
-			j = 0;
-			v = 0;
-			while (f && fgets(l, sizeof(l), f))
-			{
-				if (!strncmp(l, "jour=", 5))
-					j = atoi(l + 5);
-				else if (!strncmp(l, "niveau=", 7))
-					v = atoi(l + 7);
-			}
-			if (f)
-				fclose(f);
-			if (j >= 1 && j <= 25)
-			{
-				snprintf(noms[j], sizeof(noms[j]), "%.47s", e->d_name);
-				nivs[j] = v;
-			}
-		}
-		if (d)
-			closedir(d);
-	}
-	if (jour < 1 || jour > 25 || !noms[jour][0])
-		return (0);
-	snprintf(nom, n, "%s", noms[jour]);
-	*niv = nivs[jour];
-	return (1);
 }
 
 int	tdf_noel_piece(int i)

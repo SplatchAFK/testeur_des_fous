@@ -8,7 +8,7 @@ Mise à jour de Noël :
 - Défis de Noël : nouvelle entrée du menu principal, un calendrier de 25 cases. Du 1er au 25 décembre, un défi s'ouvre chaque jour (niveaux 1 à 4), écrit pour l'occasion dans les 8 langues, corrigé avec le correcteur de l'exam (mémoire comprise). Un défi réussi le jour de son ouverture rapporte des Octets en plus. Le 27 décembre, le calendrier se range ; les 25 défis restent dans la banque, nouvel onglet Noël.
 - Le 25 décembre, le boss ft_noel : 3 crans de vie, et à chaque correction le nombre de crans enlevés et de tests passés.
 - Tenue de Noël (bonnet, écharpe, cape rouge, aura de neige, épée sucre d'orge) : une pièce tous les 5 défis réussis, elle ne s'achète pas. Nouvelle collection Noël dans la boutique pour l'essayer en entier. Badge « Calendrier de Noël 2026 » pour les 25 défis.
-- Vitrine dans le menu principal : la prochaine pièce de la tenue, le défi du jour, la promo de la semaine et les nouveautés, qui défilent. Sur un terminal plus petit, une version compacte ou un bandeau sous le menu.
+- Badges d'événement dans le menu principal : les 25 défis mettent un petit bonnet sous le chevalier ; ◀ pour le choisir et lire son nom, « Noël 2026 ».
 - Promos : chaque lundi, une collection entière et une pièce d'une autre collection passent à -20 % jusqu'au dimanche, marquées « -20 % » dans la boutique.
 - Le fou porte un bonnet de Noël, dont le pompon bouge, et un peu de neige tombe sur le menu en décembre.
 - Paramètres › Nouveautés : 6 pages sur la 3.7, avec un bouton vers les défis et la boutique.

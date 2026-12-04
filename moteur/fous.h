@@ -820,8 +820,6 @@ int				tdf_promo(int i);
 int				item_prix(int i);
 int				tdf_noel_piece(int i);
 int				tdf_noel_faits(void);
-int				tdf_noel_fait(const char *nom);
-int				tdf_noel_du_jour(int jour, char *nom, size_t n, int *niv);
 void			tdf_noel_recompenses(void);
 const unsigned char	(*tdf_fou_bloc(void))[30][2][4];
 const unsigned char	(*tdf_fou_bloc_anim(long t))[30][2][4];
