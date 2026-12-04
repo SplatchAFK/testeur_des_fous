@@ -1,0 +1,33 @@
+Esercizio           : ft_cheminee
+File attesi         : ft_cheminee.c
+Funzioni consentite : write
+--------------------------------------------------------------
+
+Scrivi un programma che riceve una stringa e la fa scendere nel camino:
+mostra ogni carattere su una riga propria.
+
+Il camino è stretto: spazi e tabulazioni restano sul tetto, non vengono
+mostrati. Una stringa senza altri caratteri quindi non mostra niente.
+
+Se il programma non riceve esattamente un argomento, mostra solo un a
+capo.
+
+Esempi:
+
+$> ./ft_cheminee "noel" | cat -e
+n$
+o$
+e$
+l$
+$> ./ft_cheminee "le pere" | cat -e
+l$
+e$
+p$
+e$
+r$
+e$
+$> ./ft_cheminee | cat -e
+$
+$>
+
+Concetto: camino: un carattere per riga

@@ -1,0 +1,23 @@
+Aufgabe             : ft_traineau
+Erwartete Dateien   : ft_traineau.c
+Erlaubte Funktionen : keine
+--------------------------------------------------------------
+
+Der Schlitten lädt die Geschenke in der Reihenfolge des Arrays poids, das
+n davon enthält. Er kann insgesamt höchstens max tragen.
+
+Für jedes Geschenk gilt: Passt es in das, was noch frei ist, wird es
+geladen; sonst bleibt es liegen und das nächste wird versucht. Ein Gewicht
+kleiner oder gleich 0 wird nie geladen.
+
+Schreibe eine Funktion, die die Anzahl der geladenen Geschenke zurückgibt.
+Ist poids NULL, ist n kleiner oder gleich 0 oder ist max kleiner oder
+gleich 0, gibt sie 0 zurück.
+
+Deine Funktion muss diesen Prototyp haben:
+
+int	ft_traineau(int *poids, int n, int max);
+
+Der Tester ruft sie aus seiner eigenen main auf: gib keine ab.
+
+Konzept: Schlitten: füllen ohne zu überladen

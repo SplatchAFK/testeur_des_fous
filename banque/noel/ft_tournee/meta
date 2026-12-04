@@ -1,0 +1,6 @@
+niveau=4
+type=fonction
+fichiers=ft_tournee.c ft_tournee.h
+autorise=
+jour=21
+notion=tournée : trier une liste chaînée sur deux clés

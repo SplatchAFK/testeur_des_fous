@@ -1,0 +1,32 @@
+Exercice           : ft_etoile
+Fichiers attendus  : ft_etoile.c
+Fonctions permises : write
+--------------------------------------------------------------
+
+Écris un programme qui reçoit une taille N, de 1 à 10, et dessine l'étoile
+du sommet du sapin : un losange creux de 2 × N - 1 lignes.
+
+La ligne du milieu est à distance 0, les lignes au-dessus et en dessous
+sont à distance 1, 2, et ainsi de suite jusqu'à N - 1. Une ligne à
+distance d a d espaces, puis une largeur de 2 × (N - d) - 1 : son premier
+et son dernier caractère sont '*', ceux du milieu sont des espaces.
+
+Aucune ligne ne finit par un espace. N ne contient que des chiffres. Si N
+n'est pas un nombre de 1 à 10, ou si le programme ne reçoit pas exactement
+un argument, il affiche seulement un retour à la ligne.
+
+Exemples :
+
+$> ./ft_etoile "3" | cat -e
+  *$
+ * *$
+*   *$
+ * *$
+  *$
+$> ./ft_etoile "1" | cat -e
+*$
+$> ./ft_etoile "11" | cat -e
+$
+$>
+
+Notion : étoile : losange creux et symétrie

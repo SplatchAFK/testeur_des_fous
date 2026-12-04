@@ -1,0 +1,32 @@
+Alıştırma                 : ft_reveillon
+Beklenen dosyalar         : ft_reveillon.c
+İzin verilen fonksiyonlar : write
+--------------------------------------------------------------
+
+Noel arifesi kütük pastasını paylaştıran bir program yaz. Pastanın
+uzunluğu L'yi (0 ile 2147483647 arasında bir sayı), sonra her konuğun
+adını alır.
+
+Her konuk L bölü konuk sayısı kadar alır. Bölümün kalanı listedeki ilk
+konuklara birer birer verilir. Program her konuk için, sırayla, adını, ":
+", payını ve bir satır sonu gösterir.
+
+L yalnızca rakam içerir. L 0 ile 2147483647 arasında bir sayı değilse ya
+da hiç konuk yoksa program yalnızca bir satır sonu gösterir.
+
+Örnekler:
+
+$> ./ft_reveillon "10" "lea" "tom" "ana" | cat -e
+lea: 4$
+tom: 3$
+ana: 3$
+$> ./ft_reveillon "2" "a" "b" "c" "d" | cat -e
+a: 1$
+b: 1$
+c: 0$
+d: 0$
+$> ./ft_reveillon "5" | cat -e
+$
+$>
+
+Kavram: Noel arifesi: bölme, kalan ve büyük sayılar

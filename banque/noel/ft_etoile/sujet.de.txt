@@ -1,0 +1,32 @@
+Aufgabe             : ft_etoile
+Erwartete Dateien   : ft_etoile.c
+Erlaubte Funktionen : write
+--------------------------------------------------------------
+
+Schreibe ein Programm, das eine Größe N von 1 bis 10 erhält und den Stern
+auf der Baumspitze zeichnet: eine hohle Raute aus 2 × N - 1 Zeilen.
+
+Die mittlere Zeile hat den Abstand 0, die Zeilen darüber und darunter
+haben den Abstand 1, 2 und so weiter bis N - 1. Eine Zeile mit Abstand d
+hat d Leerzeichen, dann eine Breite von 2 × (N - d) - 1: Ihr erstes und
+ihr letztes Zeichen sind '*', die in der Mitte sind Leerzeichen.
+
+Keine Zeile endet mit einem Leerzeichen. N enthält nur Ziffern. Ist N
+keine Zahl von 1 bis 10 oder erhält das Programm nicht genau ein Argument,
+zeigt es nur einen Zeilenumbruch an.
+
+Beispiele:
+
+$> ./ft_etoile "3" | cat -e
+  *$
+ * *$
+*   *$
+ * *$
+  *$
+$> ./ft_etoile "1" | cat -e
+*$
+$> ./ft_etoile "11" | cat -e
+$
+$>
+
+Konzept: Stern: hohle Raute und Symmetrie

@@ -1,0 +1,28 @@
+Assignment name    : ft_etiquette
+Expected files     : ft_etiquette.c
+Allowed functions  : write
+--------------------------------------------------------------
+
+Write a program that takes two names, the one who gets the gift then the
+one who gives it, and displays the tag: the first name, " <- ", the second
+name, then a newline.
+
+Each name is cleaned up: spaces and tabs at the start and at the end
+disappear, words are separated by a single space, each word starts with an
+uppercase letter and the rest of the word is lowercase (only letters
+change).
+
+If the program does not get exactly two arguments, it only displays a
+newline.
+
+Examples:
+
+$> ./ft_etiquette "lea" "pere noel" | cat -e
+Lea <- Pere Noel$
+$> ./ft_etiquette "  jean   PAUL " "mAMIE" | cat -e
+Jean Paul <- Mamie$
+$> ./ft_etiquette "seul" | cat -e
+$
+$>
+
+Concept: gift tag: cleaning and formatting words

@@ -1,0 +1,27 @@
+Ejercicio            : ft_guirlande
+Archivos esperados   : ft_guirlande.c
+Funciones permitidas : write
+--------------------------------------------------------------
+
+Escribe un programa que recibe una cadena y la muestra como una guirnalda
+que parpadea, seguida de un salto de línea: la primera letra en mayúscula,
+la siguiente en minúscula, luego otra vez en mayúscula, y así
+sucesivamente.
+
+Solo las letras cuentan para la alternancia. Los demás caracteres
+(espacios, cifras, puntuación) se muestran tal cual y no cambian el turno.
+
+Si el programa no recibe exactamente un argumento, solo muestra un salto
+de línea.
+
+Ejemplos:
+
+$> ./ft_guirlande "joyeux noel" | cat -e
+JoYeUx NoEl$
+$> ./ft_guirlande "3 boules, 2 rubans !" | cat -e
+3 BoUlEs, 2 RuBaNs !$
+$> ./ft_guirlande | cat -e
+$
+$>
+
+Concepto: guirnalda: alternar mayúsculas y minúsculas

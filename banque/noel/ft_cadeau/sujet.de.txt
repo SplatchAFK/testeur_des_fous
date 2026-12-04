@@ -1,0 +1,27 @@
+Aufgabe             : ft_cadeau
+Erwartete Dateien   : ft_cadeau.c
+Erlaubte Funktionen : malloc
+--------------------------------------------------------------
+
+Schreibe eine Funktion, die den String s in Geschenkpapier einpackt. Sie
+gibt einen neuen, mit malloc reservierten String aus drei Zeilen zurück,
+getrennt durch '\n':
+
++---+
+|abc|
++---+
+
+Die erste und die letzte Zeile haben ein '+', so viele '-' wie s Zeichen
+hat, dann ein '+'. Die mittlere Zeile ist s zwischen zwei '|'. Am Ende
+steht kein '\n'.
+
+Ist s NULL oder schlägt die Reservierung fehl, gibt die Funktion NULL
+zurück.
+
+Deine Funktion muss diesen Prototyp haben:
+
+char	*ft_cadeau(char *s);
+
+Der Tester ruft sie aus seiner eigenen main auf: gib keine ab.
+
+Konzept: Geschenkpapier: die genaue Größe berechnen

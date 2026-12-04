@@ -1,0 +1,32 @@
+Alıştırma                 : ft_etoile
+Beklenen dosyalar         : ft_etoile.c
+İzin verilen fonksiyonlar : write
+--------------------------------------------------------------
+
+1 ile 10 arasında bir N boyutu alan ve ağacın tepesindeki yıldızı çizen
+bir program yaz: 2 × N - 1 satırlık içi boş bir eşkenar dörtgen.
+
+Ortadaki satır 0 uzaklıktadır, üstündeki ve altındaki satırlar 1, 2
+uzaklıktadır ve böylece N - 1'e kadar gider. d uzaklığındaki bir satırda d
+boşluk, sonra 2 × (N - d) - 1 genişlik vardır: ilk ve son karakteri '*',
+ortadakiler boşluktur.
+
+Hiçbir satır boşlukla bitmez. N yalnızca rakam içerir. N 1 ile 10 arasında
+bir sayı değilse ya da program tam olarak bir argüman almazsa yalnızca bir
+satır sonu gösterir.
+
+Örnekler:
+
+$> ./ft_etoile "3" | cat -e
+  *$
+ * *$
+*   *$
+ * *$
+  *$
+$> ./ft_etoile "1" | cat -e
+*$
+$> ./ft_etoile "11" | cat -e
+$
+$>
+
+Kavram: yıldız: içi boş eşkenar dörtgen ve simetri

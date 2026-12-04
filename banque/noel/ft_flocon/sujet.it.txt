@@ -1,0 +1,18 @@
+Esercizio           : ft_flocon
+File attesi         : ft_flocon.c
+Funzioni consentite : nessuna
+--------------------------------------------------------------
+
+Scrivi una funzione che conta i fiocchi di neve di una stringa. Un fiocco
+si scrive con il carattere '*'.
+
+La funzione restituisce il numero di '*' in s. Se s vale NULL, restituisce
+0.
+
+La tua funzione deve avere questo prototipo:
+
+int	ft_flocon(char *s);
+
+Il tester la chiama dal proprio main: non consegnarne uno.
+
+Concetto: fiocchi: scorrere e contare

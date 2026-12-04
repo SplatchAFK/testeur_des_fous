@@ -1,0 +1,36 @@
+Exercice           : ft_sapin
+Fichiers attendus  : ft_sapin.c
+Fonctions permises : write
+--------------------------------------------------------------
+
+Écris un programme qui reçoit une hauteur N, de 1 à 15, et dessine un
+sapin décoré.
+
+Ligne du haut : l'étoile '*', précédée de N - 1 espaces. Puis N lignes
+d'aiguilles : la ligne i (de 1 à N) a N - i espaces puis 2 × i - 1
+caractères ; le caractère numéro j de cette ligne (j part de 0) est une
+boule 'o' si (i + j) est un multiple de 4, sinon une aiguille '^'. Enfin
+le tronc : N - 2 espaces puis "|||", ou seulement "|" quand N vaut 1.
+
+Aucune ligne ne finit par un espace. N ne contient que des chiffres. Si N
+n'est pas un nombre de 1 à 15, ou si le programme ne reçoit pas exactement
+un argument, il affiche seulement un retour à la ligne.
+
+Exemples :
+
+$> ./ft_sapin "4" | cat -e
+   *$
+   ^$
+  ^^o$
+ ^o^^^$
+o^^^o^^$
+  |||$
+$> ./ft_sapin "1" | cat -e
+*$
+^$
+|$
+$> ./ft_sapin "16" | cat -e
+$
+$>
+
+Notion : sapin : motifs et modulo

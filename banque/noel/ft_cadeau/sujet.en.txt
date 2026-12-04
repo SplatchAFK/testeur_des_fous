@@ -1,0 +1,25 @@
+Assignment name    : ft_cadeau
+Expected files     : ft_cadeau.c
+Allowed functions  : malloc
+--------------------------------------------------------------
+
+Write a function that wraps the string s in wrapping paper. It returns a
+new string, allocated with malloc, made of three lines separated by '\n':
+
++---+
+|abc|
++---+
+
+The first and the last line have a '+', as many '-' as there are
+characters in s, then a '+'. The middle line is s between two '|'. There
+is no '\n' at the end.
+
+If s is NULL or if the allocation fails, the function returns NULL.
+
+Your function must have this prototype:
+
+char	*ft_cadeau(char *s);
+
+The tester calls it from its own main: do not submit one.
+
+Concept: wrapping paper: computing the exact size

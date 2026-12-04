@@ -1,0 +1,18 @@
+Assignment name    : ft_bougies
+Expected files     : ft_bougies.c
+Allowed functions  : none
+--------------------------------------------------------------
+
+On the Advent wreath, each 1 bit of n is a lit candle. Write a function
+that returns the length of the longest run of candles lit side by side,
+that is of consecutive 1 bits in n.
+
+If n is 0, no candle is lit: the function returns 0.
+
+Your function must have this prototype:
+
+int	ft_bougies(unsigned int n);
+
+The tester calls it from its own main: do not submit one.
+
+Concept: candles: shifts and bits

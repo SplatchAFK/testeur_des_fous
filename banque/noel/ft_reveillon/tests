@@ -1,0 +1,15 @@
+10	lea	tom	ana
+9	lea	tom	ana
+2	a	b	c	d
+0	x	y
+7	seul
+2147483647	a	b
+2147483648	a
+-3	a
+3a	a
+\e	a
+5
+-
+100	a	b	c	d	e	f	g
+99999999999999999999	a
+00000000000000000000003	a	b

@@ -1,0 +1,28 @@
+Esercizio           : ft_hotte
+File attesi         : ft_hotte.c, ft_hotte.h
+Funzioni consentite : nessuna
+--------------------------------------------------------------
+
+Due elfi hanno riempito ognuno un sacco: due liste di regali già ordinate
+per peso crescente. Scrivi una funzione che le unisce in una sola lista
+ordinata per peso crescente e ne restituisce il primo elemento.
+
+Nessuna allocazione: gli elementi esistenti vengono collegati tra loro.
+Quando due regali hanno lo stesso peso, quello di a viene prima di quello
+di b. Una lista vuota vale NULL.
+
+Consegna anche il file ft_hotte.h, che dichiara la struttura seguente:
+
+typedef struct s_cadeau
+{
+    int             poids;
+    struct s_cadeau *suivant;
+}   t_cadeau;
+
+La tua funzione deve avere questo prototipo:
+
+t_cadeau	*ft_hotte(t_cadeau *a, t_cadeau *b);
+
+Il tester la chiama dal proprio main: non consegnarne uno.
+
+Concetto: sacco: unire due liste ordinate

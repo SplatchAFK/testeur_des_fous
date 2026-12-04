@@ -1,0 +1,23 @@
+Exercice           : ft_traineau
+Fichiers attendus  : ft_traineau.c
+Fonctions permises : aucune
+--------------------------------------------------------------
+
+Le traîneau charge les cadeaux dans l'ordre du tableau poids, qui en
+contient n. Il peut porter au plus max au total.
+
+Pour chaque cadeau : s'il tient dans ce qui reste, il est chargé ; sinon
+il est laissé et on passe au suivant. Un poids inférieur ou égal à 0 n'est
+jamais chargé.
+
+Écris une fonction qui renvoie le nombre de cadeaux chargés. Si poids vaut
+NULL, si n est inférieur ou égal à 0 ou si max est inférieur ou égal à 0,
+elle renvoie 0.
+
+Ta fonction doit avoir ce prototype :
+
+int	ft_traineau(int *poids, int n, int max);
+
+Le testeur l'appelle avec son propre main : n'en rends pas.
+
+Notion : traîneau : remplir sans dépasser

@@ -1,0 +1,19 @@
+Ejercicio            : ft_cloche
+Archivos esperados   : ft_cloche.c
+Funciones permitidas : malloc
+--------------------------------------------------------------
+
+Las campanas de Navidad tocan los números en binario. Escribe una función
+que devuelve, en una cadena reservada con malloc, la escritura binaria de
+n sin ceros inútiles al principio: cada bit 1 pasa a "ding", cada bit 0 a
+"dong", separados por un espacio.
+
+0 se escribe "dong". Si la reserva falla, la función devuelve NULL.
+
+Tu función debe tener este prototipo:
+
+char	*ft_cloche(unsigned int n);
+
+El tester la llama desde su propio main: no entregues ninguno.
+
+Concepto: campanas: escritura binaria

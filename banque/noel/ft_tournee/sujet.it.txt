@@ -1,0 +1,30 @@
+Esercizio           : ft_tournee
+File attesi         : ft_tournee.c, ft_tournee.h
+Funzioni consentite : nessuna
+--------------------------------------------------------------
+
+Prima di partire, Babbo Natale mette in ordine il suo giro. Scrivi una
+funzione che ordina la lista che inizia in *liste: prima per via (rue),
+nell'ordine di strcmp, poi per numero (numero) crescente nella stessa via.
+
+Nessuna allocazione: gli elementi esistenti vengono collegati in un altro
+modo. L'ordinamento è stabile: due case con la stessa via e lo stesso
+numero tengono il loro ordine di partenza. *liste punta poi alla prima
+casa. Se liste vale NULL, la funzione non fa niente.
+
+Consegna anche il file ft_tournee.h, che dichiara la struttura seguente:
+
+typedef struct s_maison
+{
+    char            *rue;
+    int             numero;
+    struct s_maison *suivante;
+}   t_maison;
+
+La tua funzione deve avere questo prototipo:
+
+void	ft_tournee(t_maison **liste);
+
+Il tester la chiama dal proprio main: non consegnarne uno.
+
+Concetto: giro: ordinare una lista collegata su due chiavi

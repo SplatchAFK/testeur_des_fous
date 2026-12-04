@@ -1,0 +1,26 @@
+Esercizio           : ft_cadeau
+File attesi         : ft_cadeau.c
+Funzioni consentite : malloc
+--------------------------------------------------------------
+
+Scrivi una funzione che incarta la stringa s nella carta regalo.
+Restituisce una nuova stringa, allocata con malloc, di tre righe separate
+da '\n':
+
++---+
+|abc|
++---+
+
+La prima e l'ultima riga hanno un '+', tanti '-' quanti sono i caratteri
+di s, poi un '+'. La riga di mezzo è s tra due '|'. Non c'è nessun '\n'
+alla fine.
+
+Se s vale NULL o se l'allocazione fallisce, la funzione restituisce NULL.
+
+La tua funzione deve avere questo prototipo:
+
+char	*ft_cadeau(char *s);
+
+Il tester la chiama dal proprio main: non consegnarne uno.
+
+Concetto: carta regalo: calcolare la dimensione esatta

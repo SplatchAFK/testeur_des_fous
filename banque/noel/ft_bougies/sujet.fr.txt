@@ -1,0 +1,18 @@
+Exercice           : ft_bougies
+Fichiers attendus  : ft_bougies.c
+Fonctions permises : aucune
+--------------------------------------------------------------
+
+Sur la couronne de l'Avent, chaque bit 1 de n est une bougie allumée.
+Écris une fonction qui renvoie la longueur de la plus longue suite de
+bougies allumées côte à côte, c'est-à-dire de bits 1 consécutifs dans n.
+
+Si n vaut 0, aucune bougie n'est allumée : la fonction renvoie 0.
+
+Ta fonction doit avoir ce prototype :
+
+int	ft_bougies(unsigned int n);
+
+Le testeur l'appelle avec son propre main : n'en rends pas.
+
+Notion : bougies : décalages et bits

@@ -1,0 +1,22 @@
+Exercício           : ft_jours_noel
+Ficheiros esperados : ft_jours_noel.c
+Funções permitidas  : nenhuma
+--------------------------------------------------------------
+
+Escreve uma função que devolve o número de dias entre a data jour/mois
+(dia/mês) e o próximo 25 de dezembro. O ano tem 365 dias: nunca há 29 de
+fevereiro.
+
+O 25 de dezembro devolve 0. Depois do 25 de dezembro, conta-se até ao 25
+de dezembro do ano seguinte: o 26 de dezembro devolve 364.
+
+Se a data não existir (mês fora de 1 a 12, dia fora do mês, 29 de
+fevereiro incluído), a função devolve -1.
+
+A tua função deve ter este protótipo:
+
+int	ft_jours_noel(int jour, int mois);
+
+O tester chama-a a partir do seu próprio main: não entregues nenhum.
+
+Conceito: datas: os dias dos meses

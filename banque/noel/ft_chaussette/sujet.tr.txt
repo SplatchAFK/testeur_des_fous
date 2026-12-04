@@ -1,0 +1,22 @@
+Alıştırma                 : ft_chaussette
+Beklenen dosyalar         : ft_chaussette.c
+İzin verilen fonksiyonlar : malloc, free
+--------------------------------------------------------------
+
+Çorap virgüllerle ayrılmış hediyeler içerir. Onu malloc ile ayrılmış ve
+NULL ile biten bir dize dizisine boşaltan bir fonksiyon yaz.
+
+Her hediye çevresindeki boşlukları ve sekmeleri kaybeder (ortadakileri
+değil). Bu temizlikten sonra boş kalan bir hediye tutulmaz. Çoraptaki sıra
+korunur.
+
+s NULL ise ya da bir ayırma başarısız olursa fonksiyon sızıntı olmadan
+NULL döndürür.
+
+Fonksiyonun bu prototipe sahip olmalı:
+
+char	**ft_chaussette(char *s);
+
+Tester onu kendi main'inden çağırır: main teslim etme.
+
+Kavram: çorap: bir dizeyi diziye bölmek

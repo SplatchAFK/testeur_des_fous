@@ -1,0 +1,28 @@
+Ejercicio            : ft_etiquette
+Archivos esperados   : ft_etiquette.c
+Funciones permitidas : write
+--------------------------------------------------------------
+
+Escribe un programa que recibe dos nombres, el de quien recibe el regalo y
+luego el de quien lo regala, y muestra la etiqueta: el primer nombre, " <-
+", el segundo nombre y un salto de línea.
+
+Cada nombre se pone en limpio: desaparecen los espacios y tabulaciones del
+principio y del final, las palabras se separan con un solo espacio, cada
+palabra empieza en mayúscula y el resto de la palabra va en minúsculas
+(solo cambian las letras).
+
+Si el programa no recibe exactamente dos argumentos, solo muestra un salto
+de línea.
+
+Ejemplos:
+
+$> ./ft_etiquette "lea" "pere noel" | cat -e
+Lea <- Pere Noel$
+$> ./ft_etiquette "  jean   PAUL " "mAMIE" | cat -e
+Jean Paul <- Mamie$
+$> ./ft_etiquette "seul" | cat -e
+$
+$>
+
+Concepto: etiqueta: limpiar y dar formato a palabras

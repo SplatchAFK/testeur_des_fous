@@ -1,0 +1,32 @@
+Esercizio           : ft_bonnet
+File attesi         : ft_bonnet.c
+Funzioni consentite : write
+--------------------------------------------------------------
+
+Scrivi un programma che riceve una dimensione N, da 1 a 20, e disegna un
+cappello di Natale.
+
+Riga in alto: il pompon 'o', preceduto da N - 1 spazi. Poi N righe di '*':
+la riga i (da 1 a N) ha N - i spazi e poi 2 × i - 1 stelle. Infine il
+bordo: 2 × N - 1 caratteri '#'. Nessuna riga finisce con uno spazio.
+
+N contiene solo cifre. Se N non è un numero da 1 a 20, o se il programma
+non riceve esattamente un argomento, mostra solo un a capo.
+
+Esempi:
+
+$> ./ft_bonnet "3" | cat -e
+  o$
+  *$
+ ***$
+*****$
+#####$
+$> ./ft_bonnet "1" | cat -e
+o$
+*$
+#$
+$> ./ft_bonnet "0" | cat -e
+$
+$>
+
+Concetto: cappello: cicli annidati e spazi

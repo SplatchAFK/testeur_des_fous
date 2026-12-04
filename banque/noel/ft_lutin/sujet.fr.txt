@@ -1,0 +1,20 @@
+Exercice           : ft_lutin
+Fichiers attendus  : ft_lutin.c
+Fonctions permises : aucune
+--------------------------------------------------------------
+
+Le lutin farceur a décalé toutes les voyelles. Écris une fonction qui
+remplace, directement dans s, chaque voyelle par la suivante dans « aeiouy
+» : 'a' devient 'e', 'e' devient 'i', 'i' devient 'o', 'o' devient 'u',
+'u' devient 'y' et 'y' devient 'a'.
+
+Les majuscules suivent la même règle et restent en majuscule. Les autres
+caractères ne changent pas. La fonction renvoie s, ou NULL si s vaut NULL.
+
+Ta fonction doit avoir ce prototype :
+
+char	*ft_lutin(char *s);
+
+Le testeur l'appelle avec son propre main : n'en rends pas.
+
+Notion : lutin farceur : modifier une chaîne sur place

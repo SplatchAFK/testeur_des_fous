@@ -1,0 +1,43 @@
+Exercice           : ft_atelier
+Fichiers attendus  : ft_atelier.c, ft_atelier.h
+Fonctions permises : malloc, free
+--------------------------------------------------------------
+
+L'atelier des lutins traite les commandes dans l'ordre d'arrivée. Écris
+trois fonctions qui gèrent cette file :
+
+ft_atelier_ajoute ajoute une commande en fin de file (le pointeur jouet
+est gardé tel quel), augmente n et renvoie 1 ; elle renvoie 0 si a vaut
+NULL ou si l'allocation échoue. ft_atelier_sert retire la première
+commande, libère son élément, diminue n et renvoie son jouet ; elle
+renvoie NULL si la file est vide. ft_atelier_vide libère toutes les
+commandes et remet la file à zéro.
+
+tete et queue valent NULL quand la file est vide. Les jouets eux-mêmes ne
+sont jamais libérés.
+
+Rends aussi le fichier ft_atelier.h, qui déclare les structures suivantes
+et les trois prototypes :
+
+typedef struct s_commande
+{
+    char                *jouet;
+    struct s_commande   *suivante;
+}   t_commande;
+
+typedef struct s_atelier
+{
+    t_commande  *tete;
+    t_commande  *queue;
+    int         n;
+}   t_atelier;
+
+Tes fonctions doivent avoir ces prototypes :
+
+int		ft_atelier_ajoute(t_atelier *a, char *jouet);
+char	*ft_atelier_sert(t_atelier *a);
+void	ft_atelier_vide(t_atelier *a);
+
+Le testeur les appelle avec son propre main : n'en rends pas.
+
+Notion : atelier : une file avec tête et queue

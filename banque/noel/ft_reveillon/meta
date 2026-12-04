@@ -1,0 +1,6 @@
+niveau=4
+type=programme
+fichiers=ft_reveillon.c
+autorise=write
+jour=24
+notion=réveillon : division, reste et grands nombres

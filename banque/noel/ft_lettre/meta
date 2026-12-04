@@ -1,0 +1,6 @@
+niveau=4
+type=fonction
+fichiers=ft_lettre.c
+autorise=malloc free
+jour=22
+notion=lettre au Père Noël : découper, nettoyer, dédoublonner

@@ -1,0 +1,25 @@
+Exercício           : ft_cadeau
+Ficheiros esperados : ft_cadeau.c
+Funções permitidas  : malloc
+--------------------------------------------------------------
+
+Escreve uma função que embrulha a string s em papel de presente. Devolve
+uma nova string, alocada com malloc, com três linhas separadas por '\n':
+
++---+
+|abc|
++---+
+
+A primeira e a última linha têm um '+', tantos '-' quantos os caracteres
+de s, e depois um '+'. A linha do meio é s entre dois '|'. Não há '\n' no
+fim.
+
+Se s for NULL ou se a alocação falhar, a função devolve NULL.
+
+A tua função deve ter este protótipo:
+
+char	*ft_cadeau(char *s);
+
+O tester chama-a a partir do seu próprio main: não entregues nenhum.
+
+Conceito: papel de presente: calcular o tamanho exato

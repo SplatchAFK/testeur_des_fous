@@ -1,0 +1,34 @@
+Exercice           : ft_reveillon
+Fichiers attendus  : ft_reveillon.c
+Fonctions permises : write
+--------------------------------------------------------------
+
+Écris un programme qui partage la bûche du réveillon. Il reçoit la
+longueur de la bûche L (un nombre de 0 à 2147483647), puis le nom de
+chaque invité.
+
+Chaque invité reçoit L divisé par le nombre d'invités. Le reste de la
+division est donné, une part de 1 chacun, aux premiers invités de la
+liste. Pour chaque invité, dans l'ordre, le programme affiche son nom, ":
+", sa part, puis un retour à la ligne.
+
+L ne contient que des chiffres. Si L n'est pas un nombre de 0 à
+2147483647, ou s'il n'y a aucun invité, le programme affiche seulement un
+retour à la ligne.
+
+Exemples :
+
+$> ./ft_reveillon "10" "lea" "tom" "ana" | cat -e
+lea: 4$
+tom: 3$
+ana: 3$
+$> ./ft_reveillon "2" "a" "b" "c" "d" | cat -e
+a: 1$
+b: 1$
+c: 0$
+d: 0$
+$> ./ft_reveillon "5" | cat -e
+$
+$>
+
+Notion : réveillon : division, reste et grands nombres

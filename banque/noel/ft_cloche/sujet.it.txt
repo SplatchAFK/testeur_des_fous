@@ -1,0 +1,20 @@
+Esercizio           : ft_cloche
+File attesi         : ft_cloche.c
+Funzioni consentite : malloc
+--------------------------------------------------------------
+
+Le campane di Natale suonano i numeri in binario. Scrivi una funzione che
+restituisce, in una stringa allocata con malloc, la scrittura binaria di n
+senza zeri inutili all'inizio: ogni bit 1 diventa "ding", ogni bit 0
+diventa "dong", separati da uno spazio.
+
+0 si scrive "dong". Se l'allocazione fallisce, la funzione restituisce
+NULL.
+
+La tua funzione deve avere questo prototipo:
+
+char	*ft_cloche(unsigned int n);
+
+Il tester la chiama dal proprio main: non consegnarne uno.
+
+Concetto: campane: scrittura binaria

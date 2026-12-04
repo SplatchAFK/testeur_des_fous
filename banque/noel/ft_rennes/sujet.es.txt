@@ -1,0 +1,28 @@
+Ejercicio            : ft_rennes
+Archivos esperados   : ft_rennes.c
+Funciones permitidas : write
+--------------------------------------------------------------
+
+Escribe un programa que recibe los nombres de los renos como argumentos y
+los muestra en orden alfabético, uno por línea.
+
+El orden es el de strcmp, byte a byte: las mayúsculas van antes que las
+minúsculas. Un nombre dado dos veces se muestra dos veces.
+
+Si el programa no recibe ningún argumento, solo muestra un salto de línea.
+
+Ejemplos:
+
+$> ./ft_rennes "tornade" "eclair" "comete" | cat -e
+comete$
+eclair$
+tornade$
+$> ./ft_rennes "Zebre" "avion" "Avion" | cat -e
+Avion$
+Zebre$
+avion$
+$> ./ft_rennes | cat -e
+$
+$>
+
+Concepto: renos: ordenar los argumentos

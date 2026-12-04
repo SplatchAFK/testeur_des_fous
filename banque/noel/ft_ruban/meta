@@ -1,0 +1,6 @@
+niveau=4
+type=programme
+fichiers=ft_ruban.c
+autorise=write
+jour=23
+notion=ruban : couper un texte sans couper les mots

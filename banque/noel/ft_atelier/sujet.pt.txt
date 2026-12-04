@@ -1,0 +1,43 @@
+Exercício           : ft_atelier
+Ficheiros esperados : ft_atelier.c, ft_atelier.h
+Funções permitidas  : malloc, free
+--------------------------------------------------------------
+
+A oficina dos duendes trata as encomendas pela ordem de chegada. Escreve
+três funções que gerem esta fila:
+
+ft_atelier_ajoute acrescenta uma encomenda ao fim da fila (o ponteiro
+jouet é guardado tal como está), aumenta n e devolve 1; devolve 0 se a for
+NULL ou se a alocação falhar. ft_atelier_sert retira a primeira encomenda,
+liberta o seu elemento, diminui n e devolve o seu brinquedo; devolve NULL
+se a fila estiver vazia. ft_atelier_vide liberta todas as encomendas e
+repõe a fila a zero.
+
+tete e queue valem NULL quando a fila está vazia. Os brinquedos nunca são
+libertados.
+
+Entrega também o ficheiro ft_atelier.h, que declara as estruturas
+seguintes e os três protótipos:
+
+typedef struct s_commande
+{
+    char                *jouet;
+    struct s_commande   *suivante;
+}   t_commande;
+
+typedef struct s_atelier
+{
+    t_commande  *tete;
+    t_commande  *queue;
+    int         n;
+}   t_atelier;
+
+As tuas funções devem ter estes protótipos:
+
+int		ft_atelier_ajoute(t_atelier *a, char *jouet);
+char	*ft_atelier_sert(t_atelier *a);
+void	ft_atelier_vide(t_atelier *a);
+
+O tester chama-as a partir do seu próprio main: não entregues nenhum.
+
+Conceito: oficina: uma fila com início e fim

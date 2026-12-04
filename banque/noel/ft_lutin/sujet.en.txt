@@ -1,0 +1,20 @@
+Assignment name    : ft_lutin
+Expected files     : ft_lutin.c
+Allowed functions  : none
+--------------------------------------------------------------
+
+The prankster elf shifted every vowel. Write a function that replaces,
+directly in s, each vowel with the next one in "aeiouy": 'a' becomes 'e',
+'e' becomes 'i', 'i' becomes 'o', 'o' becomes 'u', 'u' becomes 'y' and 'y'
+becomes 'a'.
+
+Uppercase letters follow the same rule and stay uppercase. Other
+characters do not change. The function returns s, or NULL if s is NULL.
+
+Your function must have this prototype:
+
+char	*ft_lutin(char *s);
+
+The tester calls it from its own main: do not submit one.
+
+Concept: prankster elf: changing a string in place

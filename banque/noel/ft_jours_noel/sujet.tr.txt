@@ -1,0 +1,21 @@
+Alıştırma                 : ft_jours_noel
+Beklenen dosyalar         : ft_jours_noel.c
+İzin verilen fonksiyonlar : yok
+--------------------------------------------------------------
+
+jour/mois (gün/ay) tarihiyle bir sonraki 25 Aralık arasındaki gün sayısını
+döndüren bir fonksiyon yaz. Yıl 365 gündür: hiçbir zaman 29 Şubat yoktur.
+
+25 Aralık 0 döndürür. 25 Aralık'tan sonra bir sonraki yılın 25 Aralık'ına
+kadar sayılır: 26 Aralık 364 döndürür.
+
+Tarih yoksa (ay 1-12 dışında, gün ayın dışında, 29 Şubat dahil) fonksiyon
+-1 döndürür.
+
+Fonksiyonun bu prototipe sahip olmalı:
+
+int	ft_jours_noel(int jour, int mois);
+
+Tester onu kendi main'inden çağırır: main teslim etme.
+
+Kavram: tarihler: ayların günleri

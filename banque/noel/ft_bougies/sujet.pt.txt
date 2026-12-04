@@ -1,0 +1,18 @@
+Exercício           : ft_bougies
+Ficheiros esperados : ft_bougies.c
+Funções permitidas  : nenhuma
+--------------------------------------------------------------
+
+Na coroa do Advento, cada bit 1 de n é uma vela acesa. Escreve uma função
+que devolve o comprimento da maior sequência de velas acesas lado a lado,
+ou seja, de bits 1 consecutivos em n.
+
+Se n for 0, nenhuma vela está acesa: a função devolve 0.
+
+A tua função deve ter este protótipo:
+
+int	ft_bougies(unsigned int n);
+
+O tester chama-a a partir do seu próprio main: não entregues nenhum.
+
+Conceito: velas: deslocamentos e bits

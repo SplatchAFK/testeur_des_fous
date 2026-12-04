@@ -1,0 +1,44 @@
+Aufgabe             : ft_noel
+Erwartete Dateien   : ft_noel.c
+Erlaubte Funktionen : write, malloc, free
+--------------------------------------------------------------
+
+Der Winterboss: die Route des Weihnachtsmanns, in drei Phasen. Das
+Programm erhält die Höchstlast des Sacks M, dann die Liste der Pakete.
+
+Phase 1, der Brief. Die Pakete sind durch ';' getrennt. Ein Paket hat
+genau vier durch ',' getrennte Felder: die Straße, die Nummer, das
+Geschenk und das Gewicht. Jedes Feld verliert die Leerzeichen und
+Tabulatoren um sich herum. Straße und Geschenk sind nicht leer, Nummer und
+Gewicht sind Zahlen von 1 bis 1000000, nur mit Ziffern geschrieben. Ein
+Paket, das diese Regeln nicht einhält, wird ignoriert. Hat ein Haus
+(gleiche Straße und gleiche Nummer) schon ein gültiges Paket, werden die
+weiteren für dieses Haus ignoriert.
+
+Phase 2, die Häuser. Die behaltenen Pakete werden nach Straße in der
+Reihenfolge von strcmp und dann nach aufsteigender Nummer sortiert.
+
+Phase 3, der Sack. In dieser Reihenfolge wird jedes Paket, das in den Rest
+von M passt, geladen, und das Programm zeigt "Straße Nummer: Geschenk" und
+einen Zeilenumbruch an. Ein zu schweres Paket bleibt für die nächste
+Route. Zum Schluss zeigt das Programm "reste: ", die Anzahl der übrigen
+Pakete und einen Zeilenumbruch an.
+
+M enthält nur Ziffern, von 0 bis 1000000. Ist M ungültig oder erhält das
+Programm nicht genau zwei Argumente, zeigt es nur einen Zeilenumbruch an.
+
+Beispiele:
+
+$> ./ft_noel "10" "Sapins,3,velo,6; Houx,1,livre,2; Sapins,1,ballon,3; Houx,1,train,1" | cat -e
+Houx 1: livre$
+Sapins 1: ballon$
+reste: 1$
+$> ./ft_noel "5" "A,1,x,3;A,2,y,3;A,3,z,2" | cat -e
+A 1: x$
+A 3: z$
+reste: 1$
+$> ./ft_noel "x" "A,1,x,1" | cat -e
+$
+$>
+
+Konzept: Weihnachtsboss: lesen, sortieren, laden

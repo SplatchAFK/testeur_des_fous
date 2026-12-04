@@ -1,0 +1,27 @@
+Aufgabe             : ft_guirlande
+Erwartete Dateien   : ft_guirlande.c
+Erlaubte Funktionen : write
+--------------------------------------------------------------
+
+Schreibe ein Programm, das einen String erhält und ihn wie eine blinkende
+Lichterkette anzeigt, gefolgt von einem Zeilenumbruch: der erste Buchstabe
+groß, der nächste klein, dann wieder groß und so weiter.
+
+Nur Buchstaben zählen für den Wechsel. Andere Zeichen (Leerzeichen,
+Ziffern, Satzzeichen) werden unverändert angezeigt und ändern die
+Reihenfolge nicht.
+
+Wenn das Programm nicht genau ein Argument erhält, zeigt es nur einen
+Zeilenumbruch an.
+
+Beispiele:
+
+$> ./ft_guirlande "joyeux noel" | cat -e
+JoYeUx NoEl$
+$> ./ft_guirlande "3 boules, 2 rubans !" | cat -e
+3 BoUlEs, 2 RuBaNs !$
+$> ./ft_guirlande | cat -e
+$
+$>
+
+Konzept: Lichterkette: Groß- und Kleinbuchstaben im Wechsel

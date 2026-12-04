@@ -1,0 +1,26 @@
+Exercice           : ft_cadeau
+Fichiers attendus  : ft_cadeau.c
+Fonctions permises : malloc
+--------------------------------------------------------------
+
+Écris une fonction qui emballe la chaîne s dans du papier cadeau. Elle
+renvoie une nouvelle chaîne, allouée avec malloc, de trois lignes séparées
+par '\n' :
+
++---+
+|abc|
++---+
+
+La première et la dernière ligne ont un '+', autant de '-' que de
+caractères dans s, puis un '+'. La ligne du milieu est s entre deux '|'.
+Il n'y a pas de '\n' à la fin.
+
+Si s vaut NULL ou si l'allocation échoue, la fonction renvoie NULL.
+
+Ta fonction doit avoir ce prototype :
+
+char	*ft_cadeau(char *s);
+
+Le testeur l'appelle avec son propre main : n'en rends pas.
+
+Notion : papier cadeau : calculer la taille exacte

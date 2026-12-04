@@ -1,0 +1,44 @@
+Exercício           : ft_noel
+Ficheiros esperados : ft_noel.c
+Funções permitidas  : write, malloc, free
+--------------------------------------------------------------
+
+O boss do inverno: a volta do Pai Natal, em três fases. O programa recebe
+a carga máxima do saco M e depois a lista de pacotes.
+
+Fase 1, a carta. Os pacotes estão separados por ';'. Um pacote tem
+exatamente quatro campos separados por ',': a rua, o número, o presente e
+o peso. Cada campo perde os espaços e as tabulações à sua volta. A rua e o
+presente não estão vazios, o número e o peso são números de 1 a 1000000
+escritos só com algarismos. Um pacote que não respeite estas regras é
+ignorado. Se uma casa (mesma rua e mesmo número) já tiver um pacote
+válido, os seguintes para essa casa são ignorados.
+
+Fase 2, as casas. Os pacotes guardados são ordenados por rua, pela ordem
+de strcmp, depois por número crescente.
+
+Fase 3, o saco. Por esta ordem, cada pacote que cabe no que resta de M é
+carregado, e o programa mostra "rua número: presente" e uma mudança de
+linha. Um pacote demasiado pesado fica para a próxima volta. No fim, o
+programa mostra "reste: ", o número de pacotes que ficaram e uma mudança
+de linha.
+
+M só contém algarismos, de 0 a 1000000. Se M não for válido, ou se o
+programa não receber exatamente dois argumentos, mostra apenas uma mudança
+de linha.
+
+Exemplos:
+
+$> ./ft_noel "10" "Sapins,3,velo,6; Houx,1,livre,2; Sapins,1,ballon,3; Houx,1,train,1" | cat -e
+Houx 1: livre$
+Sapins 1: ballon$
+reste: 1$
+$> ./ft_noel "5" "A,1,x,3;A,2,y,3;A,3,z,2" | cat -e
+A 1: x$
+A 3: z$
+reste: 1$
+$> ./ft_noel "x" "A,1,x,1" | cat -e
+$
+$>
+
+Conceito: boss de Natal: ler, ordenar, carregar

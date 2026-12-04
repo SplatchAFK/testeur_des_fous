@@ -1,0 +1,22 @@
+Exercício           : ft_traineau
+Ficheiros esperados : ft_traineau.c
+Funções permitidas  : nenhuma
+--------------------------------------------------------------
+
+O trenó carrega os presentes pela ordem do array poids, que contém n. Pode
+levar no máximo max no total.
+
+Para cada presente: se couber no que resta, é carregado; senão fica e
+passa-se ao seguinte. Um peso menor ou igual a 0 nunca é carregado.
+
+Escreve uma função que devolve o número de presentes carregados. Se poids
+for NULL, se n for menor ou igual a 0 ou se max for menor ou igual a 0,
+devolve 0.
+
+A tua função deve ter este protótipo:
+
+int	ft_traineau(int *poids, int n, int max);
+
+O tester chama-a a partir do seu próprio main: não entregues nenhum.
+
+Conceito: trenó: encher sem passar do limite

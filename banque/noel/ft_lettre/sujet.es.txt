@@ -1,0 +1,23 @@
+Ejercicio            : ft_lettre
+Archivos esperados   : ft_lettre.c
+Funciones permitidas : malloc, free
+--------------------------------------------------------------
+
+Escribe una función que lee una carta a Papá Noel y devuelve la lista de
+deseos en un array de cadenas, reservado con malloc y terminado en NULL.
+
+Los deseos están separados por comas o saltos de línea. Cada deseo pierde
+los espacios y tabulaciones que lo rodean. Un deseo vacío no se guarda. Un
+deseo que ya está en el array (exactamente los mismos caracteres) no se
+añade otra vez. Se conserva el orden de la carta.
+
+Si lettre vale NULL o si una reserva falla, la función devuelve NULL sin
+fugas.
+
+Tu función debe tener este prototipo:
+
+char	**ft_lettre(char *lettre);
+
+El tester la llama desde su propio main: no entregues ninguno.
+
+Concepto: carta a Papá Noel: cortar, limpiar, quitar duplicados

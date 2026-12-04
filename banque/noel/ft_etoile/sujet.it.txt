@@ -1,0 +1,32 @@
+Esercizio           : ft_etoile
+File attesi         : ft_etoile.c
+Funzioni consentite : write
+--------------------------------------------------------------
+
+Scrivi un programma che riceve una dimensione N, da 1 a 10, e disegna la
+stella in cima all'albero: un rombo vuoto di 2 × N - 1 righe.
+
+La riga di mezzo è a distanza 0, le righe sopra e sotto a distanza 1, 2, e
+così via fino a N - 1. Una riga a distanza d ha d spazi e poi una
+larghezza di 2 × (N - d) - 1: il suo primo e il suo ultimo carattere sono
+'*', quelli in mezzo sono spazi.
+
+Nessuna riga finisce con uno spazio. N contiene solo cifre. Se N non è un
+numero da 1 a 10, o se il programma non riceve esattamente un argomento,
+mostra solo un a capo.
+
+Esempi:
+
+$> ./ft_etoile "3" | cat -e
+  *$
+ * *$
+*   *$
+ * *$
+  *$
+$> ./ft_etoile "1" | cat -e
+*$
+$> ./ft_etoile "11" | cat -e
+$
+$>
+
+Concetto: stella: rombo vuoto e simmetria

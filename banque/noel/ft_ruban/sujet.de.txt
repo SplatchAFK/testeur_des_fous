@@ -1,0 +1,35 @@
+Aufgabe             : ft_ruban
+Erwartete Dateien   : ft_ruban.c
+Erlaubte Funktionen : write
+--------------------------------------------------------------
+
+Schreibe ein Programm, das eine Breite N von 1 bis 999 und dann einen Text
+erhält und ihn auf das Band wickelt: Es zeigt ihn in Zeilen von höchstens
+N Zeichen an, ohne je ein Wort zu trennen.
+
+Wörter sind durch beliebig viele Leerzeichen oder Tabulatoren getrennt. In
+einer Zeile werden Wörter durch ein einziges Leerzeichen getrennt. Jede
+Zeile wird mit so vielen Wörtern wie möglich gefüllt, bevor die nächste
+beginnt. Ein Wort, das länger als N ist, steht allein in seiner Zeile,
+ungetrennt. Jede Zeile endet mit einem Zeilenumbruch. Ein Text ohne Wörter
+zeigt nichts an.
+
+N enthält nur Ziffern. Ist N keine Zahl von 1 bis 999 oder erhält das
+Programm nicht genau zwei Argumente, zeigt es nur einen Zeilenumbruch an.
+
+Beispiele:
+
+$> ./ft_ruban "10" "vive le vent vive le vent d hiver" | cat -e
+vive le$
+vent vive$
+le vent d$
+hiver$
+$> ./ft_ruban "5" "un sapin magnifique" | cat -e
+un$
+sapin$
+magnifique$
+$> ./ft_ruban "0" "a" | cat -e
+$
+$>
+
+Konzept: Band: einen Text umbrechen, ohne Wörter zu trennen

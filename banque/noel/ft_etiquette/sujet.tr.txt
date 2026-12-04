@@ -1,0 +1,25 @@
+Alıştırma                 : ft_etiquette
+Beklenen dosyalar         : ft_etiquette.c
+İzin verilen fonksiyonlar : write
+--------------------------------------------------------------
+
+İki ad alan, önce hediyeyi alanın sonra verenin adını, ve etiketi gösteren
+bir program yaz: ilk ad, " <- ", ikinci ad, sonra bir satır sonu.
+
+Her ad düzeltilir: baştaki ve sondaki boşluklar ve sekmeler kaybolur,
+kelimeler tek bir boşlukla ayrılır, her kelime büyük harfle başlar ve
+kelimenin geri kalanı küçük harftir (yalnızca harfler değişir).
+
+Program tam olarak iki argüman almazsa yalnızca bir satır sonu gösterir.
+
+Örnekler:
+
+$> ./ft_etiquette "lea" "pere noel" | cat -e
+Lea <- Pere Noel$
+$> ./ft_etiquette "  jean   PAUL " "mAMIE" | cat -e
+Jean Paul <- Mamie$
+$> ./ft_etiquette "seul" | cat -e
+$
+$>
+
+Kavram: etiket: kelimeleri temizlemek ve biçimlendirmek

@@ -1,0 +1,30 @@
+Alıştırma                 : ft_liste_noel
+Beklenen dosyalar         : ft_liste_noel.c, ft_voeu.h
+İzin verilen fonksiyonlar : malloc
+--------------------------------------------------------------
+
+nom dileğini, *liste ile başlayan listenin sonuna, yalnızca henüz listede
+yoksa ekleyen bir fonksiyon yaz.
+
+İki dilek, dizeleri tamamen aynı karakterlere sahipse aynıdır. Yeni eleman
+malloc ile ayrılır ve nom işaretçisini kopyalamadan olduğu gibi tutar.
+Liste boş olsa bile *liste doğru olmalıdır.
+
+Fonksiyon dilek eklendiyse 1, zaten varsa (ya da liste veya nom NULL ise)
+0, ayırma başarısız olursa -1 döndürür.
+
+Aşağıdaki yapıyı tanımlayan ft_voeu.h dosyasını da teslim et:
+
+typedef struct s_voeu
+{
+    char            *nom;
+    struct s_voeu   *suivant;
+}   t_voeu;
+
+Fonksiyonun bu prototipe sahip olmalı:
+
+int	ft_liste_noel(t_voeu **liste, char *nom);
+
+Tester onu kendi main'inden çağırır: main teslim etme.
+
+Kavram: dilek listesi: tekrarsız bağlı liste

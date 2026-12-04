@@ -1,0 +1,6 @@
+niveau=1
+type=programme
+fichiers=ft_cheminee.c
+autorise=write
+jour=3
+notion=cheminée : un caractère par ligne

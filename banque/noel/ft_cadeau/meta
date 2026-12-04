@@ -1,0 +1,6 @@
+niveau=2
+type=fonction
+fichiers=ft_cadeau.c
+autorise=malloc
+jour=7
+notion=papier cadeau : calculer la taille exacte

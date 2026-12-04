@@ -1,0 +1,18 @@
+Aufgabe             : ft_flocon
+Erwartete Dateien   : ft_flocon.c
+Erlaubte Funktionen : keine
+--------------------------------------------------------------
+
+Schreibe eine Funktion, die die Schneeflocken eines Strings zählt. Eine
+Schneeflocke wird mit dem Zeichen '*' geschrieben.
+
+Die Funktion gibt die Anzahl der '*' in s zurück. Ist s NULL, gibt sie 0
+zurück.
+
+Deine Funktion muss diesen Prototyp haben:
+
+int	ft_flocon(char *s);
+
+Der Tester ruft sie aus seiner eigenen main auf: gib keine ab.
+
+Konzept: Schneeflocken: durchlaufen und zählen

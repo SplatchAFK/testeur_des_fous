@@ -1,0 +1,27 @@
+Aufgabe             : ft_avent
+Erwartete Dateien   : ft_avent.c
+Erlaubte Funktionen : write
+--------------------------------------------------------------
+
+Schreibe ein Programm, das einen Dezembertag von 1 bis 25 erhält und den
+Countdown bis Weihnachten anzeigt: die Anzahl der verbleibenden Tage, dann
+jede kleinere Zahl bis 1, getrennt durch ein Leerzeichen, dann "Noel !"
+und einen Zeilenumbruch.
+
+Am 25. bleibt kein Tag übrig: Das Programm zeigt nur "Noel !" an.
+
+Der Tag enthält nur Ziffern. Ist er keine Zahl von 1 bis 25 oder erhält
+das Programm nicht genau ein Argument, zeigt es nur einen Zeilenumbruch
+an.
+
+Beispiele:
+
+$> ./ft_avent "20" | cat -e
+5 4 3 2 1 Noel !$
+$> ./ft_avent "25" | cat -e
+Noel !$
+$> ./ft_avent "26" | cat -e
+$
+$>
+
+Konzept: Adventskalender: rückwärts zählen

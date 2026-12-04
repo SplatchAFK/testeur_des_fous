@@ -1,0 +1,6 @@
+niveau=2
+type=programme
+fichiers=ft_rennes.c
+autorise=write
+jour=9
+notion=rennes : trier les arguments

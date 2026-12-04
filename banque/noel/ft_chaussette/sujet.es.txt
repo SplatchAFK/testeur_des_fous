@@ -1,0 +1,21 @@
+Ejercicio            : ft_chaussette
+Archivos esperados   : ft_chaussette.c
+Funciones permitidas : malloc, free
+--------------------------------------------------------------
+
+El calcetín contiene regalos separados por comas. Escribe una función que
+lo vacía en un array de cadenas, reservado con malloc y terminado en NULL.
+
+Cada regalo pierde los espacios y tabulaciones que lo rodean (no los del
+medio). Un regalo vacío tras esta limpieza no se guarda. Se conserva el
+orden del calcetín.
+
+Si s vale NULL o si una reserva falla, la función devuelve NULL sin fugas.
+
+Tu función debe tener este prototipo:
+
+char	**ft_chaussette(char *s);
+
+El tester la llama desde su propio main: no entregues ninguno.
+
+Concepto: calcetín: cortar una cadena en un array

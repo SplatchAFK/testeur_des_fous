@@ -1,0 +1,24 @@
+Exercice           : ft_lettre
+Fichiers attendus  : ft_lettre.c
+Fonctions permises : malloc, free
+--------------------------------------------------------------
+
+Écris une fonction qui lit une lettre au Père Noël et renvoie la liste des
+vœux dans un tableau de chaînes, alloué avec malloc et terminé par NULL.
+
+Les vœux sont séparés par des virgules ou des retours à la ligne. Chaque
+vœu perd les espaces et les tabulations qui l'entourent. Un vœu vide n'est
+pas gardé. Un vœu déjà présent dans le tableau (exactement les mêmes
+caractères) n'est pas ajouté une deuxième fois. L'ordre de la lettre est
+conservé.
+
+Si lettre vaut NULL ou si une allocation échoue, la fonction renvoie NULL
+sans fuite.
+
+Ta fonction doit avoir ce prototype :
+
+char	**ft_lettre(char *lettre);
+
+Le testeur l'appelle avec son propre main : n'en rends pas.
+
+Notion : lettre au Père Noël : découper, nettoyer, dédoublonner

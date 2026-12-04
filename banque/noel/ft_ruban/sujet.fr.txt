@@ -1,0 +1,36 @@
+Exercice           : ft_ruban
+Fichiers attendus  : ft_ruban.c
+Fonctions permises : write
+--------------------------------------------------------------
+
+Écris un programme qui reçoit une largeur N, de 1 à 999, puis un texte, et
+l'enroule sur le ruban : il l'affiche en lignes d'au plus N caractères,
+sans jamais couper un mot.
+
+Les mots sont séparés par des espaces ou des tabulations, en nombre
+quelconque. Sur une ligne, les mots sont séparés par une seule espace. On
+remplit chaque ligne avec autant de mots que possible avant de passer à la
+suivante. Un mot plus long que N est seul sur sa ligne, sans être coupé.
+Chaque ligne finit par un retour à la ligne. Un texte sans mot n'affiche
+rien.
+
+N ne contient que des chiffres. Si N n'est pas un nombre de 1 à 999, ou si
+le programme ne reçoit pas exactement deux arguments, il affiche seulement
+un retour à la ligne.
+
+Exemples :
+
+$> ./ft_ruban "10" "vive le vent vive le vent d hiver" | cat -e
+vive le$
+vent vive$
+le vent d$
+hiver$
+$> ./ft_ruban "5" "un sapin magnifique" | cat -e
+un$
+sapin$
+magnifique$
+$> ./ft_ruban "0" "a" | cat -e
+$
+$>
+
+Notion : ruban : couper un texte sans couper les mots

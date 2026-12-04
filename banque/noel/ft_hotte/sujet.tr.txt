@@ -1,0 +1,27 @@
+Alıştırma                 : ft_hotte
+Beklenen dosyalar         : ft_hotte.c, ft_hotte.h
+İzin verilen fonksiyonlar : yok
+--------------------------------------------------------------
+
+İki cin birer çuval doldurmuş: ağırlığa göre artan sırada zaten sıralanmış
+iki hediye listesi. Onları ağırlığa göre artan sırada tek bir listede
+birleştiren ve ilk elemanını döndüren bir fonksiyon yaz.
+
+Ayırma yok: var olan elemanlar birbirine bağlanır. İki hediyenin ağırlığı
+aynıysa a'daki b'dekinden önce gelir. Boş bir liste NULL'dır.
+
+Aşağıdaki yapıyı tanımlayan ft_hotte.h dosyasını da teslim et:
+
+typedef struct s_cadeau
+{
+    int             poids;
+    struct s_cadeau *suivant;
+}   t_cadeau;
+
+Fonksiyonun bu prototipe sahip olmalı:
+
+t_cadeau	*ft_hotte(t_cadeau *a, t_cadeau *b);
+
+Tester onu kendi main'inden çağırır: main teslim etme.
+
+Kavram: çuval: sıralı iki listeyi birleştirmek

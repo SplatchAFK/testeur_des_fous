@@ -1,0 +1,6 @@
+niveau=4
+type=programme
+fichiers=ft_noel.c
+autorise=write malloc free
+jour=25
+notion=boss de Noël : lire, trier, charger

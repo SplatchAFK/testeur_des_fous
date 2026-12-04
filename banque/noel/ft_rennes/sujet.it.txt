@@ -1,0 +1,28 @@
+Esercizio           : ft_rennes
+File attesi         : ft_rennes.c
+Funzioni consentite : write
+--------------------------------------------------------------
+
+Scrivi un programma che riceve i nomi delle renne come argomenti e li
+mostra in ordine alfabetico, uno per riga.
+
+L'ordine è quello di strcmp, byte per byte: le maiuscole vengono prima
+delle minuscole. Un nome dato due volte è mostrato due volte.
+
+Se il programma non riceve nessun argomento, mostra solo un a capo.
+
+Esempi:
+
+$> ./ft_rennes "tornade" "eclair" "comete" | cat -e
+comete$
+eclair$
+tornade$
+$> ./ft_rennes "Zebre" "avion" "Avion" | cat -e
+Avion$
+Zebre$
+avion$
+$> ./ft_rennes | cat -e
+$
+$>
+
+Concetto: renne: ordinare gli argomenti

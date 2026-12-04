@@ -1,0 +1,30 @@
+Alıştırma                 : ft_tournee
+Beklenen dosyalar         : ft_tournee.c, ft_tournee.h
+İzin verilen fonksiyonlar : yok
+--------------------------------------------------------------
+
+Yola çıkmadan önce Noel Baba turunu düzenler. *liste ile başlayan listeyi
+sıralayan bir fonksiyon yaz: önce sokağa (rue) göre strcmp sırasıyla,
+sonra aynı sokakta artan numaraya (numero) göre.
+
+Ayırma yok: var olan elemanlar farklı bağlanır. Sıralama kararlıdır: aynı
+sokak ve aynı numaraya sahip iki ev başlangıçtaki sıralarını korur.
+Ardından *liste ilk evi gösterir. liste NULL ise fonksiyon hiçbir şey
+yapmaz.
+
+Aşağıdaki yapıyı tanımlayan ft_tournee.h dosyasını da teslim et:
+
+typedef struct s_maison
+{
+    char            *rue;
+    int             numero;
+    struct s_maison *suivante;
+}   t_maison;
+
+Fonksiyonun bu prototipe sahip olmalı:
+
+void	ft_tournee(t_maison **liste);
+
+Tester onu kendi main'inden çağırır: main teslim etme.
+
+Kavram: tur: bağlı bir listeyi iki anahtara göre sıralamak

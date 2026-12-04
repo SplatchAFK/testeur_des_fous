@@ -1,0 +1,36 @@
+Alıştırma                 : ft_sapin
+Beklenen dosyalar         : ft_sapin.c
+İzin verilen fonksiyonlar : write
+--------------------------------------------------------------
+
+1 ile 15 arasında bir N yüksekliği alan ve süslü bir Noel ağacı çizen bir
+program yaz.
+
+En üst satır: N - 1 boşluktan sonra yıldız '*'. Sonra N satır yaprak: i.
+satır (1'den N'e) N - i boşluk, sonra 2 × i - 1 karakter içerir; bu
+satırın j numaralı karakteri (j 0'dan başlar) (i + j) 4'ün katıysa bir top
+'o', değilse bir yaprak '^' olur. En son gövde: N - 2 boşluk, sonra "|||",
+N 1 olduğunda ise yalnızca "|".
+
+Hiçbir satır boşlukla bitmez. N yalnızca rakam içerir. N 1 ile 15 arasında
+bir sayı değilse ya da program tam olarak bir argüman almazsa yalnızca bir
+satır sonu gösterir.
+
+Örnekler:
+
+$> ./ft_sapin "4" | cat -e
+   *$
+   ^$
+  ^^o$
+ ^o^^^$
+o^^^o^^$
+  |||$
+$> ./ft_sapin "1" | cat -e
+*$
+^$
+|$
+$> ./ft_sapin "16" | cat -e
+$
+$>
+
+Kavram: ağaç: desenler ve mod

@@ -1,0 +1,23 @@
+Assignment name    : ft_lettre
+Expected files     : ft_lettre.c
+Allowed functions  : malloc, free
+--------------------------------------------------------------
+
+Write a function that reads a letter to Santa and returns the list of
+wishes in an array of strings, allocated with malloc and ended by NULL.
+
+Wishes are separated by commas or newlines. Each wish loses the spaces and
+tabs around it. An empty wish is not kept. A wish already in the array
+(exactly the same characters) is not added a second time. The order of the
+letter is kept.
+
+If lettre is NULL or if an allocation fails, the function returns NULL
+with no leak.
+
+Your function must have this prototype:
+
+char	**ft_lettre(char *lettre);
+
+The tester calls it from its own main: do not submit one.
+
+Concept: letter to Santa: splitting, cleaning, removing duplicates

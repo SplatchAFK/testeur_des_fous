@@ -1,0 +1,6 @@
+niveau=1
+type=programme
+fichiers=ft_guirlande.c
+autorise=write
+jour=1
+notion=guirlande : alterner majuscules et minuscules

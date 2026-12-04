@@ -1,0 +1,23 @@
+Assignment name    : ft_traineau
+Expected files     : ft_traineau.c
+Allowed functions  : none
+--------------------------------------------------------------
+
+The sleigh loads the gifts in the order of the array poids, which holds n
+of them. It can carry at most max in total.
+
+For each gift: if it fits in what is left, it is loaded; otherwise it is
+left and the next one is tried. A weight lower than or equal to 0 is never
+loaded.
+
+Write a function that returns the number of loaded gifts. If poids is
+NULL, if n is lower than or equal to 0 or if max is lower than or equal to
+0, it returns 0.
+
+Your function must have this prototype:
+
+int	ft_traineau(int *poids, int n, int max);
+
+The tester calls it from its own main: do not submit one.
+
+Concept: sleigh: filling without going over

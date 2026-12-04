@@ -1,0 +1,25 @@
+Assignment name    : ft_avent
+Expected files     : ft_avent.c
+Allowed functions  : write
+--------------------------------------------------------------
+
+Write a program that takes a day of December, from 1 to 25, and displays
+the countdown to Christmas: the number of days left, then each smaller
+number down to 1, separated by a space, then "Noel !" and a newline.
+
+On the 25th, no day is left: the program only displays "Noel !".
+
+The day only contains digits. If it is not a number from 1 to 25, or if
+the program does not get exactly one argument, it only displays a newline.
+
+Examples:
+
+$> ./ft_avent "20" | cat -e
+5 4 3 2 1 Noel !$
+$> ./ft_avent "25" | cat -e
+Noel !$
+$> ./ft_avent "26" | cat -e
+$
+$>
+
+Concept: Advent calendar: counting down

@@ -1,0 +1,35 @@
+Ejercicio            : ft_ruban
+Archivos esperados   : ft_ruban.c
+Funciones permitidas : write
+--------------------------------------------------------------
+
+Escribe un programa que recibe una anchura N, de 1 a 999, y luego un
+texto, y lo enrolla en la cinta: lo muestra en líneas de como máximo N
+caracteres, sin cortar nunca una palabra.
+
+Las palabras están separadas por espacios o tabulaciones, en cualquier
+cantidad. En una línea, las palabras se separan con un solo espacio. Cada
+línea se llena con tantas palabras como sea posible antes de pasar a la
+siguiente. Una palabra más larga que N va sola en su línea, sin cortar.
+Cada línea termina con un salto de línea. Un texto sin palabras no muestra
+nada.
+
+N solo contiene cifras. Si N no es un número de 1 a 999, o si el programa
+no recibe exactamente dos argumentos, solo muestra un salto de línea.
+
+Ejemplos:
+
+$> ./ft_ruban "10" "vive le vent vive le vent d hiver" | cat -e
+vive le$
+vent vive$
+le vent d$
+hiver$
+$> ./ft_ruban "5" "un sapin magnifique" | cat -e
+un$
+sapin$
+magnifique$
+$> ./ft_ruban "0" "a" | cat -e
+$
+$>
+
+Concepto: cinta: cortar un texto sin cortar palabras

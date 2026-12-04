@@ -1,0 +1,28 @@
+Alıştırma                 : ft_rennes
+Beklenen dosyalar         : ft_rennes.c
+İzin verilen fonksiyonlar : write
+--------------------------------------------------------------
+
+Ren geyiklerinin adlarını argüman olarak alan ve onları alfabetik sırayla,
+satır başına bir tane gösteren bir program yaz.
+
+Sıra strcmp sırasıdır, bayt bayt: büyük harfler küçük harflerden önce
+gelir. İki kez verilen bir ad iki kez gösterilir.
+
+Program hiç argüman almazsa yalnızca bir satır sonu gösterir.
+
+Örnekler:
+
+$> ./ft_rennes "tornade" "eclair" "comete" | cat -e
+comete$
+eclair$
+tornade$
+$> ./ft_rennes "Zebre" "avion" "Avion" | cat -e
+Avion$
+Zebre$
+avion$
+$> ./ft_rennes | cat -e
+$
+$>
+
+Kavram: ren geyikleri: argümanları sıralamak

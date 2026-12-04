@@ -1,0 +1,25 @@
+Esercizio           : ft_lettre
+File attesi         : ft_lettre.c
+Funzioni consentite : malloc, free
+--------------------------------------------------------------
+
+Scrivi una funzione che legge una lettera a Babbo Natale e restituisce la
+lista dei desideri in un array di stringhe, allocato con malloc e
+terminato da NULL.
+
+I desideri sono separati da virgole o da a capo. Ogni desiderio perde gli
+spazi e le tabulazioni che lo circondano. Un desiderio vuoto non viene
+tenuto. Un desiderio già presente nell'array (esattamente gli stessi
+caratteri) non viene aggiunto una seconda volta. L'ordine della lettera
+viene conservato.
+
+Se lettre vale NULL o se un'allocazione fallisce, la funzione restituisce
+NULL senza leak.
+
+La tua funzione deve avere questo prototipo:
+
+char	**ft_lettre(char *lettre);
+
+Il tester la chiama dal proprio main: non consegnarne uno.
+
+Concetto: lettera a Babbo Natale: dividere, pulire, togliere i doppioni

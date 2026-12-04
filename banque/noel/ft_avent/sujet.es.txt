@@ -1,0 +1,27 @@
+Ejercicio            : ft_avent
+Archivos esperados   : ft_avent.c
+Funciones permitidas : write
+--------------------------------------------------------------
+
+Escribe un programa que recibe un día de diciembre, de 1 a 25, y muestra
+la cuenta atrás hasta Navidad: el número de días que quedan, luego cada
+número menor hasta 1, separados por un espacio, luego "Noel !" y un salto
+de línea.
+
+El 25 no queda ningún día: el programa solo muestra "Noel !".
+
+El día solo contiene cifras. Si no es un número de 1 a 25, o si el
+programa no recibe exactamente un argumento, solo muestra un salto de
+línea.
+
+Ejemplos:
+
+$> ./ft_avent "20" | cat -e
+5 4 3 2 1 Noel !$
+$> ./ft_avent "25" | cat -e
+Noel !$
+$> ./ft_avent "26" | cat -e
+$
+$>
+
+Concepto: calendario de Adviento: cuenta atrás

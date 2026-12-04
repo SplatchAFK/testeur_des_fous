@@ -1,0 +1,43 @@
+Esercizio           : ft_atelier
+File attesi         : ft_atelier.c, ft_atelier.h
+Funzioni consentite : malloc, free
+--------------------------------------------------------------
+
+Il laboratorio degli elfi tratta gli ordini nell'ordine di arrivo. Scrivi
+tre funzioni che gestiscono questa coda:
+
+ft_atelier_ajoute aggiunge un ordine in fondo alla coda (il puntatore
+jouet viene tenuto così com'è), aumenta n e restituisce 1; restituisce 0
+se a vale NULL o se l'allocazione fallisce. ft_atelier_sert toglie il
+primo ordine, libera il suo elemento, diminuisce n e restituisce il suo
+giocattolo; restituisce NULL se la coda è vuota. ft_atelier_vide libera
+tutti gli ordini e azzera la coda.
+
+tete e queue valgono NULL quando la coda è vuota. I giocattoli stessi non
+vengono mai liberati.
+
+Consegna anche il file ft_atelier.h, che dichiara le strutture seguenti e
+i tre prototipi:
+
+typedef struct s_commande
+{
+    char                *jouet;
+    struct s_commande   *suivante;
+}   t_commande;
+
+typedef struct s_atelier
+{
+    t_commande  *tete;
+    t_commande  *queue;
+    int         n;
+}   t_atelier;
+
+Le tue funzioni devono avere questi prototipi:
+
+int		ft_atelier_ajoute(t_atelier *a, char *jouet);
+char	*ft_atelier_sert(t_atelier *a);
+void	ft_atelier_vide(t_atelier *a);
+
+Il tester le chiama dal proprio main: non consegnarne uno.
+
+Concetto: laboratorio: una coda con testa e fondo

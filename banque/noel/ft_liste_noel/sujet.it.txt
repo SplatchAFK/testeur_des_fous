@@ -1,0 +1,31 @@
+Esercizio           : ft_liste_noel
+File attesi         : ft_liste_noel.c, ft_voeu.h
+Funzioni consentite : malloc
+--------------------------------------------------------------
+
+Scrivi una funzione che aggiunge il desiderio nom alla fine della lista
+che inizia in *liste, solo se non c'è già.
+
+Due desideri sono uguali quando le loro stringhe hanno esattamente gli
+stessi caratteri. Il nuovo elemento è allocato con malloc e tiene il
+puntatore nom così com'è, senza copia. *liste deve essere giusto, anche
+quando la lista era vuota.
+
+La funzione restituisce 1 se il desiderio è stato aggiunto, 0 se c'era già
+(o se liste o nom vale NULL) e -1 se l'allocazione fallisce.
+
+Consegna anche il file ft_voeu.h, che dichiara la struttura seguente:
+
+typedef struct s_voeu
+{
+    char            *nom;
+    struct s_voeu   *suivant;
+}   t_voeu;
+
+La tua funzione deve avere questo prototipo:
+
+int	ft_liste_noel(t_voeu **liste, char *nom);
+
+Il tester la chiama dal proprio main: non consegnarne uno.
+
+Concetto: lista dei desideri: lista collegata senza doppioni

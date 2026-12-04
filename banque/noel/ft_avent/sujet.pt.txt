@@ -1,0 +1,27 @@
+Exercício           : ft_avent
+Ficheiros esperados : ft_avent.c
+Funções permitidas  : write
+--------------------------------------------------------------
+
+Escreve um programa que recebe um dia de dezembro, de 1 a 25, e mostra a
+contagem decrescente até ao Natal: o número de dias que faltam, depois
+cada número menor até 1, separados por um espaço, depois "Noel !" e uma
+mudança de linha.
+
+No dia 25 já não falta nenhum dia: o programa mostra apenas "Noel !".
+
+O dia só contém algarismos. Se não for um número de 1 a 25, ou se o
+programa não receber exatamente um argumento, mostra apenas uma mudança de
+linha.
+
+Exemplos:
+
+$> ./ft_avent "20" | cat -e
+5 4 3 2 1 Noel !$
+$> ./ft_avent "25" | cat -e
+Noel !$
+$> ./ft_avent "26" | cat -e
+$
+$>
+
+Conceito: calendário do Advento: contagem decrescente

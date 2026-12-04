@@ -1,0 +1,25 @@
+Alıştırma                 : ft_guirlande
+Beklenen dosyalar         : ft_guirlande.c
+İzin verilen fonksiyonlar : write
+--------------------------------------------------------------
+
+Bir dize alan ve onu yanıp sönen bir süs ışığı gibi, ardından bir satır
+sonuyla gösteren bir program yaz: ilk harf büyük, sonraki küçük, sonra
+yine büyük ve böyle devam eder.
+
+Sıralamada yalnızca harfler sayılır. Diğer karakterler (boşluklar,
+rakamlar, noktalama) olduğu gibi gösterilir ve sırayı değiştirmez.
+
+Program tam olarak bir argüman almazsa yalnızca bir satır sonu gösterir.
+
+Örnekler:
+
+$> ./ft_guirlande "joyeux noel" | cat -e
+JoYeUx NoEl$
+$> ./ft_guirlande "3 boules, 2 rubans !" | cat -e
+3 BoUlEs, 2 RuBaNs !$
+$> ./ft_guirlande | cat -e
+$
+$>
+
+Kavram: süs ışığı: büyük ve küçük harfleri sırayla değiştirmek

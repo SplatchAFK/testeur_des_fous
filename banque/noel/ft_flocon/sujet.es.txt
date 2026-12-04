@@ -1,0 +1,17 @@
+Ejercicio            : ft_flocon
+Archivos esperados   : ft_flocon.c
+Funciones permitidas : ninguna
+--------------------------------------------------------------
+
+Escribe una función que cuenta los copos de nieve de una cadena. Un copo
+se escribe con el carácter '*'.
+
+La función devuelve el número de '*' de s. Si s vale NULL, devuelve 0.
+
+Tu función debe tener este prototipo:
+
+int	ft_flocon(char *s);
+
+El tester la llama desde su propio main: no entregues ninguno.
+
+Concepto: copos: recorrer y contar

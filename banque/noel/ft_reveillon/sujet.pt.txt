@@ -1,0 +1,34 @@
+Exercício           : ft_reveillon
+Ficheiros esperados : ft_reveillon.c
+Funções permitidas  : write
+--------------------------------------------------------------
+
+Escreve um programa que reparte o tronco de Natal da consoada. Recebe o
+comprimento do tronco L (um número de 0 a 2147483647) e depois o nome de
+cada convidado.
+
+Cada convidado recebe L a dividir pelo número de convidados. O resto da
+divisão é dado, uma parte de 1 a cada um, aos primeiros convidados da
+lista. Para cada convidado, por ordem, o programa mostra o seu nome, ": ",
+a sua parte e uma mudança de linha.
+
+L só contém algarismos. Se L não for um número de 0 a 2147483647, ou se
+não houver nenhum convidado, o programa mostra apenas uma mudança de
+linha.
+
+Exemplos:
+
+$> ./ft_reveillon "10" "lea" "tom" "ana" | cat -e
+lea: 4$
+tom: 3$
+ana: 3$
+$> ./ft_reveillon "2" "a" "b" "c" "d" | cat -e
+a: 1$
+b: 1$
+c: 0$
+d: 0$
+$> ./ft_reveillon "5" | cat -e
+$
+$>
+
+Conceito: consoada: divisão, resto e números grandes

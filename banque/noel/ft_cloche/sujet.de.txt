@@ -1,0 +1,21 @@
+Aufgabe             : ft_cloche
+Erwartete Dateien   : ft_cloche.c
+Erlaubte Funktionen : malloc
+--------------------------------------------------------------
+
+Die Weihnachtsglocken läuten Zahlen in Binärschreibweise. Schreibe eine
+Funktion, die in einem mit malloc reservierten String die
+Binärschreibweise von n ohne überflüssige führende Nullen zurückgibt:
+Jedes Bit 1 wird zu "ding", jedes Bit 0 zu "dong", getrennt durch ein
+Leerzeichen.
+
+0 wird "dong" geschrieben. Schlägt die Reservierung fehl, gibt die
+Funktion NULL zurück.
+
+Deine Funktion muss diesen Prototyp haben:
+
+char	*ft_cloche(unsigned int n);
+
+Der Tester ruft sie aus seiner eigenen main auf: gib keine ab.
+
+Konzept: Glocken: Binärschreibweise

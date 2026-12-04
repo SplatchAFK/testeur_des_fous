@@ -1,0 +1,29 @@
+Exercício           : ft_sage
+Ficheiros esperados : ft_sage.c
+Funções permitidas  : write
+--------------------------------------------------------------
+
+O Pai Natal recebe argumentos da forma "nome:1" (criança bem comportada)
+ou "nome:0" (mal comportada). Escreve um programa que mostra os nomes das
+crianças bem comportadas, pela ordem alfabética de strcmp, um por linha.
+
+Um argumento é bem comportado apenas se tiver um nome não vazio, depois
+':', depois exatamente "1". Qualquer outro argumento é ignorado. Um nome
+dado duas vezes como bem comportado é mostrado duas vezes. Se não houver
+nenhuma criança bem comportada, nada é mostrado.
+
+Se o programa não receber nenhum argumento, mostra apenas uma mudança de
+linha.
+
+Exemplos:
+
+$> ./ft_sage "lea:1" "tom:0" "ana:1" | cat -e
+ana$
+lea$
+$> ./ft_sage ":1" "a:" "b:11" "e:1" | cat -e
+e$
+$> ./ft_sage | cat -e
+$
+$>
+
+Conceito: crianças bem comportadas: filtrar e ordenar

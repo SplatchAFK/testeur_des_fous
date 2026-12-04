@@ -1,0 +1,36 @@
+Aufgabe             : ft_sapin
+Erwartete Dateien   : ft_sapin.c
+Erlaubte Funktionen : write
+--------------------------------------------------------------
+
+Schreibe ein Programm, das eine Höhe N von 1 bis 15 erhält und einen
+geschmückten Weihnachtsbaum zeichnet.
+
+Oberste Zeile: der Stern '*' nach N - 1 Leerzeichen. Dann N Zeilen Nadeln:
+Zeile i (von 1 bis N) hat N - i Leerzeichen, dann 2 × i - 1 Zeichen; das
+Zeichen Nummer j dieser Zeile (j beginnt bei 0) ist eine Kugel 'o', wenn
+(i + j) ein Vielfaches von 4 ist, sonst eine Nadel '^'. Zuletzt der Stamm:
+N - 2 Leerzeichen, dann "|||", oder nur "|", wenn N gleich 1 ist.
+
+Keine Zeile endet mit einem Leerzeichen. N enthält nur Ziffern. Ist N
+keine Zahl von 1 bis 15 oder erhält das Programm nicht genau ein Argument,
+zeigt es nur einen Zeilenumbruch an.
+
+Beispiele:
+
+$> ./ft_sapin "4" | cat -e
+   *$
+   ^$
+  ^^o$
+ ^o^^^$
+o^^^o^^$
+  |||$
+$> ./ft_sapin "1" | cat -e
+*$
+^$
+|$
+$> ./ft_sapin "16" | cat -e
+$
+$>
+
+Konzept: Baum: Muster und Modulo

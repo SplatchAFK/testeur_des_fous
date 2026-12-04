@@ -1,0 +1,34 @@
+Alıştırma                 : ft_ruban
+Beklenen dosyalar         : ft_ruban.c
+İzin verilen fonksiyonlar : write
+--------------------------------------------------------------
+
+1 ile 999 arasında bir N genişliği, sonra bir metin alan ve onu kurdeleye
+saran bir program yaz: metni hiçbir kelimeyi bölmeden en fazla N
+karakterlik satırlarda gösterir.
+
+Kelimeler herhangi sayıda boşluk ya da sekmeyle ayrılmıştır. Bir satırda
+kelimeler tek bir boşlukla ayrılır. Her satır, bir sonrakine geçmeden önce
+olabildiğince çok kelimeyle doldurulur. N'den uzun bir kelime bölünmeden
+kendi satırında tek başına durur. Her satır bir satır sonuyla biter.
+Kelimesi olmayan bir metin hiçbir şey göstermez.
+
+N yalnızca rakam içerir. N 1 ile 999 arasında bir sayı değilse ya da
+program tam olarak iki argüman almazsa yalnızca bir satır sonu gösterir.
+
+Örnekler:
+
+$> ./ft_ruban "10" "vive le vent vive le vent d hiver" | cat -e
+vive le$
+vent vive$
+le vent d$
+hiver$
+$> ./ft_ruban "5" "un sapin magnifique" | cat -e
+un$
+sapin$
+magnifique$
+$> ./ft_ruban "0" "a" | cat -e
+$
+$>
+
+Kavram: kurdele: kelimeleri bölmeden metni satırlara ayırmak

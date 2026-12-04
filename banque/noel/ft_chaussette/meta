@@ -1,0 +1,6 @@
+niveau=2
+type=fonction
+fichiers=ft_chaussette.c
+autorise=malloc free
+jour=11
+notion=chaussette : découper une chaîne en tableau

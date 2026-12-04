@@ -1,0 +1,17 @@
+#229
+NULL
+1 1 1
+n=3 tete=poupee queue=velo
+poupee
+n=2 tete=train queue=velo
+1
+n=3 tete=train queue=toupie
+train velo toupie 
+n=0 tete=NULL queue=NULL
+1
+n=1 tete=luge queue=luge
+n=0 tete=NULL queue=NULL
+n=0 tete=NULL queue=NULL
+0
+NULL
+

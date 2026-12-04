@@ -1,0 +1,28 @@
+Aufgabe             : ft_etiquette
+Erwartete Dateien   : ft_etiquette.c
+Erlaubte Funktionen : write
+--------------------------------------------------------------
+
+Schreibe ein Programm, das zwei Namen erhält, den des Beschenkten und dann
+den des Schenkenden, und das Anhängeschild anzeigt: den ersten Namen, " <-
+", den zweiten Namen, dann einen Zeilenumbruch.
+
+Jeder Name wird aufgeräumt: Leerzeichen und Tabulatoren am Anfang und am
+Ende verschwinden, Wörter werden durch ein einziges Leerzeichen getrennt,
+jedes Wort beginnt mit einem Großbuchstaben und der Rest des Wortes ist
+klein (nur Buchstaben ändern sich).
+
+Erhält das Programm nicht genau zwei Argumente, zeigt es nur einen
+Zeilenumbruch an.
+
+Beispiele:
+
+$> ./ft_etiquette "lea" "pere noel" | cat -e
+Lea <- Pere Noel$
+$> ./ft_etiquette "  jean   PAUL " "mAMIE" | cat -e
+Jean Paul <- Mamie$
+$> ./ft_etiquette "seul" | cat -e
+$
+$>
+
+Konzept: Anhänger: Wörter säubern und formatieren

@@ -1,0 +1,27 @@
+Assignment name    : ft_sage
+Expected files     : ft_sage.c
+Allowed functions  : write
+--------------------------------------------------------------
+
+Santa gets arguments shaped like "name:1" (nice child) or "name:0"
+(naughty). Write a program that displays the names of the nice children,
+in strcmp alphabetical order, one per line.
+
+An argument is nice only if it has a non-empty name, then ':', then
+exactly "1". Any other argument is ignored. A name given twice as nice is
+displayed twice.  If there is no nice child, nothing is displayed.
+
+If the program gets no argument, it only displays a newline.
+
+Examples:
+
+$> ./ft_sage "lea:1" "tom:0" "ana:1" | cat -e
+ana$
+lea$
+$> ./ft_sage ":1" "a:" "b:11" "e:1" | cat -e
+e$
+$> ./ft_sage | cat -e
+$
+$>
+
+Concept: nice list: filtering and sorting

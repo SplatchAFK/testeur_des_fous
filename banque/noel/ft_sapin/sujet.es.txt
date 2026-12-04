@@ -1,0 +1,36 @@
+Ejercicio            : ft_sapin
+Archivos esperados   : ft_sapin.c
+Funciones permitidas : write
+--------------------------------------------------------------
+
+Escribe un programa que recibe una altura N, de 1 a 15, y dibuja un árbol
+de Navidad decorado.
+
+Línea de arriba: la estrella '*', precedida de N - 1 espacios. Luego N
+líneas de agujas: la línea i (de 1 a N) tiene N - i espacios y luego 2 × i
+- 1 caracteres; el carácter número j de esa línea (j empieza en 0) es una
+bola 'o' si (i + j) es múltiplo de 4, si no una aguja '^'. Por último el
+tronco: N - 2 espacios y luego "|||", o solo "|" cuando N vale 1.
+
+Ninguna línea termina con un espacio. N solo contiene cifras. Si N no es
+un número de 1 a 15, o si el programa no recibe exactamente un argumento,
+solo muestra un salto de línea.
+
+Ejemplos:
+
+$> ./ft_sapin "4" | cat -e
+   *$
+   ^$
+  ^^o$
+ ^o^^^$
+o^^^o^^$
+  |||$
+$> ./ft_sapin "1" | cat -e
+*$
+^$
+|$
+$> ./ft_sapin "16" | cat -e
+$
+$>
+
+Concepto: árbol: patrones y módulo

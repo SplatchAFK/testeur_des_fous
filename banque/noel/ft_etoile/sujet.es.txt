@@ -1,0 +1,32 @@
+Ejercicio            : ft_etoile
+Archivos esperados   : ft_etoile.c
+Funciones permitidas : write
+--------------------------------------------------------------
+
+Escribe un programa que recibe un tamaño N, de 1 a 10, y dibuja la
+estrella de la punta del árbol: un rombo hueco de 2 × N - 1 líneas.
+
+La línea del medio está a distancia 0, las líneas de encima y de debajo a
+distancia 1, 2, y así hasta N - 1. Una línea a distancia d tiene d
+espacios y luego una anchura de 2 × (N - d) - 1: su primer y su último
+carácter son '*', los del medio son espacios.
+
+Ninguna línea termina con un espacio. N solo contiene cifras. Si N no es
+un número de 1 a 10, o si el programa no recibe exactamente un argumento,
+solo muestra un salto de línea.
+
+Ejemplos:
+
+$> ./ft_etoile "3" | cat -e
+  *$
+ * *$
+*   *$
+ * *$
+  *$
+$> ./ft_etoile "1" | cat -e
+*$
+$> ./ft_etoile "11" | cat -e
+$
+$>
+
+Concepto: estrella: rombo hueco y simetría

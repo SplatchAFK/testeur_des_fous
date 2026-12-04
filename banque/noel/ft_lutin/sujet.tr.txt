@@ -1,0 +1,19 @@
+Alıştırma                 : ft_lutin
+Beklenen dosyalar         : ft_lutin.c
+İzin verilen fonksiyonlar : yok
+--------------------------------------------------------------
+
+Şakacı cin bütün ünlüleri kaydırmış. s içinde doğrudan her ünlüyü "aeiouy"
+içindeki bir sonrakiyle değiştiren bir fonksiyon yaz: 'a' 'e' olur, 'e'
+'i' olur, 'i' 'o' olur, 'o' 'u' olur, 'u' 'y' olur ve 'y' 'a' olur.
+
+Büyük harfler aynı kurala uyar ve büyük kalır. Diğer karakterler değişmez.
+Fonksiyon s'yi döndürür, s NULL ise NULL döndürür.
+
+Fonksiyonun bu prototipe sahip olmalı:
+
+char	*ft_lutin(char *s);
+
+Tester onu kendi main'inden çağırır: main teslim etme.
+
+Kavram: şakacı cin: bir dizeyi yerinde değiştirmek

@@ -1,0 +1,21 @@
+Exercício           : ft_chaussette
+Ficheiros esperados : ft_chaussette.c
+Funções permitidas  : malloc, free
+--------------------------------------------------------------
+
+A meia contém presentes separados por vírgulas. Escreve uma função que a
+esvazia num array de strings, alocado com malloc e terminado por NULL.
+
+Cada presente perde os espaços e as tabulações à sua volta (não os do
+meio). Um presente vazio depois desta limpeza não é guardado. A ordem da
+meia é mantida.
+
+Se s for NULL ou se uma alocação falhar, a função devolve NULL sem fugas.
+
+A tua função deve ter este protótipo:
+
+char	**ft_chaussette(char *s);
+
+O tester chama-a a partir do seu próprio main: não entregues nenhum.
+
+Conceito: meia: cortar uma string num array

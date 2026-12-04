@@ -1,0 +1,28 @@
+Exercice           : ft_etiquette
+Fichiers attendus  : ft_etiquette.c
+Fonctions permises : write
+--------------------------------------------------------------
+
+Écris un programme qui reçoit deux noms, celui qui reçoit le cadeau puis
+celui qui l'offre, et affiche l'étiquette : le premier nom, " <- ", le
+second nom, puis un retour à la ligne.
+
+Chaque nom est remis au propre : les espaces et tabulations au début et à
+la fin disparaissent, les mots sont séparés par une seule espace, chaque
+mot commence par une majuscule et le reste du mot est en minuscules
+(seules les lettres changent).
+
+Si le programme ne reçoit pas exactement deux arguments, il affiche
+seulement un retour à la ligne.
+
+Exemples :
+
+$> ./ft_etiquette "lea" "pere noel" | cat -e
+Lea <- Pere Noel$
+$> ./ft_etiquette "  jean   PAUL " "mAMIE" | cat -e
+Jean Paul <- Mamie$
+$> ./ft_etiquette "seul" | cat -e
+$
+$>
+
+Notion : étiquette : nettoyer et mettre en forme des mots

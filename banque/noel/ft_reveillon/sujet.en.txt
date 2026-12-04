@@ -1,0 +1,33 @@
+Assignment name    : ft_reveillon
+Expected files     : ft_reveillon.c
+Allowed functions  : write
+--------------------------------------------------------------
+
+Write a program that shares the Christmas Eve log cake. It takes the
+length of the cake L (a number from 0 to 2147483647), then the name of
+each guest.
+
+Each guest gets L divided by the number of guests. The remainder of the
+division is given, a share of 1 each, to the first guests of the list. For
+each guest, in order, the program displays their name, ": ", their share,
+then a newline.
+
+L only contains digits. If L is not a number from 0 to 2147483647, or if
+there is no guest, the program only displays a newline.
+
+Examples:
+
+$> ./ft_reveillon "10" "lea" "tom" "ana" | cat -e
+lea: 4$
+tom: 3$
+ana: 3$
+$> ./ft_reveillon "2" "a" "b" "c" "d" | cat -e
+a: 1$
+b: 1$
+c: 0$
+d: 0$
+$> ./ft_reveillon "5" | cat -e
+$
+$>
+
+Concept: Christmas Eve: division, remainder and big numbers

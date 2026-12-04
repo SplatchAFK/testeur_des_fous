@@ -1,0 +1,32 @@
+Exercício           : ft_etoile
+Ficheiros esperados : ft_etoile.c
+Funções permitidas  : write
+--------------------------------------------------------------
+
+Escreve um programa que recebe um tamanho N, de 1 a 10, e desenha a
+estrela do topo da árvore: um losango oco de 2 × N - 1 linhas.
+
+A linha do meio está à distância 0, as linhas de cima e de baixo à
+distância 1, 2, e assim por diante até N - 1. Uma linha à distância d tem
+d espaços e depois uma largura de 2 × (N - d) - 1: o primeiro e o último
+carácter são '*', os do meio são espaços.
+
+Nenhuma linha termina com um espaço. N só contém algarismos. Se N não for
+um número de 1 a 10, ou se o programa não receber exatamente um argumento,
+mostra apenas uma mudança de linha.
+
+Exemplos:
+
+$> ./ft_etoile "3" | cat -e
+  *$
+ * *$
+*   *$
+ * *$
+  *$
+$> ./ft_etoile "1" | cat -e
+*$
+$> ./ft_etoile "11" | cat -e
+$
+$>
+
+Conceito: estrela: losango oco e simetria

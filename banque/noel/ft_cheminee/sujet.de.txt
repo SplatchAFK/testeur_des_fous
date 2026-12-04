@@ -1,0 +1,34 @@
+Aufgabe             : ft_cheminee
+Erwartete Dateien   : ft_cheminee.c
+Erlaubte Funktionen : write
+--------------------------------------------------------------
+
+Schreibe ein Programm, das einen String erhält und ihn durch den Kamin
+schickt: Es zeigt jedes Zeichen in einer eigenen Zeile an.
+
+Der Kamin ist eng: Leerzeichen und Tabulatoren bleiben auf dem Dach und
+werden nicht angezeigt. Ein String ohne andere Zeichen zeigt also nichts
+an.
+
+Wenn das Programm nicht genau ein Argument erhält, zeigt es nur einen
+Zeilenumbruch an.
+
+Beispiele:
+
+$> ./ft_cheminee "noel" | cat -e
+n$
+o$
+e$
+l$
+$> ./ft_cheminee "le pere" | cat -e
+l$
+e$
+p$
+e$
+r$
+e$
+$> ./ft_cheminee | cat -e
+$
+$>
+
+Konzept: Kamin: ein Zeichen pro Zeile

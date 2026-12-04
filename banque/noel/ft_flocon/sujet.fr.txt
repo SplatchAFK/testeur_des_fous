@@ -1,0 +1,17 @@
+Exercice           : ft_flocon
+Fichiers attendus  : ft_flocon.c
+Fonctions permises : aucune
+--------------------------------------------------------------
+
+Écris une fonction qui compte les flocons d'une chaîne. Un flocon s'écrit
+avec le caractère '*'.
+
+La fonction renvoie le nombre de '*' de s. Si s vaut NULL, elle renvoie 0.
+
+Ta fonction doit avoir ce prototype :
+
+int	ft_flocon(char *s);
+
+Le testeur l'appelle avec son propre main : n'en rends pas.
+
+Notion : flocons : parcourir et compter

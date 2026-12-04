@@ -1,0 +1,27 @@
+Exercice           : ft_avent
+Fichiers attendus  : ft_avent.c
+Fonctions permises : write
+--------------------------------------------------------------
+
+Écris un programme qui reçoit un jour de décembre, de 1 à 25, et affiche
+le compte à rebours jusqu'à Noël : le nombre de jours restants, puis
+chaque nombre plus petit jusqu'à 1, séparés par une espace, puis « Noel !
+» et un retour à la ligne.
+
+Le 25, il ne reste aucun jour : le programme affiche seulement « Noel ! ».
+
+Le jour ne contient que des chiffres. Si ce n'est pas un nombre de 1 à 25,
+ou si le programme ne reçoit pas exactement un argument, il affiche
+seulement un retour à la ligne.
+
+Exemples :
+
+$> ./ft_avent "20" | cat -e
+5 4 3 2 1 Noel !$
+$> ./ft_avent "25" | cat -e
+Noel !$
+$> ./ft_avent "26" | cat -e
+$
+$>
+
+Notion : calendrier de l'Avent : compter à rebours

@@ -1,0 +1,23 @@
+Aufgabe             : ft_chaussette
+Erwartete Dateien   : ft_chaussette.c
+Erlaubte Funktionen : malloc, free
+--------------------------------------------------------------
+
+Der Strumpf enthält Geschenke, getrennt durch Kommas. Schreibe eine
+Funktion, die ihn in ein mit malloc reserviertes, mit NULL abgeschlossenes
+Array von Strings leert.
+
+Jedes Geschenk verliert die Leerzeichen und Tabulatoren um sich herum
+(nicht die in der Mitte). Ein Geschenk, das nach dieser Reinigung leer
+ist, wird nicht behalten. Die Reihenfolge im Strumpf bleibt erhalten.
+
+Ist s NULL oder schlägt eine Reservierung fehl, gibt die Funktion NULL
+ohne Speicherleck zurück.
+
+Deine Funktion muss diesen Prototyp haben:
+
+char	**ft_chaussette(char *s);
+
+Der Tester ruft sie aus seiner eigenen main auf: gib keine ab.
+
+Konzept: Strumpf: einen String in ein Array zerlegen

@@ -1,0 +1,36 @@
+Esercizio           : ft_sapin
+File attesi         : ft_sapin.c
+Funzioni consentite : write
+--------------------------------------------------------------
+
+Scrivi un programma che riceve un'altezza N, da 1 a 15, e disegna un
+albero di Natale decorato.
+
+Riga in alto: la stella '*', preceduta da N - 1 spazi. Poi N righe di
+aghi: la riga i (da 1 a N) ha N - i spazi e poi 2 × i - 1 caratteri; il
+carattere numero j di questa riga (j parte da 0) è una pallina 'o' se (i +
+j) è un multiplo di 4, altrimenti un ago '^'. Infine il tronco: N - 2
+spazi e poi "|||", oppure solo "|" quando N vale 1.
+
+Nessuna riga finisce con uno spazio. N contiene solo cifre. Se N non è un
+numero da 1 a 15, o se il programma non riceve esattamente un argomento,
+mostra solo un a capo.
+
+Esempi:
+
+$> ./ft_sapin "4" | cat -e
+   *$
+   ^$
+  ^^o$
+ ^o^^^$
+o^^^o^^$
+  |||$
+$> ./ft_sapin "1" | cat -e
+*$
+^$
+|$
+$> ./ft_sapin "16" | cat -e
+$
+$>
+
+Concetto: albero: motivi e modulo

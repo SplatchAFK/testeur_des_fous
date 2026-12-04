@@ -1,0 +1,33 @@
+Esercizio           : ft_reveillon
+File attesi         : ft_reveillon.c
+Funzioni consentite : write
+--------------------------------------------------------------
+
+Scrivi un programma che divide il tronchetto della Vigilia. Riceve la
+lunghezza del tronchetto L (un numero da 0 a 2147483647), poi il nome di
+ogni invitato.
+
+Ogni invitato riceve L diviso il numero di invitati. Il resto della
+divisione viene dato, una parte di 1 ciascuno, ai primi invitati della
+lista. Per ogni invitato, in ordine, il programma mostra il suo nome, ":
+", la sua parte, poi un a capo.
+
+L contiene solo cifre. Se L non è un numero da 0 a 2147483647, o se non
+c'è nessun invitato, il programma mostra solo un a capo.
+
+Esempi:
+
+$> ./ft_reveillon "10" "lea" "tom" "ana" | cat -e
+lea: 4$
+tom: 3$
+ana: 3$
+$> ./ft_reveillon "2" "a" "b" "c" "d" | cat -e
+a: 1$
+b: 1$
+c: 0$
+d: 0$
+$> ./ft_reveillon "5" | cat -e
+$
+$>
+
+Concetto: Vigilia: divisione, resto e grandi numeri

@@ -1,0 +1,28 @@
+Esercizio           : ft_etiquette
+File attesi         : ft_etiquette.c
+Funzioni consentite : write
+--------------------------------------------------------------
+
+Scrivi un programma che riceve due nomi, quello di chi riceve il regalo e
+poi quello di chi lo regala, e mostra il biglietto: il primo nome, " <- ",
+il secondo nome, poi un a capo.
+
+Ogni nome viene messo in ordine: spariscono spazi e tabulazioni all'inizio
+e alla fine, le parole sono separate da un solo spazio, ogni parola inizia
+con una maiuscola e il resto della parola è minuscolo (cambiano solo le
+lettere).
+
+Se il programma non riceve esattamente due argomenti, mostra solo un a
+capo.
+
+Esempi:
+
+$> ./ft_etiquette "lea" "pere noel" | cat -e
+Lea <- Pere Noel$
+$> ./ft_etiquette "  jean   PAUL " "mAMIE" | cat -e
+Jean Paul <- Mamie$
+$> ./ft_etiquette "seul" | cat -e
+$
+$>
+
+Concetto: biglietto: pulire e formattare parole

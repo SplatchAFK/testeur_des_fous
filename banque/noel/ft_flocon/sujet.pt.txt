@@ -1,0 +1,17 @@
+Exercício           : ft_flocon
+Ficheiros esperados : ft_flocon.c
+Funções permitidas  : nenhuma
+--------------------------------------------------------------
+
+Escreve uma função que conta os flocos de neve de uma string. Um floco
+escreve-se com o carácter '*'.
+
+A função devolve o número de '*' em s. Se s for NULL, devolve 0.
+
+A tua função deve ter este protótipo:
+
+int	ft_flocon(char *s);
+
+O tester chama-a a partir do seu próprio main: não entregues nenhum.
+
+Conceito: flocos: percorrer e contar

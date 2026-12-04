@@ -1,0 +1,32 @@
+Alıştırma                 : ft_cheminee
+Beklenen dosyalar         : ft_cheminee.c
+İzin verilen fonksiyonlar : write
+--------------------------------------------------------------
+
+Bir dize alan ve onu bacadan aşağı indiren bir program yaz: her karakteri
+kendi satırında gösterir.
+
+Baca dardır: boşluklar ve sekmeler çatıda kalır, gösterilmez. Başka
+karakteri olmayan bir dize bu yüzden hiçbir şey göstermez.
+
+Program tam olarak bir argüman almazsa yalnızca bir satır sonu gösterir.
+
+Örnekler:
+
+$> ./ft_cheminee "noel" | cat -e
+n$
+o$
+e$
+l$
+$> ./ft_cheminee "le pere" | cat -e
+l$
+e$
+p$
+e$
+r$
+e$
+$> ./ft_cheminee | cat -e
+$
+$>
+
+Kavram: baca: satır başına bir karakter

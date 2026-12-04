@@ -1,0 +1,23 @@
+Esercizio           : ft_traineau
+File attesi         : ft_traineau.c
+Funzioni consentite : nessuna
+--------------------------------------------------------------
+
+La slitta carica i regali nell'ordine dell'array poids, che ne contiene n.
+Può portare al massimo max in totale.
+
+Per ogni regalo: se ci sta in quello che resta, viene caricato; altrimenti
+viene lasciato e si prova il successivo. Un peso minore o uguale a 0 non
+viene mai caricato.
+
+Scrivi una funzione che restituisce il numero di regali caricati. Se poids
+vale NULL, se n è minore o uguale a 0 o se max è minore o uguale a 0,
+restituisce 0.
+
+La tua funzione deve avere questo prototipo:
+
+int	ft_traineau(int *poids, int n, int max);
+
+Il tester la chiama dal proprio main: non consegnarne uno.
+
+Concetto: slitta: riempire senza superare

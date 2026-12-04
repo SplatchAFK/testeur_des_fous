@@ -1,0 +1,25 @@
+Aufgabe             : ft_lettre
+Erwartete Dateien   : ft_lettre.c
+Erlaubte Funktionen : malloc, free
+--------------------------------------------------------------
+
+Schreibe eine Funktion, die einen Brief an den Weihnachtsmann liest und
+die Liste der Wünsche in einem mit malloc reservierten, mit NULL
+abgeschlossenen Array von Strings zurückgibt.
+
+Die Wünsche sind durch Kommas oder Zeilenumbrüche getrennt. Jeder Wunsch
+verliert die Leerzeichen und Tabulatoren um sich herum. Ein leerer Wunsch
+wird nicht behalten. Ein Wunsch, der schon im Array steht (genau dieselben
+Zeichen), wird nicht ein zweites Mal hinzugefügt. Die Reihenfolge des
+Briefs bleibt erhalten.
+
+Ist lettre NULL oder schlägt eine Reservierung fehl, gibt die Funktion
+NULL ohne Speicherleck zurück.
+
+Deine Funktion muss diesen Prototyp haben:
+
+char	**ft_lettre(char *lettre);
+
+Der Tester ruft sie aus seiner eigenen main auf: gib keine ab.
+
+Konzept: Brief an den Weihnachtsmann: zerlegen, säubern, Duplikate entfernen

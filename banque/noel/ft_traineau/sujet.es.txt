@@ -1,0 +1,22 @@
+Ejercicio            : ft_traineau
+Archivos esperados   : ft_traineau.c
+Funciones permitidas : ninguna
+--------------------------------------------------------------
+
+El trineo carga los regalos en el orden del array poids, que contiene n.
+Puede llevar como máximo max en total.
+
+Para cada regalo: si cabe en lo que queda, se carga; si no, se deja y se
+pasa al siguiente. Un peso menor o igual que 0 nunca se carga.
+
+Escribe una función que devuelve el número de regalos cargados. Si poids
+vale NULL, si n es menor o igual que 0 o si max es menor o igual que 0,
+devuelve 0.
+
+Tu función debe tener este prototipo:
+
+int	ft_traineau(int *poids, int n, int max);
+
+El tester la llama desde su propio main: no entregues ninguno.
+
+Concepto: trineo: llenar sin pasarse

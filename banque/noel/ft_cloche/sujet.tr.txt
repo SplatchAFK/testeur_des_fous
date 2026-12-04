@@ -1,0 +1,18 @@
+Alıştırma                 : ft_cloche
+Beklenen dosyalar         : ft_cloche.c
+İzin verilen fonksiyonlar : malloc
+--------------------------------------------------------------
+
+Noel çanları sayıları ikili tabanda çalar. malloc ile ayrılmış bir dizede,
+n'nin başta gereksiz sıfır olmadan ikili yazılışını döndüren bir fonksiyon
+yaz: her 1 biti "ding", her 0 biti "dong" olur, aralarında bir boşluk.
+
+0 "dong" olarak yazılır. Ayırma başarısız olursa fonksiyon NULL döndürür.
+
+Fonksiyonun bu prototipe sahip olmalı:
+
+char	*ft_cloche(unsigned int n);
+
+Tester onu kendi main'inden çağırır: main teslim etme.
+
+Kavram: çanlar: ikili yazım

@@ -1,0 +1,31 @@
+Ejercicio            : ft_liste_noel
+Archivos esperados   : ft_liste_noel.c, ft_voeu.h
+Funciones permitidas : malloc
+--------------------------------------------------------------
+
+Escribe una función que añade el deseo nom al final de la lista que
+empieza en *liste, solo si no está ya.
+
+Dos deseos son iguales cuando sus cadenas tienen exactamente los mismos
+caracteres. El nuevo elemento se reserva con malloc y guarda el puntero
+nom tal cual, sin copia. *liste debe quedar correcto, incluso si la lista
+estaba vacía.
+
+La función devuelve 1 si el deseo se ha añadido, 0 si ya estaba (o si
+liste o nom vale NULL) y -1 si la reserva falla.
+
+Entrega también el archivo ft_voeu.h, que declara la estructura siguiente:
+
+typedef struct s_voeu
+{
+    char            *nom;
+    struct s_voeu   *suivant;
+}   t_voeu;
+
+Tu función debe tener este prototipo:
+
+int	ft_liste_noel(t_voeu **liste, char *nom);
+
+El tester la llama desde su propio main: no entregues ninguno.
+
+Concepto: lista de deseos: lista enlazada sin duplicados

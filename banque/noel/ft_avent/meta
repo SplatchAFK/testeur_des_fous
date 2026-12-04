@@ -1,0 +1,6 @@
+niveau=1
+type=programme
+fichiers=ft_avent.c
+autorise=write
+jour=6
+notion=calendrier de l'Avent : compter à rebours

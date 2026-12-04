@@ -1,0 +1,23 @@
+Exercice           : ft_chaussette
+Fichiers attendus  : ft_chaussette.c
+Fonctions permises : malloc, free
+--------------------------------------------------------------
+
+La chaussette contient des cadeaux séparés par des virgules. Écris une
+fonction qui la vide dans un tableau de chaînes, alloué avec malloc et
+terminé par NULL.
+
+Chaque cadeau perd les espaces et les tabulations qui l'entourent (pas
+ceux du milieu). Un cadeau vide après ce nettoyage n'est pas gardé.
+L'ordre de la chaussette est conservé.
+
+Si s vaut NULL ou si une allocation échoue, la fonction renvoie NULL sans
+fuite.
+
+Ta fonction doit avoir ce prototype :
+
+char	**ft_chaussette(char *s);
+
+Le testeur l'appelle avec son propre main : n'en rends pas.
+
+Notion : chaussette : découper une chaîne en tableau

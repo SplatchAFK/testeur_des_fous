@@ -1,0 +1,36 @@
+Assignment name    : ft_sapin
+Expected files     : ft_sapin.c
+Allowed functions  : write
+--------------------------------------------------------------
+
+Write a program that takes a height N, from 1 to 15, and draws a decorated
+Christmas tree.
+
+Top line: the star '*', after N - 1 spaces. Then N lines of needles: line
+i (from 1 to N) has N - i spaces then 2 × i - 1 characters; character
+number j of that line (j starts at 0) is a bauble 'o' if (i + j) is a
+multiple of 4, otherwise a needle '^'. Last, the trunk: N - 2 spaces then
+"|||", or only "|" when N is 1.
+
+No line ends with a space. N only contains digits. If N is not a number
+from 1 to 15, or if the program does not get exactly one argument, it only
+displays a newline.
+
+Examples:
+
+$> ./ft_sapin "4" | cat -e
+   *$
+   ^$
+  ^^o$
+ ^o^^^$
+o^^^o^^$
+  |||$
+$> ./ft_sapin "1" | cat -e
+*$
+^$
+|$
+$> ./ft_sapin "16" | cat -e
+$
+$>
+
+Concept: tree: patterns and modulo

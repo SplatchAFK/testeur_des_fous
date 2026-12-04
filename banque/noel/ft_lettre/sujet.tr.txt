@@ -1,0 +1,23 @@
+Alıştırma                 : ft_lettre
+Beklenen dosyalar         : ft_lettre.c
+İzin verilen fonksiyonlar : malloc, free
+--------------------------------------------------------------
+
+Noel Baba'ya yazılmış bir mektubu okuyan ve dilek listesini malloc ile
+ayrılmış, NULL ile biten bir dize dizisinde döndüren bir fonksiyon yaz.
+
+Dilekler virgüllerle ya da satır sonlarıyla ayrılmıştır. Her dilek
+çevresindeki boşlukları ve sekmeleri kaybeder. Boş bir dilek tutulmaz.
+Dizide zaten olan bir dilek (tamamen aynı karakterler) ikinci kez
+eklenmez. Mektuptaki sıra korunur.
+
+lettre NULL ise ya da bir ayırma başarısız olursa fonksiyon sızıntı
+olmadan NULL döndürür.
+
+Fonksiyonun bu prototipe sahip olmalı:
+
+char	**ft_lettre(char *lettre);
+
+Tester onu kendi main'inden çağırır: main teslim etme.
+
+Kavram: Noel Baba'ya mektup: bölmek, temizlemek, tekrarları atmak

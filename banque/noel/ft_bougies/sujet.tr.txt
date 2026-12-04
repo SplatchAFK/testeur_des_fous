@@ -1,0 +1,18 @@
+Alıştırma                 : ft_bougies
+Beklenen dosyalar         : ft_bougies.c
+İzin verilen fonksiyonlar : yok
+--------------------------------------------------------------
+
+Advent çelengi üzerinde n'nin her 1 biti yanan bir mumdur. Yan yana yanan
+en uzun mum dizisinin, yani n içindeki ardışık 1 bitlerinin uzunluğunu
+döndüren bir fonksiyon yaz.
+
+n 0 ise hiçbir mum yanmaz: fonksiyon 0 döndürür.
+
+Fonksiyonun bu prototipe sahip olmalı:
+
+int	ft_bougies(unsigned int n);
+
+Tester onu kendi main'inden çağırır: main teslim etme.
+
+Kavram: mumlar: kaydırmalar ve bitler

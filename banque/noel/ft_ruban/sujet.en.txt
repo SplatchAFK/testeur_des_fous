@@ -1,0 +1,34 @@
+Assignment name    : ft_ruban
+Expected files     : ft_ruban.c
+Allowed functions  : write
+--------------------------------------------------------------
+
+Write a program that takes a width N, from 1 to 999, then a text, and
+rolls it onto the ribbon: it displays it in lines of at most N characters,
+never cutting a word.
+
+Words are separated by any number of spaces or tabs. On a line, words are
+separated by a single space. Each line is filled with as many words as
+possible before going to the next one. A word longer than N is alone on
+its line, uncut. Each line ends with a newline. A text with no word
+displays nothing.
+
+N only contains digits. If N is not a number from 1 to 999, or if the
+program does not get exactly two arguments, it only displays a newline.
+
+Examples:
+
+$> ./ft_ruban "10" "vive le vent vive le vent d hiver" | cat -e
+vive le$
+vent vive$
+le vent d$
+hiver$
+$> ./ft_ruban "5" "un sapin magnifique" | cat -e
+un$
+sapin$
+magnifique$
+$> ./ft_ruban "0" "a" | cat -e
+$
+$>
+
+Concept: ribbon: wrapping text without cutting words

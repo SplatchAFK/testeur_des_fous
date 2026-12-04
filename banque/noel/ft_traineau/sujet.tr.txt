@@ -1,0 +1,23 @@
+Alıştırma                 : ft_traineau
+Beklenen dosyalar         : ft_traineau.c
+İzin verilen fonksiyonlar : yok
+--------------------------------------------------------------
+
+Kızak hediyeleri n tane hediye içeren poids dizisinin sırasıyla yükler.
+Toplamda en fazla max taşıyabilir.
+
+Her hediye için: kalan yere sığıyorsa yüklenir; sığmıyorsa bırakılır ve
+bir sonrakine geçilir. 0'dan küçük ya da 0'a eşit bir ağırlık asla
+yüklenmez.
+
+Yüklenen hediye sayısını döndüren bir fonksiyon yaz. poids NULL ise, n
+0'dan küçük ya da 0'a eşitse veya max 0'dan küçük ya da 0'a eşitse 0
+döndürür.
+
+Fonksiyonun bu prototipe sahip olmalı:
+
+int	ft_traineau(int *poids, int n, int max);
+
+Tester onu kendi main'inden çağırır: main teslim etme.
+
+Kavram: kızak: sınırı aşmadan doldurmak

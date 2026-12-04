@@ -1,0 +1,28 @@
+Esercizio           : ft_sage
+File attesi         : ft_sage.c
+Funzioni consentite : write
+--------------------------------------------------------------
+
+Babbo Natale riceve argomenti della forma "nome:1" (bambino buono) o
+"nome:0" (non buono). Scrivi un programma che mostra i nomi dei bambini
+buoni, nell'ordine alfabetico di strcmp, uno per riga.
+
+Un argomento è buono solo se ha un nome non vuoto, poi ':', poi
+esattamente "1". Ogni altro argomento viene ignorato. Un nome dato due
+volte come buono è mostrato due volte. Se non c'è nessun bambino buono,
+non viene mostrato niente.
+
+Se il programma non riceve nessun argomento, mostra solo un a capo.
+
+Esempi:
+
+$> ./ft_sage "lea:1" "tom:0" "ana:1" | cat -e
+ana$
+lea$
+$> ./ft_sage ":1" "a:" "b:11" "e:1" | cat -e
+e$
+$> ./ft_sage | cat -e
+$
+$>
+
+Concetto: bambini buoni: filtrare e ordinare

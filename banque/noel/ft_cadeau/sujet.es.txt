@@ -1,0 +1,25 @@
+Ejercicio            : ft_cadeau
+Archivos esperados   : ft_cadeau.c
+Funciones permitidas : malloc
+--------------------------------------------------------------
+
+Escribe una función que envuelve la cadena s en papel de regalo. Devuelve
+una nueva cadena, reservada con malloc, de tres líneas separadas por '\n':
+
++---+
+|abc|
++---+
+
+La primera y la última línea tienen un '+', tantos '-' como caracteres hay
+en s, y luego un '+'. La línea del medio es s entre dos '|'. No hay '\n'
+al final.
+
+Si s vale NULL o si la reserva falla, la función devuelve NULL.
+
+Tu función debe tener este prototipo:
+
+char	*ft_cadeau(char *s);
+
+El tester la llama desde su propio main: no entregues ninguno.
+
+Concepto: papel de regalo: calcular el tamaño exacto

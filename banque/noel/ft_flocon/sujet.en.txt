@@ -1,0 +1,17 @@
+Assignment name    : ft_flocon
+Expected files     : ft_flocon.c
+Allowed functions  : none
+--------------------------------------------------------------
+
+Write a function that counts the snowflakes of a string. A snowflake is
+written with the character '*'.
+
+The function returns the number of '*' in s. If s is NULL, it returns 0.
+
+Your function must have this prototype:
+
+int	ft_flocon(char *s);
+
+The tester calls it from its own main: do not submit one.
+
+Concept: snowflakes: walking and counting

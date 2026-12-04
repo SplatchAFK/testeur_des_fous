@@ -1,0 +1,18 @@
+Aufgabe             : ft_bougies
+Erwartete Dateien   : ft_bougies.c
+Erlaubte Funktionen : keine
+--------------------------------------------------------------
+
+Auf dem Adventskranz ist jedes Bit 1 von n eine brennende Kerze. Schreibe
+eine Funktion, die die Länge der längsten Reihe nebeneinander brennender
+Kerzen zurückgibt, also der aufeinanderfolgenden Bits 1 in n.
+
+Ist n gleich 0, brennt keine Kerze: Die Funktion gibt 0 zurück.
+
+Deine Funktion muss diesen Prototyp haben:
+
+int	ft_bougies(unsigned int n);
+
+Der Tester ruft sie aus seiner eigenen main auf: gib keine ab.
+
+Konzept: Kerzen: Verschiebungen und Bits

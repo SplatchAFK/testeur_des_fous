@@ -1,0 +1,30 @@
+Exercício           : ft_tournee
+Ficheiros esperados : ft_tournee.c, ft_tournee.h
+Funções permitidas  : nenhuma
+--------------------------------------------------------------
+
+Antes de partir, o Pai Natal arruma a sua volta. Escreve uma função que
+ordena a lista que começa em *liste: primeiro por rua (rue), pela ordem de
+strcmp, depois por número (numero) crescente dentro da mesma rua.
+
+Nenhuma alocação: os elementos existentes são ligados de outra forma. A
+ordenação é estável: duas casas com a mesma rua e o mesmo número mantêm a
+ordem de partida. *liste aponta depois para a primeira casa. Se liste for
+NULL, a função não faz nada.
+
+Entrega também o ficheiro ft_tournee.h, que declara a estrutura seguinte:
+
+typedef struct s_maison
+{
+    char            *rue;
+    int             numero;
+    struct s_maison *suivante;
+}   t_maison;
+
+A tua função deve ter este protótipo:
+
+void	ft_tournee(t_maison **liste);
+
+O tester chama-a a partir do seu próprio main: não entregues nenhum.
+
+Conceito: volta: ordenar uma lista ligada por duas chaves

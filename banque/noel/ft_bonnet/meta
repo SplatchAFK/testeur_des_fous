@@ -1,0 +1,6 @@
+niveau=1
+type=programme
+fichiers=ft_bonnet.c
+autorise=write
+jour=4
+notion=bonnet : boucles imbriquées et espaces

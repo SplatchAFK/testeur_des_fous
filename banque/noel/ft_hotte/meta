@@ -1,0 +1,6 @@
+niveau=3
+type=fonction
+fichiers=ft_hotte.c ft_hotte.h
+autorise=
+jour=14
+notion=hotte : fusionner deux listes triées

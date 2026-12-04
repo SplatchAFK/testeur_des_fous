@@ -1,0 +1,43 @@
+Alıştırma                 : ft_noel
+Beklenen dosyalar         : ft_noel.c
+İzin verilen fonksiyonlar : write, malloc, free
+--------------------------------------------------------------
+
+Kışın bossu: Noel Baba'nın turu, üç aşamada. Program çuvalın en fazla yükü
+M'yi, sonra paket listesini alır.
+
+Aşama 1, mektup. Paketler ';' ile ayrılmıştır. Bir paketin ',' ile
+ayrılmış tam olarak dört alanı vardır: sokak, numara, hediye ve ağırlık.
+Her alan çevresindeki boşlukları ve sekmeleri kaybeder. Sokak ve hediye
+boş değildir, numara ve ağırlık yalnızca rakamla yazılmış 1 ile 1000000
+arasında sayılardır. Bu kurallara uymayan bir paket yok sayılır. Bir evin
+(aynı sokak ve aynı numara) zaten geçerli bir paketi varsa o ev için
+sonrakiler yok sayılır.
+
+Aşama 2, evler. Tutulan paketler önce sokağa göre strcmp sırasıyla, sonra
+artan numaraya göre sıralanır.
+
+Aşama 3, çuval. Bu sırayla, M'den kalana sığan her paket yüklenir ve
+program "sokak numara: hediye" ve bir satır sonu gösterir. Çok ağır bir
+paket sonraki tura kalır. En sonda program "reste: ", kalan paket sayısını
+ve bir satır sonu gösterir.
+
+M yalnızca rakam içerir, 0 ile 1000000 arasındadır. M geçerli değilse ya
+da program tam olarak iki argüman almazsa yalnızca bir satır sonu
+gösterir.
+
+Örnekler:
+
+$> ./ft_noel "10" "Sapins,3,velo,6; Houx,1,livre,2; Sapins,1,ballon,3; Houx,1,train,1" | cat -e
+Houx 1: livre$
+Sapins 1: ballon$
+reste: 1$
+$> ./ft_noel "5" "A,1,x,3;A,2,y,3;A,3,z,2" | cat -e
+A 1: x$
+A 3: z$
+reste: 1$
+$> ./ft_noel "x" "A,1,x,1" | cat -e
+$
+$>
+
+Kavram: Noel bossu: okumak, sıralamak, yüklemek

@@ -1,0 +1,29 @@
+Aufgabe             : ft_hotte
+Erwartete Dateien   : ft_hotte.c, ft_hotte.h
+Erlaubte Funktionen : keine
+--------------------------------------------------------------
+
+Zwei Wichtel haben je einen Sack gefüllt: zwei Listen von Geschenken,
+bereits aufsteigend nach Gewicht sortiert. Schreibe eine Funktion, die sie
+zu einer einzigen, aufsteigend nach Gewicht sortierten Liste zusammenführt
+und ihr erstes Element zurückgibt.
+
+Keine Reservierung: Die vorhandenen Elemente werden miteinander verknüpft.
+Haben zwei Geschenke dasselbe Gewicht, kommt das aus a vor dem aus b. Eine
+leere Liste ist NULL.
+
+Gib auch die Datei ft_hotte.h ab, die folgende Struktur deklariert:
+
+typedef struct s_cadeau
+{
+    int             poids;
+    struct s_cadeau *suivant;
+}   t_cadeau;
+
+Deine Funktion muss diesen Prototyp haben:
+
+t_cadeau	*ft_hotte(t_cadeau *a, t_cadeau *b);
+
+Der Tester ruft sie aus seiner eigenen main auf: gib keine ab.
+
+Konzept: Sack: zwei sortierte Listen zusammenführen

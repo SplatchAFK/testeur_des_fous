@@ -1,0 +1,42 @@
+Esercizio           : ft_noel
+File attesi         : ft_noel.c
+Funzioni consentite : write, malloc, free
+--------------------------------------------------------------
+
+Il boss dell'inverno: il giro di Babbo Natale, in tre fasi. Il programma
+riceve il carico massimo del sacco M, poi la lista dei pacchi.
+
+Fase 1, la lettera. I pacchi sono separati da ';'. Un pacco ha esattamente
+quattro campi separati da ',': la via, il numero, il regalo e il peso.
+Ogni campo perde gli spazi e le tabulazioni che lo circondano. La via e il
+regalo non sono vuoti, il numero e il peso sono numeri da 1 a 1000000
+scritti solo con cifre. Un pacco che non rispetta queste regole viene
+ignorato. Se una casa (stessa via e stesso numero) ha già un pacco valido,
+i successivi per questa casa vengono ignorati.
+
+Fase 2, le case. I pacchi tenuti vengono ordinati per via, nell'ordine di
+strcmp, poi per numero crescente.
+
+Fase 3, il sacco. In quest'ordine, ogni pacco che sta in quello che resta
+di M viene caricato, e il programma mostra "via numero: regalo" e un a
+capo. Un pacco troppo pesante resta per il prossimo giro. Alla fine, il
+programma mostra "reste: ", il numero di pacchi rimasti e un a capo.
+
+M contiene solo cifre, da 0 a 1000000. Se M non è valido, o se il
+programma non riceve esattamente due argomenti, mostra solo un a capo.
+
+Esempi:
+
+$> ./ft_noel "10" "Sapins,3,velo,6; Houx,1,livre,2; Sapins,1,ballon,3; Houx,1,train,1" | cat -e
+Houx 1: livre$
+Sapins 1: ballon$
+reste: 1$
+$> ./ft_noel "5" "A,1,x,3;A,2,y,3;A,3,z,2" | cat -e
+A 1: x$
+A 3: z$
+reste: 1$
+$> ./ft_noel "x" "A,1,x,1" | cat -e
+$
+$>
+
+Concetto: boss di Natale: leggere, ordinare, caricare

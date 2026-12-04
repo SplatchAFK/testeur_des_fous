@@ -1,0 +1,27 @@
+Esercizio           : ft_guirlande
+File attesi         : ft_guirlande.c
+Funzioni consentite : write
+--------------------------------------------------------------
+
+Scrivi un programma che riceve una stringa e la mostra come una ghirlanda
+che lampeggia, seguita da un a capo: la prima lettera maiuscola, la
+successiva minuscola, poi di nuovo maiuscola, e così via.
+
+Solo le lettere contano per l'alternanza. Gli altri caratteri (spazi,
+cifre, punteggiatura) sono mostrati così come sono e non cambiano il
+turno.
+
+Se il programma non riceve esattamente un argomento, mostra solo un a
+capo.
+
+Esempi:
+
+$> ./ft_guirlande "joyeux noel" | cat -e
+JoYeUx NoEl$
+$> ./ft_guirlande "3 boules, 2 rubans !" | cat -e
+3 BoUlEs, 2 RuBaNs !$
+$> ./ft_guirlande | cat -e
+$
+$>
+
+Concetto: ghirlanda: alternare maiuscole e minuscole

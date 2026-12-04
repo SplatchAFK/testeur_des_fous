@@ -1,0 +1,31 @@
+Aufgabe             : ft_tournee
+Erwartete Dateien   : ft_tournee.c, ft_tournee.h
+Erlaubte Funktionen : keine
+--------------------------------------------------------------
+
+Vor der Abfahrt ordnet der Weihnachtsmann seine Route. Schreibe eine
+Funktion, die die Liste sortiert, die bei *liste beginnt: zuerst nach
+Straße (rue) in der Reihenfolge von strcmp, dann nach aufsteigender
+Hausnummer (numero) innerhalb derselben Straße.
+
+Keine Reservierung: Die vorhandenen Elemente werden neu verknüpft. Die
+Sortierung ist stabil: Zwei Häuser mit derselben Straße und derselben
+Nummer behalten ihre ursprüngliche Reihenfolge. *liste zeigt danach auf
+das erste Haus. Ist liste NULL, tut die Funktion nichts.
+
+Gib auch die Datei ft_tournee.h ab, die folgende Struktur deklariert:
+
+typedef struct s_maison
+{
+    char            *rue;
+    int             numero;
+    struct s_maison *suivante;
+}   t_maison;
+
+Deine Funktion muss diesen Prototyp haben:
+
+void	ft_tournee(t_maison **liste);
+
+Der Tester ruft sie aus seiner eigenen main auf: gib keine ab.
+
+Konzept: Route: eine verkettete Liste nach zwei Schlüsseln sortieren

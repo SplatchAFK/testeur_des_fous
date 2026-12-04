@@ -1,0 +1,19 @@
+Exercice           : ft_cloche
+Fichiers attendus  : ft_cloche.c
+Fonctions permises : malloc
+--------------------------------------------------------------
+
+Les cloches de Noël sonnent les nombres en binaire. Écris une fonction qui
+renvoie, dans une chaîne allouée avec malloc, l'écriture binaire de n sans
+zéro inutile au début : chaque bit 1 devient "ding", chaque bit 0 devient
+"dong", séparés par une espace.
+
+0 s'écrit "dong". Si l'allocation échoue, la fonction renvoie NULL.
+
+Ta fonction doit avoir ce prototype :
+
+char	*ft_cloche(unsigned int n);
+
+Le testeur l'appelle avec son propre main : n'en rends pas.
+
+Notion : cloches : écriture binaire

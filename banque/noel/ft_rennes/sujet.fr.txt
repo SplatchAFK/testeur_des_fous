@@ -1,0 +1,29 @@
+Exercice           : ft_rennes
+Fichiers attendus  : ft_rennes.c
+Fonctions permises : write
+--------------------------------------------------------------
+
+Écris un programme qui reçoit les noms des rennes en arguments et les
+affiche dans l'ordre alphabétique, un par ligne.
+
+L'ordre est celui de strcmp, octet par octet : les majuscules passent
+avant les minuscules. Un nom donné deux fois est affiché deux fois.
+
+Si le programme ne reçoit aucun argument, il affiche seulement un retour à
+la ligne.
+
+Exemples :
+
+$> ./ft_rennes "tornade" "eclair" "comete" | cat -e
+comete$
+eclair$
+tornade$
+$> ./ft_rennes "Zebre" "avion" "Avion" | cat -e
+Avion$
+Zebre$
+avion$
+$> ./ft_rennes | cat -e
+$
+$>
+
+Notion : rennes : trier les arguments

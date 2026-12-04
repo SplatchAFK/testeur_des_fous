@@ -1,0 +1,32 @@
+Assignment name    : ft_etoile
+Expected files     : ft_etoile.c
+Allowed functions  : write
+--------------------------------------------------------------
+
+Write a program that takes a size N, from 1 to 10, and draws the star on
+top of the tree: a hollow diamond of 2 × N - 1 lines.
+
+The middle line is at distance 0, the lines above and below it are at
+distance 1, 2, and so on up to N - 1. A line at distance d has d spaces,
+then a width of 2 × (N - d) - 1: its first and last characters are '*',
+the ones in the middle are spaces.
+
+No line ends with a space. N only contains digits. If N is not a number
+from 1 to 10, or if the program does not get exactly one argument, it only
+displays a newline.
+
+Examples:
+
+$> ./ft_etoile "3" | cat -e
+  *$
+ * *$
+*   *$
+ * *$
+  *$
+$> ./ft_etoile "1" | cat -e
+*$
+$> ./ft_etoile "11" | cat -e
+$
+$>
+
+Concept: star: hollow diamond and symmetry

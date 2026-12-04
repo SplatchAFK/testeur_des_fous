@@ -1,0 +1,42 @@
+Ejercicio            : ft_atelier
+Archivos esperados   : ft_atelier.c, ft_atelier.h
+Funciones permitidas : malloc, free
+--------------------------------------------------------------
+
+El taller de los duendes trata los pedidos en orden de llegada. Escribe
+tres funciones que gestionan esta cola:
+
+ft_atelier_ajoute añade un pedido al final de la cola (el puntero jouet se
+guarda tal cual), aumenta n y devuelve 1; devuelve 0 si a vale NULL o si
+la reserva falla. ft_atelier_sert quita el primer pedido, libera su
+elemento, disminuye n y devuelve su juguete; devuelve NULL si la cola está
+vacía. ft_atelier_vide libera todos los pedidos y deja la cola a cero.
+
+tete y queue valen NULL cuando la cola está vacía. Los juguetes nunca se
+liberan.
+
+Entrega también el archivo ft_atelier.h, que declara las estructuras
+siguientes y los tres prototipos:
+
+typedef struct s_commande
+{
+    char                *jouet;
+    struct s_commande   *suivante;
+}   t_commande;
+
+typedef struct s_atelier
+{
+    t_commande  *tete;
+    t_commande  *queue;
+    int         n;
+}   t_atelier;
+
+Tus funciones deben tener estos prototipos:
+
+int		ft_atelier_ajoute(t_atelier *a, char *jouet);
+char	*ft_atelier_sert(t_atelier *a);
+void	ft_atelier_vide(t_atelier *a);
+
+El tester las llama desde su propio main: no entregues ninguno.
+
+Concepto: taller: una cola con cabeza y final

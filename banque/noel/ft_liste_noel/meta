@@ -1,0 +1,6 @@
+niveau=3
+type=fonction
+fichiers=ft_liste_noel.c ft_voeu.h
+autorise=malloc
+jour=13
+notion=liste de vœux : liste chaînée sans doublon

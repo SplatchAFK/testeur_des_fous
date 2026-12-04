@@ -1,0 +1,23 @@
+Assignment name    : ft_chaussette
+Expected files     : ft_chaussette.c
+Allowed functions  : malloc, free
+--------------------------------------------------------------
+
+The stocking holds gifts separated by commas. Write a function that
+empties it into an array of strings, allocated with malloc and ended by
+NULL.
+
+Each gift loses the spaces and tabs around it (not the ones in the
+middle). A gift that is empty after this cleaning is not kept. The order
+of the stocking is kept.
+
+If s is NULL or if an allocation fails, the function returns NULL with no
+leak.
+
+Your function must have this prototype:
+
+char	**ft_chaussette(char *s);
+
+The tester calls it from its own main: do not submit one.
+
+Concept: stocking: splitting a string into an array

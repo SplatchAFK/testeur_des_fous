@@ -1,0 +1,27 @@
+Alıştırma                 : ft_sage
+Beklenen dosyalar         : ft_sage.c
+İzin verilen fonksiyonlar : write
+--------------------------------------------------------------
+
+Noel Baba "ad:1" (uslu çocuk) ya da "ad:0" (uslu değil) biçiminde
+argümanlar alır. Uslu çocukların adlarını strcmp alfabetik sırasıyla,
+satır başına bir tane gösteren bir program yaz.
+
+Bir argüman yalnızca boş olmayan bir adı, sonra ':', sonra tam olarak "1"
+varsa usludur. Diğer her argüman yok sayılır. İki kez uslu verilen bir ad
+iki kez gösterilir. Hiç uslu çocuk yoksa hiçbir şey gösterilmez.
+
+Program hiç argüman almazsa yalnızca bir satır sonu gösterir.
+
+Örnekler:
+
+$> ./ft_sage "lea:1" "tom:0" "ana:1" | cat -e
+ana$
+lea$
+$> ./ft_sage ":1" "a:" "b:11" "e:1" | cat -e
+e$
+$> ./ft_sage | cat -e
+$
+$>
+
+Kavram: uslu çocuklar: süzmek ve sıralamak

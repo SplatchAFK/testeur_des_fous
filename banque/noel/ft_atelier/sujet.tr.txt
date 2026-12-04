@@ -1,0 +1,43 @@
+Alıştırma                 : ft_atelier
+Beklenen dosyalar         : ft_atelier.c, ft_atelier.h
+İzin verilen fonksiyonlar : malloc, free
+--------------------------------------------------------------
+
+Cinlerin atölyesi siparişleri geliş sırasına göre işler. Bu kuyruğu
+yöneten üç fonksiyon yaz:
+
+ft_atelier_ajoute kuyruğun sonuna bir sipariş ekler (jouet işaretçisi
+olduğu gibi tutulur), n'yi artırır ve 1 döndürür; a NULL ise ya da ayırma
+başarısız olursa 0 döndürür. ft_atelier_sert ilk siparişi çıkarır,
+elemanını serbest bırakır, n'yi azaltır ve oyuncağını döndürür; kuyruk
+boşsa NULL döndürür. ft_atelier_vide bütün siparişleri serbest bırakır ve
+kuyruğu sıfırlar.
+
+Kuyruk boşken tete ve queue NULL'dır. Oyuncakların kendisi asla serbest
+bırakılmaz.
+
+Aşağıdaki yapıları ve üç prototipi tanımlayan ft_atelier.h dosyasını da
+teslim et:
+
+typedef struct s_commande
+{
+    char                *jouet;
+    struct s_commande   *suivante;
+}   t_commande;
+
+typedef struct s_atelier
+{
+    t_commande  *tete;
+    t_commande  *queue;
+    int         n;
+}   t_atelier;
+
+Fonksiyonların bu prototiplere sahip olmalı:
+
+int		ft_atelier_ajoute(t_atelier *a, char *jouet);
+char	*ft_atelier_sert(t_atelier *a);
+void	ft_atelier_vide(t_atelier *a);
+
+Tester onları kendi main'inden çağırır: main teslim etme.
+
+Kavram: atölye: başı ve sonu olan bir kuyruk

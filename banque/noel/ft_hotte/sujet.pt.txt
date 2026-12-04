@@ -1,0 +1,28 @@
+Exercício           : ft_hotte
+Ficheiros esperados : ft_hotte.c, ft_hotte.h
+Funções permitidas  : nenhuma
+--------------------------------------------------------------
+
+Dois duendes encheram cada um um saco: duas listas de presentes já
+ordenadas por peso crescente. Escreve uma função que as junta numa só
+lista ordenada por peso crescente e devolve o seu primeiro elemento.
+
+Nenhuma alocação: os elementos existentes são ligados entre si. Quando
+dois presentes têm o mesmo peso, o de a vem antes do de b. Uma lista vazia
+vale NULL.
+
+Entrega também o ficheiro ft_hotte.h, que declara a estrutura seguinte:
+
+typedef struct s_cadeau
+{
+    int             poids;
+    struct s_cadeau *suivant;
+}   t_cadeau;
+
+A tua função deve ter este protótipo:
+
+t_cadeau	*ft_hotte(t_cadeau *a, t_cadeau *b);
+
+O tester chama-a a partir do seu próprio main: não entregues nenhum.
+
+Conceito: saco: juntar duas listas ordenadas

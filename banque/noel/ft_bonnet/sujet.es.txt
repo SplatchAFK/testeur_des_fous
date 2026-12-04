@@ -1,0 +1,33 @@
+Ejercicio            : ft_bonnet
+Archivos esperados   : ft_bonnet.c
+Funciones permitidas : write
+--------------------------------------------------------------
+
+Escribe un programa que recibe un tamaño N, de 1 a 20, y dibuja un gorro
+de Navidad.
+
+Línea de arriba: el pompón 'o', precedido de N - 1 espacios. Luego N
+líneas de '*': la línea i (de 1 a N) tiene N - i espacios y luego 2 × i -
+1 estrellas. Por último el borde: 2 × N - 1 caracteres '#'. Ninguna línea
+termina con un espacio.
+
+N solo contiene cifras. Si N no es un número de 1 a 20, o si el programa
+no recibe exactamente un argumento, solo muestra un salto de línea.
+
+Ejemplos:
+
+$> ./ft_bonnet "3" | cat -e
+  o$
+  *$
+ ***$
+*****$
+#####$
+$> ./ft_bonnet "1" | cat -e
+o$
+*$
+#$
+$> ./ft_bonnet "0" | cat -e
+$
+$>
+
+Concepto: gorro: bucles anidados y espacios

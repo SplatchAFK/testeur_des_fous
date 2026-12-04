@@ -1,0 +1,30 @@
+Assignment name    : ft_tournee
+Expected files     : ft_tournee.c, ft_tournee.h
+Allowed functions  : none
+--------------------------------------------------------------
+
+Before leaving, Santa sorts his round. Write a function that sorts the
+list that starts at *liste: first by street (rue), in strcmp order, then
+by increasing number (numero) within the same street.
+
+No allocation: the existing elements are linked differently. The sort is
+stable: two houses with the same street and the same number keep their
+starting order. *liste then points to the first house. If liste is NULL,
+the function does nothing.
+
+Also submit the file ft_tournee.h, which declares the following structure:
+
+typedef struct s_maison
+{
+    char            *rue;
+    int             numero;
+    struct s_maison *suivante;
+}   t_maison;
+
+Your function must have this prototype:
+
+void	ft_tournee(t_maison **liste);
+
+The tester calls it from its own main: do not submit one.
+
+Concept: round: sorting a linked list on two keys

@@ -1,0 +1,33 @@
+Ejercicio            : ft_reveillon
+Archivos esperados   : ft_reveillon.c
+Funciones permitidas : write
+--------------------------------------------------------------
+
+Escribe un programa que reparte el tronco de Navidad de la cena de
+Nochebuena. Recibe la longitud del tronco L (un número de 0 a 2147483647)
+y luego el nombre de cada invitado.
+
+Cada invitado recibe L dividido entre el número de invitados. El resto de
+la división se reparte, una parte de 1 cada uno, entre los primeros
+invitados de la lista. Para cada invitado, en orden, el programa muestra
+su nombre, ": ", su parte y un salto de línea.
+
+L solo contiene cifras. Si L no es un número de 0 a 2147483647, o si no
+hay ningún invitado, el programa solo muestra un salto de línea.
+
+Ejemplos:
+
+$> ./ft_reveillon "10" "lea" "tom" "ana" | cat -e
+lea: 4$
+tom: 3$
+ana: 3$
+$> ./ft_reveillon "2" "a" "b" "c" "d" | cat -e
+a: 1$
+b: 1$
+c: 0$
+d: 0$
+$> ./ft_reveillon "5" | cat -e
+$
+$>
+
+Concepto: Nochebuena: división, resto y números grandes

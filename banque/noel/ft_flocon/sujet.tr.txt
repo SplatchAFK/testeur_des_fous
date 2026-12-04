@@ -1,0 +1,17 @@
+Alıştırma                 : ft_flocon
+Beklenen dosyalar         : ft_flocon.c
+İzin verilen fonksiyonlar : yok
+--------------------------------------------------------------
+
+Bir dizedeki kar tanelerini sayan bir fonksiyon yaz. Bir kar tanesi '*'
+karakteriyle yazılır.
+
+Fonksiyon s içindeki '*' sayısını döndürür. s NULL ise 0 döndürür.
+
+Fonksiyonun bu prototipe sahip olmalı:
+
+int	ft_flocon(char *s);
+
+Tester onu kendi main'inden çağırır: main teslim etme.
+
+Kavram: kar taneleri: dolaşmak ve saymak

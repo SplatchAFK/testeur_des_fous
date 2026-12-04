@@ -1,0 +1,19 @@
+Exercício           : ft_cloche
+Ficheiros esperados : ft_cloche.c
+Funções permitidas  : malloc
+--------------------------------------------------------------
+
+Os sinos de Natal tocam os números em binário. Escreve uma função que
+devolve, numa string alocada com malloc, a escrita binária de n sem zeros
+inúteis no início: cada bit 1 passa a "ding", cada bit 0 a "dong",
+separados por um espaço.
+
+0 escreve-se "dong". Se a alocação falhar, a função devolve NULL.
+
+A tua função deve ter este protótipo:
+
+char	*ft_cloche(unsigned int n);
+
+O tester chama-a a partir do seu próprio main: não entregues nenhum.
+
+Conceito: sinos: escrita binária

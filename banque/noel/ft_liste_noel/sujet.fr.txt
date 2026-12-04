@@ -1,0 +1,31 @@
+Exercice           : ft_liste_noel
+Fichiers attendus  : ft_liste_noel.c, ft_voeu.h
+Fonctions permises : malloc
+--------------------------------------------------------------
+
+Écris une fonction qui ajoute le vœu nom à la fin de la liste qui commence
+à *liste, seulement s'il n'y est pas déjà.
+
+Deux vœux sont identiques quand leurs chaînes ont exactement les mêmes
+caractères. Le nouvel élément est alloué avec malloc et garde le pointeur
+nom tel quel, sans copie. *liste doit être juste, même quand la liste
+était vide.
+
+La fonction renvoie 1 si le vœu a été ajouté, 0 s'il y était déjà (ou si
+liste ou nom vaut NULL), et -1 si l'allocation échoue.
+
+Rends aussi le fichier ft_voeu.h, qui déclare la structure suivante :
+
+typedef struct s_voeu
+{
+    char            *nom;
+    struct s_voeu   *suivant;
+}   t_voeu;
+
+Ta fonction doit avoir ce prototype :
+
+int	ft_liste_noel(t_voeu **liste, char *nom);
+
+Le testeur l'appelle avec son propre main : n'en rends pas.
+
+Notion : liste de vœux : liste chaînée sans doublon

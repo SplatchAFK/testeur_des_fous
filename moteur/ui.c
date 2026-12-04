@@ -844,17 +844,17 @@ static void	neige(int cols, int rows, long anim)
 
 	if (!tdf_noel() || anim_off() || tdf_correction(NULL, 0) || rows < 4)
 		return ;
-	n = cols * rows / 45;
+	n = cols * rows / 220;
 	for (i = 0; i < n; i++)
 	{
 		h = (unsigned int)(i + 1) * 2654435761u;
-		x = (int)((h >> 7) % (unsigned int)cols) + (int)(1.5 * sin(anim / 1100.0 + i));
-		y = (int)(((h >> 3) % 997 + anim / (170 + (h % 5) * 70)) % (rows - 1));
+		x = (int)((h >> 7) % (unsigned int)cols);
+		y = (int)(((h >> 3) % 997 + anim / (900 + (h % 4) * 300)) % (rows - 1));
 		if (x < 0 || x >= cols)
 			continue ;
 		at(x, y);
-		fg(mix(theme()->bg, rgb(235, 242, 255), 0.30 + 0.12 * (h % 4)));
-		out(h % 3 ? "·" : "*");
+		fg(mix(theme()->bg, rgb(235, 242, 255), 0.18 + 0.07 * (h % 3)));
+		out(h % 4 ? "·" : "*");
 	}
 }
 

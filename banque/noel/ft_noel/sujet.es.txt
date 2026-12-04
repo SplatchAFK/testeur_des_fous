@@ -1,0 +1,44 @@
+Ejercicio            : ft_noel
+Archivos esperados   : ft_noel.c
+Funciones permitidas : write, malloc, free
+--------------------------------------------------------------
+
+El jefe del invierno: la ruta de Papá Noel, en tres fases. El programa
+recibe la carga máxima del saco M y luego la lista de paquetes.
+
+Fase 1, la carta. Los paquetes están separados por ';'. Un paquete tiene
+exactamente cuatro campos separados por ',': la calle, el número, el
+regalo y el peso. Cada campo pierde los espacios y tabulaciones que lo
+rodean. La calle y el regalo no están vacíos, el número y el peso son
+números de 1 a 1000000 escritos solo con cifras. Un paquete que no cumple
+estas reglas se ignora. Si una casa (misma calle y mismo número) ya tiene
+un paquete válido, los siguientes para esa casa se ignoran.
+
+Fase 2, las casas. Los paquetes conservados se ordenan por calle, en el
+orden de strcmp, y luego por número creciente.
+
+Fase 3, el saco. En este orden, cada paquete que cabe en lo que queda de M
+se carga, y el programa muestra "calle número: regalo" y un salto de
+línea. Un paquete demasiado pesado se queda para la próxima ruta. Al
+final, el programa muestra "reste: ", el número de paquetes que se han
+quedado y un salto de línea.
+
+M solo contiene cifras, de 0 a 1000000. Si M no es válido, o si el
+programa no recibe exactamente dos argumentos, solo muestra un salto de
+línea.
+
+Ejemplos:
+
+$> ./ft_noel "10" "Sapins,3,velo,6; Houx,1,livre,2; Sapins,1,ballon,3; Houx,1,train,1" | cat -e
+Houx 1: livre$
+Sapins 1: ballon$
+reste: 1$
+$> ./ft_noel "5" "A,1,x,3;A,2,y,3;A,3,z,2" | cat -e
+A 1: x$
+A 3: z$
+reste: 1$
+$> ./ft_noel "x" "A,1,x,1" | cat -e
+$
+$>
+
+Concepto: jefe de Navidad: leer, ordenar, cargar

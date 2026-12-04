@@ -1,0 +1,32 @@
+Alıştırma                 : ft_bonnet
+Beklenen dosyalar         : ft_bonnet.c
+İzin verilen fonksiyonlar : write
+--------------------------------------------------------------
+
+1 ile 20 arasında bir N boyutu alan ve bir Noel şapkası çizen bir program
+yaz.
+
+En üst satır: N - 1 boşluktan sonra ponpon 'o'. Sonra N satır '*': i.
+satır (1'den N'e) N - i boşluk, sonra 2 × i - 1 yıldız içerir. En son
+kenar: 2 × N - 1 tane '#' karakteri. Hiçbir satır boşlukla bitmez.
+
+N yalnızca rakam içerir. N 1 ile 20 arasında bir sayı değilse ya da
+program tam olarak bir argüman almazsa yalnızca bir satır sonu gösterir.
+
+Örnekler:
+
+$> ./ft_bonnet "3" | cat -e
+  o$
+  *$
+ ***$
+*****$
+#####$
+$> ./ft_bonnet "1" | cat -e
+o$
+*$
+#$
+$> ./ft_bonnet "0" | cat -e
+$
+$>
+
+Kavram: şapka: iç içe döngüler ve boşluklar

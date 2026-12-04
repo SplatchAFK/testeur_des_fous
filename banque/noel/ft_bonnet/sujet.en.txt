@@ -1,0 +1,32 @@
+Assignment name    : ft_bonnet
+Expected files     : ft_bonnet.c
+Allowed functions  : write
+--------------------------------------------------------------
+
+Write a program that takes a size N, from 1 to 20, and draws a Christmas
+hat.
+
+Top line: the pompom 'o', after N - 1 spaces. Then N lines of '*': line i
+(from 1 to N) has N - i spaces then 2 × i - 1 stars. Last, the band: 2 × N
+- 1 '#' characters. No line ends with a space.
+
+N only contains digits. If N is not a number from 1 to 20, or if the
+program does not get exactly one argument, it only displays a newline.
+
+Examples:
+
+$> ./ft_bonnet "3" | cat -e
+  o$
+  *$
+ ***$
+*****$
+#####$
+$> ./ft_bonnet "1" | cat -e
+o$
+*$
+#$
+$> ./ft_bonnet "0" | cat -e
+$
+$>
+
+Concept: hat: nested loops and spaces

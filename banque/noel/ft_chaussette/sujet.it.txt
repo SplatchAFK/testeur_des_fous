@@ -1,0 +1,22 @@
+Esercizio           : ft_chaussette
+File attesi         : ft_chaussette.c
+Funzioni consentite : malloc, free
+--------------------------------------------------------------
+
+La calza contiene regali separati da virgole. Scrivi una funzione che la
+svuota in un array di stringhe, allocato con malloc e terminato da NULL.
+
+Ogni regalo perde gli spazi e le tabulazioni che lo circondano (non quelli
+in mezzo). Un regalo vuoto dopo questa pulizia non viene tenuto. L'ordine
+della calza viene conservato.
+
+Se s vale NULL o se un'allocazione fallisce, la funzione restituisce NULL
+senza leak.
+
+La tua funzione deve avere questo prototipo:
+
+char	**ft_chaussette(char *s);
+
+Il tester la chiama dal proprio main: non consegnarne uno.
+
+Concetto: calza: dividere una stringa in un array

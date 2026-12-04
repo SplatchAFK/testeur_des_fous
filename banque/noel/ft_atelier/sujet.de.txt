@@ -1,0 +1,44 @@
+Aufgabe             : ft_atelier
+Erwartete Dateien   : ft_atelier.c, ft_atelier.h
+Erlaubte Funktionen : malloc, free
+--------------------------------------------------------------
+
+Die Wichtelwerkstatt bearbeitet die Bestellungen in der Reihenfolge ihres
+Eingangs. Schreibe drei Funktionen, die diese Warteschlange verwalten:
+
+ft_atelier_ajoute hängt eine Bestellung an das Ende der Warteschlange (der
+Zeiger jouet wird unverändert behalten), erhöht n und gibt 1 zurück; sie
+gibt 0 zurück, wenn a NULL ist oder die Reservierung fehlschlägt.
+ft_atelier_sert entfernt die erste Bestellung, gibt ihr Element frei,
+verringert n und gibt ihr Spielzeug zurück; bei leerer Warteschlange gibt
+sie NULL zurück. ft_atelier_vide gibt alle Bestellungen frei und setzt die
+Warteschlange zurück.
+
+tete und queue sind NULL, wenn die Warteschlange leer ist. Die Spielzeuge
+selbst werden nie freigegeben.
+
+Gib auch die Datei ft_atelier.h ab, die folgende Strukturen und die drei
+Prototypen deklariert:
+
+typedef struct s_commande
+{
+    char                *jouet;
+    struct s_commande   *suivante;
+}   t_commande;
+
+typedef struct s_atelier
+{
+    t_commande  *tete;
+    t_commande  *queue;
+    int         n;
+}   t_atelier;
+
+Deine Funktionen müssen diese Prototypen haben:
+
+int		ft_atelier_ajoute(t_atelier *a, char *jouet);
+char	*ft_atelier_sert(t_atelier *a);
+void	ft_atelier_vide(t_atelier *a);
+
+Der Tester ruft sie aus seiner eigenen main auf: gib keine ab.
+
+Konzept: Werkstatt: eine Warteschlange mit Anfang und Ende

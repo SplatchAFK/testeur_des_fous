@@ -1,0 +1,28 @@
+Aufgabe             : ft_rennes
+Erwartete Dateien   : ft_rennes.c
+Erlaubte Funktionen : write
+--------------------------------------------------------------
+
+Schreibe ein Programm, das die Namen der Rentiere als Argumente erhält und
+sie in alphabetischer Reihenfolge anzeigt, einen pro Zeile.
+
+Die Reihenfolge ist die von strcmp, Byte für Byte: Großbuchstaben kommen
+vor Kleinbuchstaben. Ein doppelt angegebener Name wird doppelt angezeigt.
+
+Erhält das Programm kein Argument, zeigt es nur einen Zeilenumbruch an.
+
+Beispiele:
+
+$> ./ft_rennes "tornade" "eclair" "comete" | cat -e
+comete$
+eclair$
+tornade$
+$> ./ft_rennes "Zebre" "avion" "Avion" | cat -e
+Avion$
+Zebre$
+avion$
+$> ./ft_rennes | cat -e
+$
+$>
+
+Konzept: Rentiere: die Argumente sortieren

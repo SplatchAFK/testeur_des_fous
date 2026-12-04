@@ -1,0 +1,18 @@
+Esercizio           : ft_bougies
+File attesi         : ft_bougies.c
+Funzioni consentite : nessuna
+--------------------------------------------------------------
+
+Sulla corona dell'Avvento, ogni bit 1 di n è una candela accesa. Scrivi
+una funzione che restituisce la lunghezza della serie più lunga di candele
+accese una accanto all'altra, cioè di bit 1 consecutivi in n.
+
+Se n vale 0, nessuna candela è accesa: la funzione restituisce 0.
+
+La tua funzione deve avere questo prototipo:
+
+int	ft_bougies(unsigned int n);
+
+Il tester la chiama dal proprio main: non consegnarne uno.
+
+Concetto: candele: scorrimenti e bit

@@ -1,0 +1,28 @@
+Ejercicio            : ft_sage
+Archivos esperados   : ft_sage.c
+Funciones permitidas : write
+--------------------------------------------------------------
+
+Papá Noel recibe argumentos de la forma "nombre:1" (niño bueno) o
+"nombre:0" (no tan bueno). Escribe un programa que muestra el nombre de
+los niños buenos, en el orden alfabético de strcmp, uno por línea.
+
+Un argumento es bueno solo si tiene un nombre no vacío, luego ':', luego
+exactamente "1". Cualquier otro argumento se ignora. Un nombre dado dos
+veces como bueno se muestra dos veces. Si no hay ningún niño bueno, no se
+muestra nada.
+
+Si el programa no recibe ningún argumento, solo muestra un salto de línea.
+
+Ejemplos:
+
+$> ./ft_sage "lea:1" "tom:0" "ana:1" | cat -e
+ana$
+lea$
+$> ./ft_sage ":1" "a:" "b:11" "e:1" | cat -e
+e$
+$> ./ft_sage | cat -e
+$
+$>
+
+Concepto: niños buenos: filtrar y ordenar

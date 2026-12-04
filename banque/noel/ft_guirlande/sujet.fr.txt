@@ -1,0 +1,28 @@
+Exercice           : ft_guirlande
+Fichiers attendus  : ft_guirlande.c
+Fonctions permises : write
+--------------------------------------------------------------
+
+Écris un programme qui reçoit une chaîne et l'affiche comme une guirlande
+qui clignote, suivie d'un retour à la ligne : la première lettre est en
+majuscule, la suivante en minuscule, puis de nouveau en majuscule, et
+ainsi de suite.
+
+Seules les lettres comptent pour l'alternance. Les autres caractères
+(espaces, chiffres, ponctuation) sont affichés tels quels et ne changent
+pas le tour.
+
+Si le programme ne reçoit pas exactement un argument, il affiche seulement
+un retour à la ligne.
+
+Exemples :
+
+$> ./ft_guirlande "joyeux noel" | cat -e
+JoYeUx NoEl$
+$> ./ft_guirlande "3 boules, 2 rubans !" | cat -e
+3 BoUlEs, 2 RuBaNs !$
+$> ./ft_guirlande | cat -e
+$
+$>
+
+Notion : guirlande : alterner majuscules et minuscules

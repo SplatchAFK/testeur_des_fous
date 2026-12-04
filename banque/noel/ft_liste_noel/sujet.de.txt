@@ -1,0 +1,32 @@
+Aufgabe             : ft_liste_noel
+Erwartete Dateien   : ft_liste_noel.c, ft_voeu.h
+Erlaubte Funktionen : malloc
+--------------------------------------------------------------
+
+Schreibe eine Funktion, die den Wunsch nom an das Ende der Liste anhängt,
+die bei *liste beginnt, aber nur, wenn er noch nicht darin steht.
+
+Zwei Wünsche sind gleich, wenn ihre Strings genau dieselben Zeichen haben.
+Das neue Element wird mit malloc reserviert und behält den Zeiger nom
+unverändert, ohne Kopie. *liste muss stimmen, auch wenn die Liste leer
+war.
+
+Die Funktion gibt 1 zurück, wenn der Wunsch hinzugefügt wurde, 0, wenn er
+schon darin stand (oder wenn liste oder nom NULL ist), und -1, wenn die
+Reservierung fehlschlägt.
+
+Gib auch die Datei ft_voeu.h ab, die folgende Struktur deklariert:
+
+typedef struct s_voeu
+{
+    char            *nom;
+    struct s_voeu   *suivant;
+}   t_voeu;
+
+Deine Funktion muss diesen Prototyp haben:
+
+int	ft_liste_noel(t_voeu **liste, char *nom);
+
+Der Tester ruft sie aus seiner eigenen main auf: gib keine ab.
+
+Konzept: Wunschliste: verkettete Liste ohne Duplikate

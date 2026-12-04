@@ -1,0 +1,19 @@
+Ejercicio            : ft_lutin
+Archivos esperados   : ft_lutin.c
+Funciones permitidas : ninguna
+--------------------------------------------------------------
+
+El duende bromista ha desplazado todas las vocales. Escribe una función
+que reemplaza, directamente en s, cada vocal por la siguiente en "aeiouy":
+'a' pasa a 'e', 'e' a 'i', 'i' a 'o', 'o' a 'u', 'u' a 'y' e 'y' a 'a'.
+
+Las mayúsculas siguen la misma regla y siguen en mayúscula. Los demás
+caracteres no cambian. La función devuelve s, o NULL si s vale NULL.
+
+Tu función debe tener este prototipo:
+
+char	*ft_lutin(char *s);
+
+El tester la llama desde su propio main: no entregues ninguno.
+
+Concepto: duende bromista: modificar una cadena en su sitio

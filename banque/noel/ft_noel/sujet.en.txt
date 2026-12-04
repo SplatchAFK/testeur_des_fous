@@ -1,0 +1,42 @@
+Assignment name    : ft_noel
+Expected files     : ft_noel.c
+Allowed functions  : write, malloc, free
+--------------------------------------------------------------
+
+The winter boss: Santa's round, in three phases. The program takes the
+maximum load of the sack M, then the list of parcels.
+
+Phase 1, the letter. Parcels are separated by ';'. A parcel has exactly
+four fields separated by ',': the street, the number, the gift and the
+weight. Each field loses the spaces and tabs around it. The street and the
+gift are not empty, the number and the weight are numbers from 1 to
+1000000 written with digits only. A parcel that does not follow these
+rules is ignored. If a house (same street and same number) already has a
+valid parcel, the next ones for this house are ignored.
+
+Phase 2, the houses. The kept parcels are sorted by street, in strcmp
+order, then by increasing number.
+
+Phase 3, the sack. In this order, each parcel that fits in what is left of
+M is loaded, and the program displays "street number: gift" and a newline.
+A parcel that is too heavy stays for the next round. At the end, the
+program displays "reste: ", the number of parcels left, and a newline.
+
+M only contains digits, from 0 to 1000000. If M is not valid, or if the
+program does not get exactly two arguments, it only displays a newline.
+
+Examples:
+
+$> ./ft_noel "10" "Sapins,3,velo,6; Houx,1,livre,2; Sapins,1,ballon,3; Houx,1,train,1" | cat -e
+Houx 1: livre$
+Sapins 1: ballon$
+reste: 1$
+$> ./ft_noel "5" "A,1,x,3;A,2,y,3;A,3,z,2" | cat -e
+A 1: x$
+A 3: z$
+reste: 1$
+$> ./ft_noel "x" "A,1,x,1" | cat -e
+$
+$>
+
+Concept: Christmas boss: reading, sorting, loading

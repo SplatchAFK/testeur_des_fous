@@ -1,0 +1,26 @@
+Assignment name    : ft_guirlande
+Expected files     : ft_guirlande.c
+Allowed functions  : write
+--------------------------------------------------------------
+
+Write a program that takes a string and displays it like a blinking
+garland, followed by a newline: the first letter is uppercase, the next
+one lowercase, then uppercase again, and so on.
+
+Only letters count for the alternation. Other characters (spaces, digits,
+punctuation) are displayed as they are and do not change the turn.
+
+If the program does not get exactly one argument, it only displays a
+newline.
+
+Examples:
+
+$> ./ft_guirlande "joyeux noel" | cat -e
+JoYeUx NoEl$
+$> ./ft_guirlande "3 boules, 2 rubans !" | cat -e
+3 BoUlEs, 2 RuBaNs !$
+$> ./ft_guirlande | cat -e
+$
+$>
+
+Concept: garland: alternating upper and lower case

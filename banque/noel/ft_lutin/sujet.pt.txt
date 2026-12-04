@@ -1,0 +1,19 @@
+Exercício           : ft_lutin
+Ficheiros esperados : ft_lutin.c
+Funções permitidas  : nenhuma
+--------------------------------------------------------------
+
+O duende brincalhão trocou todas as vogais. Escreve uma função que
+substitui, diretamente em s, cada vogal pela seguinte em "aeiouy": 'a'
+passa a 'e', 'e' a 'i', 'i' a 'o', 'o' a 'u', 'u' a 'y' e 'y' a 'a'.
+
+As maiúsculas seguem a mesma regra e continuam maiúsculas. Os outros
+caracteres não mudam. A função devolve s, ou NULL se s for NULL.
+
+A tua função deve ter este protótipo:
+
+char	*ft_lutin(char *s);
+
+O tester chama-a a partir do seu próprio main: não entregues nenhum.
+
+Conceito: duende brincalhão: alterar uma string no lugar

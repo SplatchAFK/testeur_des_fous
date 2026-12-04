@@ -1,0 +1,28 @@
+Assignment name    : ft_hotte
+Expected files     : ft_hotte.c, ft_hotte.h
+Allowed functions  : none
+--------------------------------------------------------------
+
+Two elves each filled a sack: two lists of gifts already sorted by
+increasing weight. Write a function that merges them into a single list
+sorted by increasing weight and returns its first element.
+
+No allocation: the existing elements are linked together. When two gifts
+have the same weight, the one from a comes before the one from b. An empty
+list is NULL.
+
+Also submit the file ft_hotte.h, which declares the following structure:
+
+typedef struct s_cadeau
+{
+    int             poids;
+    struct s_cadeau *suivant;
+}   t_cadeau;
+
+Your function must have this prototype:
+
+t_cadeau	*ft_hotte(t_cadeau *a, t_cadeau *b);
+
+The tester calls it from its own main: do not submit one.
+
+Concept: sack: merging two sorted lists

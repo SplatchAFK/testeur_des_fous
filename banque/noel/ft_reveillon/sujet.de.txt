@@ -1,0 +1,33 @@
+Aufgabe             : ft_reveillon
+Erwartete Dateien   : ft_reveillon.c
+Erlaubte Funktionen : write
+--------------------------------------------------------------
+
+Schreibe ein Programm, das den Baumstammkuchen des Heiligabends verteilt.
+Es erhält die Länge des Kuchens L (eine Zahl von 0 bis 2147483647), dann
+den Namen jedes Gastes.
+
+Jeder Gast erhält L geteilt durch die Anzahl der Gäste. Der Rest der
+Division wird, je ein Anteil von 1, an die ersten Gäste der Liste
+verteilt. Für jeden Gast zeigt das Programm der Reihe nach seinen Namen,
+": ", seinen Anteil und einen Zeilenumbruch an.
+
+L enthält nur Ziffern. Ist L keine Zahl von 0 bis 2147483647 oder gibt es
+keinen Gast, zeigt das Programm nur einen Zeilenumbruch an.
+
+Beispiele:
+
+$> ./ft_reveillon "10" "lea" "tom" "ana" | cat -e
+lea: 4$
+tom: 3$
+ana: 3$
+$> ./ft_reveillon "2" "a" "b" "c" "d" | cat -e
+a: 1$
+b: 1$
+c: 0$
+d: 0$
+$> ./ft_reveillon "5" | cat -e
+$
+$>
+
+Konzept: Heiligabend: Division, Rest und große Zahlen

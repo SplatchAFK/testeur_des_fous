@@ -1,0 +1,33 @@
+Assignment name    : ft_cheminee
+Expected files     : ft_cheminee.c
+Allowed functions  : write
+--------------------------------------------------------------
+
+Write a program that takes a string and sends it down the chimney: it
+displays each character on its own line.
+
+The chimney is narrow: spaces and tabs stay on the roof, they are not
+displayed. A string with no other character therefore displays nothing.
+
+If the program does not get exactly one argument, it only displays a
+newline.
+
+Examples:
+
+$> ./ft_cheminee "noel" | cat -e
+n$
+o$
+e$
+l$
+$> ./ft_cheminee "le pere" | cat -e
+l$
+e$
+p$
+e$
+r$
+e$
+$> ./ft_cheminee | cat -e
+$
+$>
+
+Concept: chimney: one character per line

@@ -1,0 +1,28 @@
+Assignment name    : ft_rennes
+Expected files     : ft_rennes.c
+Allowed functions  : write
+--------------------------------------------------------------
+
+Write a program that takes the names of the reindeer as arguments and
+displays them in alphabetical order, one per line.
+
+The order is the one of strcmp, byte by byte: uppercase letters come
+before lowercase letters. A name given twice is displayed twice.
+
+If the program gets no argument, it only displays a newline.
+
+Examples:
+
+$> ./ft_rennes "tornade" "eclair" "comete" | cat -e
+comete$
+eclair$
+tornade$
+$> ./ft_rennes "Zebre" "avion" "Avion" | cat -e
+Avion$
+Zebre$
+avion$
+$> ./ft_rennes | cat -e
+$
+$>
+
+Concept: reindeer: sorting the arguments

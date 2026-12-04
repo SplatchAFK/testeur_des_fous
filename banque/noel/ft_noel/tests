@@ -1,0 +1,15 @@
+10	Sapins,3,velo,6; Houx,1,livre,2; Sapins,1,ballon,3; Houx,1,train,1
+100	Gui , 2 , luge , 40 ; Gui,1,ski,50;Gui,10,patins,20
+5	A,1,x,3;A,2,y,3;A,3,z,2;B,1,w,1
+0	A,1,x,1
+50	\e
+50	;;;
+50	A,1,x;A,1,x,1,2;,1,x,1;A,0,x,1;A,1,,1;A,1,x,0;A,-1,x,1;A,1,x,1a;B,2,y,2
+1000000	Z,1000000,cadeau,1000000;Z,1000001,trop,1;Y,1,petit,1
+20	rue,2,b,5;Rue,2,a,5;rue,1,c,5;rue ,3,d,5
+12	\tLune , 7 , etoile , 4\t;Lune,7,double,1;Lune,6,comete,9
+1000001	A,1,x,1
+x	A,1,x,1
+10
+-
+7	Neige,4,train electrique,7;Neige,2,ours,1

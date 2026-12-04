@@ -1,0 +1,46 @@
+Exercice           : ft_noel
+Fichiers attendus  : ft_noel.c
+Fonctions permises : write, malloc, free
+--------------------------------------------------------------
+
+Le boss de l'hiver : la tournée du Père Noël, en trois phases. Le
+programme reçoit la charge maximale de la hotte M, puis la liste des
+paquets.
+
+Phase 1, la lettre. Les paquets sont séparés par ';'. Un paquet a
+exactement quatre champs séparés par ',' : la rue, le numéro, le cadeau et
+le poids. Chaque champ perd les espaces et les tabulations qui
+l'entourent. La rue et le cadeau ne sont pas vides, le numéro et le poids
+sont des nombres de 1 à 1000000 écrits avec des chiffres seulement. Un
+paquet qui ne respecte pas ces règles est ignoré. Si une maison (même rue
+et même numéro) a déjà un paquet valide, les suivants pour cette maison
+sont ignorés.
+
+Phase 2, les maisons. Les paquets gardés sont rangés par rue, dans l'ordre
+de strcmp, puis par numéro croissant.
+
+Phase 3, la hotte. Dans cet ordre, chaque paquet qui tient dans ce qui
+reste de M est chargé, et le programme affiche "rue numéro: cadeau" et un
+retour à la ligne. Un paquet trop lourd reste pour la prochaine tournée. À
+la fin, le programme affiche "reste: ", le nombre de paquets restés, et un
+retour à la ligne.
+
+M ne contient que des chiffres, de 0 à 1000000. Si M n'est pas valide, ou
+si le programme ne reçoit pas exactement deux arguments, il affiche
+seulement un retour à la ligne.
+
+Exemples :
+
+$> ./ft_noel "10" "Sapins,3,velo,6; Houx,1,livre,2; Sapins,1,ballon,3; Houx,1,train,1" | cat -e
+Houx 1: livre$
+Sapins 1: ballon$
+reste: 1$
+$> ./ft_noel "5" "A,1,x,3;A,2,y,3;A,3,z,2" | cat -e
+A 1: x$
+A 3: z$
+reste: 1$
+$> ./ft_noel "x" "A,1,x,1" | cat -e
+$
+$>
+
+Notion : boss de Noël : lire, trier, charger

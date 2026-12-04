@@ -1,0 +1,34 @@
+Exercice           : ft_cheminee
+Fichiers attendus  : ft_cheminee.c
+Fonctions permises : write
+--------------------------------------------------------------
+
+Écris un programme qui reçoit une chaîne et la fait descendre dans la
+cheminée : il affiche chaque caractère sur sa propre ligne.
+
+La cheminée est étroite : les espaces et les tabulations restent sur le
+toit, ils ne sont pas affichés. Une chaîne sans autre caractère n'affiche
+donc rien.
+
+Si le programme ne reçoit pas exactement un argument, il affiche seulement
+un retour à la ligne.
+
+Exemples :
+
+$> ./ft_cheminee "noel" | cat -e
+n$
+o$
+e$
+l$
+$> ./ft_cheminee "le pere" | cat -e
+l$
+e$
+p$
+e$
+r$
+e$
+$> ./ft_cheminee | cat -e
+$
+$>
+
+Notion : cheminée : un caractère par ligne

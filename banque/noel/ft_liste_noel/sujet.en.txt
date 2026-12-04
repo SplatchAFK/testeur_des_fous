@@ -1,0 +1,31 @@
+Assignment name    : ft_liste_noel
+Expected files     : ft_liste_noel.c, ft_voeu.h
+Allowed functions  : malloc
+--------------------------------------------------------------
+
+Write a function that adds the wish nom at the end of the list that starts
+at *liste, only if it is not already there.
+
+Two wishes are the same when their strings have exactly the same
+characters. The new element is allocated with malloc and keeps the pointer
+nom as it is, with no copy. *liste must be right, even when the list was
+empty.
+
+The function returns 1 if the wish was added, 0 if it was already there
+(or if liste or nom is NULL), and -1 if the allocation fails.
+
+Also submit the file ft_voeu.h, which declares the following structure:
+
+typedef struct s_voeu
+{
+    char            *nom;
+    struct s_voeu   *suivant;
+}   t_voeu;
+
+Your function must have this prototype:
+
+int	ft_liste_noel(t_voeu **liste, char *nom);
+
+The tester calls it from its own main: do not submit one.
+
+Concept: wish list: linked list with no duplicate

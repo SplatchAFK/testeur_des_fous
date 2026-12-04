@@ -1,0 +1,20 @@
+Aufgabe             : ft_lutin
+Erwartete Dateien   : ft_lutin.c
+Erlaubte Funktionen : keine
+--------------------------------------------------------------
+
+Der Spaßvogel-Wichtel hat alle Vokale verschoben. Schreibe eine Funktion,
+die direkt in s jeden Vokal durch den nächsten in "aeiouy" ersetzt: aus
+'a' wird 'e', aus 'e' wird 'i', aus 'i' wird 'o', aus 'o' wird 'u', aus
+'u' wird 'y' und aus 'y' wird 'a'.
+
+Großbuchstaben folgen derselben Regel und bleiben groß. Andere Zeichen
+ändern sich nicht. Die Funktion gibt s zurück, oder NULL, wenn s NULL ist.
+
+Deine Funktion muss diesen Prototyp haben:
+
+char	*ft_lutin(char *s);
+
+Der Tester ruft sie aus seiner eigenen main auf: gib keine ab.
+
+Konzept: Spaßvogel-Wichtel: einen String an Ort und Stelle ändern

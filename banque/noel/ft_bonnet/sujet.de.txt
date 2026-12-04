@@ -1,0 +1,33 @@
+Aufgabe             : ft_bonnet
+Erwartete Dateien   : ft_bonnet.c
+Erlaubte Funktionen : write
+--------------------------------------------------------------
+
+Schreibe ein Programm, das eine Größe N von 1 bis 20 erhält und eine
+Weihnachtsmütze zeichnet.
+
+Oberste Zeile: der Bommel 'o' nach N - 1 Leerzeichen. Dann N Zeilen aus
+'*': Zeile i (von 1 bis N) hat N - i Leerzeichen, dann 2 × i - 1 Sterne.
+Zuletzt der Rand: 2 × N - 1 Zeichen '#'. Keine Zeile endet mit einem
+Leerzeichen.
+
+N enthält nur Ziffern. Ist N keine Zahl von 1 bis 20 oder erhält das
+Programm nicht genau ein Argument, zeigt es nur einen Zeilenumbruch an.
+
+Beispiele:
+
+$> ./ft_bonnet "3" | cat -e
+  o$
+  *$
+ ***$
+*****$
+#####$
+$> ./ft_bonnet "1" | cat -e
+o$
+*$
+#$
+$> ./ft_bonnet "0" | cat -e
+$
+$>
+
+Konzept: Mütze: verschachtelte Schleifen und Leerzeichen

@@ -1,0 +1,26 @@
+Exercício           : ft_guirlande
+Ficheiros esperados : ft_guirlande.c
+Funções permitidas  : write
+--------------------------------------------------------------
+
+Escreve um programa que recebe uma string e a mostra como uma grinalda a
+piscar, seguida de uma mudança de linha: a primeira letra em maiúscula, a
+seguinte em minúscula, depois outra vez em maiúscula, e assim por diante.
+
+Só as letras contam para a alternância. Os outros caracteres (espaços,
+algarismos, pontuação) são mostrados tal como estão e não mudam a vez.
+
+Se o programa não receber exatamente um argumento, mostra apenas uma
+mudança de linha.
+
+Exemplos:
+
+$> ./ft_guirlande "joyeux noel" | cat -e
+JoYeUx NoEl$
+$> ./ft_guirlande "3 boules, 2 rubans !" | cat -e
+3 BoUlEs, 2 RuBaNs !$
+$> ./ft_guirlande | cat -e
+$
+$>
+
+Conceito: grinalda: alternar maiúsculas e minúsculas

@@ -1,0 +1,29 @@
+Aufgabe             : ft_sage
+Erwartete Dateien   : ft_sage.c
+Erlaubte Funktionen : write
+--------------------------------------------------------------
+
+Der Weihnachtsmann erhält Argumente der Form "name:1" (braves Kind) oder
+"name:0" (nicht brav). Schreibe ein Programm, das die Namen der braven
+Kinder in der alphabetischen Reihenfolge von strcmp anzeigt, einen pro
+Zeile.
+
+Ein Argument ist nur dann brav, wenn es einen nicht leeren Namen hat, dann
+':', dann genau "1". Jedes andere Argument wird ignoriert. Ein Name, der
+zweimal als brav angegeben ist, wird zweimal angezeigt. Gibt es kein
+braves Kind, wird nichts angezeigt.
+
+Erhält das Programm kein Argument, zeigt es nur einen Zeilenumbruch an.
+
+Beispiele:
+
+$> ./ft_sage "lea:1" "tom:0" "ana:1" | cat -e
+ana$
+lea$
+$> ./ft_sage ":1" "a:" "b:11" "e:1" | cat -e
+e$
+$> ./ft_sage | cat -e
+$
+$>
+
+Konzept: brave Kinder: filtern und sortieren

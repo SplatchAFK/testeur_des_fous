@@ -1,0 +1,6 @@
+niveau=4
+type=fonction
+fichiers=ft_atelier.c ft_atelier.h
+autorise=malloc free
+jour=20
+notion=atelier : une file avec tête et queue

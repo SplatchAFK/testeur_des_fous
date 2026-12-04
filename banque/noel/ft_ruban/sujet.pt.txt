@@ -1,0 +1,36 @@
+Exercício           : ft_ruban
+Ficheiros esperados : ft_ruban.c
+Funções permitidas  : write
+--------------------------------------------------------------
+
+Escreve um programa que recebe uma largura N, de 1 a 999, e depois um
+texto, e o enrola na fita: mostra-o em linhas de no máximo N caracteres,
+sem nunca cortar uma palavra.
+
+As palavras estão separadas por espaços ou tabulações, em qualquer
+quantidade. Numa linha, as palavras ficam separadas por um único espaço.
+Cada linha é preenchida com o maior número possível de palavras antes de
+passar à seguinte. Uma palavra maior do que N fica sozinha na sua linha,
+sem ser cortada. Cada linha termina com uma mudança de linha. Um texto sem
+palavras não mostra nada.
+
+N só contém algarismos. Se N não for um número de 1 a 999, ou se o
+programa não receber exatamente dois argumentos, mostra apenas uma mudança
+de linha.
+
+Exemplos:
+
+$> ./ft_ruban "10" "vive le vent vive le vent d hiver" | cat -e
+vive le$
+vent vive$
+le vent d$
+hiver$
+$> ./ft_ruban "5" "un sapin magnifique" | cat -e
+un$
+sapin$
+magnifique$
+$> ./ft_ruban "0" "a" | cat -e
+$
+$>
+
+Conceito: fita: quebrar um texto sem cortar palavras

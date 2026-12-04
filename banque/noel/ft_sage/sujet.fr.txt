@@ -1,0 +1,29 @@
+Exercice           : ft_sage
+Fichiers attendus  : ft_sage.c
+Fonctions permises : write
+--------------------------------------------------------------
+
+Le Père Noël reçoit des arguments de la forme "nom:1" (enfant sage) ou
+"nom:0" (pas sage). Écris un programme qui affiche le nom des enfants
+sages, dans l'ordre alphabétique de strcmp, un par ligne.
+
+Un argument est sage seulement s'il a un nom non vide, puis ':', puis
+exactement "1". Tout autre argument est ignoré. Un même nom donné deux
+fois sage est affiché deux fois. S'il n'y a aucun enfant sage, rien n'est
+affiché.
+
+Si le programme ne reçoit aucun argument, il affiche seulement un retour à
+la ligne.
+
+Exemples :
+
+$> ./ft_sage "lea:1" "tom:0" "ana:1" | cat -e
+ana$
+lea$
+$> ./ft_sage ":1" "a:" "b:11" "e:1" | cat -e
+e$
+$> ./ft_sage | cat -e
+$
+$>
+
+Notion : liste des enfants sages : filtrer et trier

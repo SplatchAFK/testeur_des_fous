@@ -1,0 +1,30 @@
+Exercice           : ft_tournee
+Fichiers attendus  : ft_tournee.c, ft_tournee.h
+Fonctions permises : aucune
+--------------------------------------------------------------
+
+Avant de partir, le Père Noël range sa tournée. Écris une fonction qui
+trie la liste qui commence à *liste : d'abord par rue, dans l'ordre de
+strcmp, puis par numéro croissant dans une même rue.
+
+Aucune allocation : les éléments existants sont reliés autrement. Le tri
+est stable : deux maisons à la même rue et au même numéro gardent leur
+ordre de départ. *liste pointe ensuite sur la première maison. Si liste
+vaut NULL, la fonction ne fait rien.
+
+Rends aussi le fichier ft_tournee.h, qui déclare la structure suivante :
+
+typedef struct s_maison
+{
+    char            *rue;
+    int             numero;
+    struct s_maison *suivante;
+}   t_maison;
+
+Ta fonction doit avoir ce prototype :
+
+void	ft_tournee(t_maison **liste);
+
+Le testeur l'appelle avec son propre main : n'en rends pas.
+
+Notion : tournée : trier une liste chaînée sur deux clés

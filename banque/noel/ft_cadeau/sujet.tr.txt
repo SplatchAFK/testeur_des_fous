@@ -1,0 +1,24 @@
+Alıştırma                 : ft_cadeau
+Beklenen dosyalar         : ft_cadeau.c
+İzin verilen fonksiyonlar : malloc
+--------------------------------------------------------------
+
+s dizesini hediye kağıdına saran bir fonksiyon yaz. malloc ile ayrılmış,
+'\n' ile ayrılan üç satırdan oluşan yeni bir dize döndürür:
+
++---+
+|abc|
++---+
+
+İlk ve son satırda bir '+', s'deki karakter sayısı kadar '-', sonra bir
+'+' vardır. Ortadaki satır iki '|' arasındaki s'dir. Sonda '\n' yoktur.
+
+s NULL ise ya da ayırma başarısız olursa fonksiyon NULL döndürür.
+
+Fonksiyonun bu prototipe sahip olmalı:
+
+char	*ft_cadeau(char *s);
+
+Tester onu kendi main'inden çağırır: main teslim etme.
+
+Kavram: hediye kağıdı: tam boyutu hesaplamak

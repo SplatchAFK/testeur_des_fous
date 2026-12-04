@@ -1,0 +1,21 @@
+Esercizio           : ft_lutin
+File attesi         : ft_lutin.c
+Funzioni consentite : nessuna
+--------------------------------------------------------------
+
+L'elfo burlone ha spostato tutte le vocali. Scrivi una funzione che
+sostituisce, direttamente in s, ogni vocale con la successiva in "aeiouy":
+'a' diventa 'e', 'e' diventa 'i', 'i' diventa 'o', 'o' diventa 'u', 'u'
+diventa 'y' e 'y' diventa 'a'.
+
+Le maiuscole seguono la stessa regola e restano maiuscole. Gli altri
+caratteri non cambiano. La funzione restituisce s, oppure NULL se s vale
+NULL.
+
+La tua funzione deve avere questo prototipo:
+
+char	*ft_lutin(char *s);
+
+Il tester la chiama dal proprio main: non consegnarne uno.
+
+Concetto: elfo burlone: modificare una stringa sul posto

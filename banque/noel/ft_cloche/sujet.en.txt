@@ -1,0 +1,19 @@
+Assignment name    : ft_cloche
+Expected files     : ft_cloche.c
+Allowed functions  : malloc
+--------------------------------------------------------------
+
+Christmas bells ring numbers in binary. Write a function that returns, in
+a string allocated with malloc, the binary writing of n with no useless
+leading zero: each 1 bit becomes "ding", each 0 bit becomes "dong",
+separated by a space.
+
+0 is written "dong". If the allocation fails, the function returns NULL.
+
+Your function must have this prototype:
+
+char	*ft_cloche(unsigned int n);
+
+The tester calls it from its own main: do not submit one.
+
+Concept: bells: binary writing

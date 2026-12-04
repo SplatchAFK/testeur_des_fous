@@ -1,0 +1,25 @@
+Alıştırma                 : ft_avent
+Beklenen dosyalar         : ft_avent.c
+İzin verilen fonksiyonlar : write
+--------------------------------------------------------------
+
+1 ile 25 arasında bir aralık günü alan ve Noel'e geri sayımı gösteren bir
+program yaz: kalan gün sayısı, sonra 1'e kadar her küçük sayı, aralarında
+bir boşluk, sonra "Noel !" ve bir satır sonu.
+
+25'inde hiç gün kalmaz: program yalnızca "Noel !" gösterir.
+
+Gün yalnızca rakam içerir. 1 ile 25 arasında bir sayı değilse ya da
+program tam olarak bir argüman almazsa yalnızca bir satır sonu gösterir.
+
+Örnekler:
+
+$> ./ft_avent "20" | cat -e
+5 4 3 2 1 Noel !$
+$> ./ft_avent "25" | cat -e
+Noel !$
+$> ./ft_avent "26" | cat -e
+$
+$>
+
+Kavram: advent takvimi: geri saymak
