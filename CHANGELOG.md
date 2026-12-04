@@ -13,6 +13,7 @@ Mise à jour de Noël :
 - Le fou porte un bonnet de Noël, dont le pompon bouge, et un peu de neige tombe sur le menu en décembre.
 - Paramètres › Nouveautés : 6 pages sur la 3.7, avec un bouton vers les défis et la boutique.
 - Correction : après « Corriger mon code » dans la banque, la sauvegarde est relue, pour ne plus perdre les Octets gagnés pendant la correction en revenant au menu.
+- macOS : le test de ft_printf compile de nouveau (« redefinition of 'tdf_install_segv' », signalé sur Discord). La version macOS du suivi mémoire avait une fonction en double et lisait la table des blocs, qui n'existe que sous Linux.
 
 ## 3.6.6 · 2026-12-02
 

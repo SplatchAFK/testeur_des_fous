@@ -415,7 +415,6 @@ static void	on_segv(int sig, siginfo_t *si, void *uc)
 	uintptr_t	sp;
 	uintptr_t	*fp;
 	uintptr_t	a;
-	int			i;
 	int			k;
 
 	pc = 0;
@@ -444,17 +443,6 @@ static void	on_segv(int sig, siginfo_t *si, void *uc)
 	g_shm->crash_off = in_exe(pc) ? pc - g_exe_base + 1 : 0;
 	g_shm->crash_addr = a;
 	g_shm->crash_kind = a < 4096 ? 1 : 4;
-	i = -1;
-	while (++i < g_nb)
-	{
-		if (a >= (uintptr_t)unscr(g_b[i].map)
-			&& a < (uintptr_t)unscr(g_b[i].map) + g_b[i].maplen)
-		{
-			g_shm->crash_kind = g_b[i].state == 2 ? 2 : 3;
-			g_shm->crash_blk = g_b[i].size;
-			g_shm->ovf.off = g_b[i].site;
-		}
-	}
 	signal(sig, SIG_DFL);
 }
 #endif
@@ -477,10 +465,6 @@ void	tdf_track_arm(void)
 }
 
 void	tdf_track_disarm(void)
-{
-}
-
-void	tdf_install_segv(void)
 {
 }
 
