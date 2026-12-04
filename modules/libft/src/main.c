@@ -101,6 +101,8 @@ static int	ecran_direct(const char *e)
 		tdf_menu_stats();
 	else if (!strcmp(e, "params"))
 		tdf_menu_params(screen_credits);
+	else if (!strcmp(e, "noel"))
+		tdf_noel_calendrier();
 	else if (!strcmp(e, "banque"))
 		tdf_banque();
 	else if (!strcmp(e, "revoir") && getenv("TDF_REVOIR"))

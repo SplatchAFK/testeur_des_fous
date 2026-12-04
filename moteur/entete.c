@@ -445,7 +445,7 @@ int	entete_examshell(int voir)
 		{
 			aller(1 + r, 2);
 			for (c = 0; c < g_fou_bloc_w; c++)
-				demi_bloc(g_fou_bloc[r][c][0], g_fou_bloc[r][c][1]);
+				demi_bloc(tdf_fou_bloc()[r][c][0], tdf_fou_bloc()[r][c][1]);
 			eb_put("\033[49m", 5);
 		}
 		tx = g_fou_petit_w + 4;

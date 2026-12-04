@@ -2862,3 +2862,19 @@ save file not found: %s	kayıt dosyası bulunamadı: %s
 unknown function: ft_%s	bilinmeyen fonksiyon: ft_%s
 unknown option: %s	bilinmeyen seçenek: %s
 %s: write --projet PATH instead	%s: bunun yerine --projet YOL yaz
+Christmas	Noel
+Christmas challenge passed on its own day	Noel görevi aynı gün başarıldı
+Loading the calendar...	Takvim yükleniyor...
+CHRISTMAS CHALLENGES	NOEL GÖREVLERİ
+%d of 25 challenges passed · a new challenge every day until December 25	25 görevden %d tanesi başarıldı · 25 Aralık'a kadar her gün yeni bir görev
+This challenge opens on December %d.	Bu görev %d Aralık'ta açılır.
+◀ ▶ ▲ ▼ pick a day   Enter open the challenge   Esc back	◀ ▶ ▲ ▼ gün seç   Enter görevi aç   Esc geri
+Christmas challenges|One challenge a day until December 25: Octets, a Christmas outfit and a badge to earn.	Noel görevleri|25 Aralık'a kadar her gün bir görev: Octets, bir Noel kıyafeti ve kazanılacak bir rozet.
+A new Christmas challenge opens every day until December 25: the ✦ button of the menu.	25 Aralık'a kadar her gün yeni bir Noel görevi açılır: menüdeki ✦ düğmesi.
+A Christmas challenge passed on its own day earns twice the Octets.	Aynı gün başarılan bir Noel görevi iki kat Octets kazandırır.
+Every 5 Christmas challenges passed, a piece of the Christmas outfit joins your wardrobe.	Her 5 Noel görevinde Noel kıyafetinin bir parçası gardırobuna eklenir.
+On December 25, a boss waits behind the last box of the calendar.	25 Aralık'ta takvimin son kutusunun arkasında bir boss seni bekliyor.
+After Christmas, the challenges stay in the Exercise bank, Christmas tab.	Noel'den sonra görevler Alıştırma bankasında, Noel sekmesinde kalır.
+A memory leak is a gift never opened: it takes up space for nothing.	Bellek sızıntısı hiç açılmamış bir hediyedir: boş yere yer kaplar.
+Santa checks his list twice. Your code deserves two reviews too.	Noel Baba listesini iki kez kontrol eder. Kodun da iki kez gözden geçirilmeyi hak eder.
+A malloc with no free is a garland left on all year long.	free'siz bir malloc, bütün yıl yanık kalan bir süs ışığıdır.

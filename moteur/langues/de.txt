@@ -2862,3 +2862,19 @@ save file not found: %s	Speicherdatei nicht gefunden: %s
 unknown function: ft_%s	unbekannte Funktion: ft_%s
 unknown option: %s	unbekannte Option: %s
 %s: write --projet PATH instead	%s: schreib stattdessen --projet PFAD
+Christmas	Weihnachten
+Christmas challenge passed on its own day	Weihnachtsaufgabe am selben Tag geschafft
+Loading the calendar...	Kalender wird geladen...
+CHRISTMAS CHALLENGES	WEIHNACHTSAUFGABEN
+%d of 25 challenges passed · a new challenge every day until December 25	%d von 25 Aufgaben geschafft · jeden Tag eine neue Aufgabe bis zum 25. Dezember
+This challenge opens on December %d.	Diese Aufgabe öffnet sich am %d. Dezember.
+◀ ▶ ▲ ▼ pick a day   Enter open the challenge   Esc back	◀ ▶ ▲ ▼ Tag wählen   Enter Aufgabe öffnen   Esc zurück
+Christmas challenges|One challenge a day until December 25: Octets, a Christmas outfit and a badge to earn.	Weihnachtsaufgaben|Eine Aufgabe pro Tag bis zum 25. Dezember: Octets, ein Weihnachtsoutfit und ein Abzeichen zu gewinnen.
+A new Christmas challenge opens every day until December 25: the ✦ button of the menu.	Bis zum 25. Dezember öffnet sich jeden Tag eine neue Weihnachtsaufgabe: Knopf ✦ im Menü.
+A Christmas challenge passed on its own day earns twice the Octets.	Eine am selben Tag geschaffte Weihnachtsaufgabe bringt doppelt so viele Octets.
+Every 5 Christmas challenges passed, a piece of the Christmas outfit joins your wardrobe.	Alle 5 geschafften Weihnachtsaufgaben kommt ein Teil des Weihnachtsoutfits in deine Garderobe.
+On December 25, a boss waits behind the last box of the calendar.	Am 25. Dezember wartet ein Boss hinter dem letzten Feld des Kalenders.
+After Christmas, the challenges stay in the Exercise bank, Christmas tab.	Nach Weihnachten bleiben die Aufgaben in der Übungsbank, Reiter Weihnachten.
+A memory leak is a gift never opened: it takes up space for nothing.	Ein Speicherleck ist ein nie geöffnetes Geschenk: Es nimmt umsonst Platz weg.
+Santa checks his list twice. Your code deserves two reviews too.	Der Weihnachtsmann prüft seine Liste zweimal. Dein Code verdient auch zwei Durchsichten.
+A malloc with no free is a garland left on all year long.	Ein malloc ohne free ist eine Lichterkette, die das ganze Jahr brennt.

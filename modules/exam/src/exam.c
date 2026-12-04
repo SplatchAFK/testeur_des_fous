@@ -268,17 +268,46 @@ static int	exo_cmp(const void *a, const void *b)
 	return (strcmp(x->name, y->name));
 }
 
+static int	exo_lire(const char *dir, const char *nom, t_xexo *x)
+{
+	FILE	*f;
+	char	path[1200];
+	char	line[700];
+	char	words[32][64];
+	int		n;
+	int		i;
+
+	snprintf(path, sizeof(path), "%s/%s/meta", dir, nom);
+	f = fopen(path, "r");
+	if (!f)
+		return (0);
+	memset(x, 0, sizeof(*x));
+	snprintf(x->name, sizeof(x->name), "%s", nom);
+	while (fgets(line, sizeof(line), f))
+	{
+		line[strcspn(line, "\r\n")] = '\0';
+		if (!strncmp(line, "niveau=", 7))
+			x->level = atoi(line + 7);
+		else if (!strncmp(line, "type=", 5))
+			x->prog = !strcmp(line + 5, "programme");
+		else if (!strncmp(line, "fichiers=", 9))
+			split_words(line + 9, x->files, &x->nfiles, 6, 64);
+		else if (!strncmp(line, "autorise=", 9))
+		{
+			n = 0;
+			split_words(line + 9, words, &n, 32, 64);
+			for (i = 0; i < n && x->nallowed < 32; i++)
+				snprintf(x->allowed[x->nallowed++], 32, "%s", words[i]);
+		}
+	}
+	fclose(f);
+	return (x->level >= 1 && x->level <= XLEVELS && x->nfiles > 0);
+}
+
 static void	bank_load(void)
 {
 	DIR				*d;
 	struct dirent	*e;
-	FILE			*f;
-	char			path[1200];
-	char			line[700];
-	char			words[32][64];
-	t_xexo			*x;
-	int				n;
-	int				i;
 
 	d = opendir(g_bankdir);
 	if (!d)
@@ -287,32 +316,7 @@ static void	bank_load(void)
 	{
 		if (e->d_name[0] == '.')
 			continue ;
-		snprintf(path, sizeof(path), "%s/%s/meta", g_bankdir, e->d_name);
-		f = fopen(path, "r");
-		if (!f)
-			continue ;
-		x = &g_bank[g_nbank];
-		memset(x, 0, sizeof(*x));
-		snprintf(x->name, sizeof(x->name), "%s", e->d_name);
-		while (fgets(line, sizeof(line), f))
-		{
-			line[strcspn(line, "\r\n")] = '\0';
-			if (!strncmp(line, "niveau=", 7))
-				x->level = atoi(line + 7);
-			else if (!strncmp(line, "type=", 5))
-				x->prog = !strcmp(line + 5, "programme");
-			else if (!strncmp(line, "fichiers=", 9))
-				split_words(line + 9, x->files, &x->nfiles, 6, 64);
-			else if (!strncmp(line, "autorise=", 9))
-			{
-				n = 0;
-				split_words(line + 9, words, &n, 32, 64);
-				for (i = 0; i < n; i++)
-					snprintf(x->allowed[x->nallowed++], 32, "%s", words[i]);
-			}
-		}
-		fclose(f);
-		if (x->level >= 1 && x->level <= XLEVELS && x->nfiles > 0)
+		if (exo_lire(g_bankdir, e->d_name, &g_bank[g_nbank]))
 			g_nbank++;
 	}
 	closedir(d);
@@ -2456,6 +2460,7 @@ typedef struct s_bexo
 	char	name[48];
 	int		niv;
 	int		ex;
+	int		jour;
 	char	notion[120];
 }	t_bexo;
 
@@ -2552,8 +2557,12 @@ static void	b_load_ext(const char *src)
 				b->niv = atoi(line + 7);
 			else if (!strncmp(line, "notion=", 7))
 				snprintf(b->notion, sizeof(b->notion), "%s", line + 7);
+			else if (!strncmp(line, "jour=", 5))
+				b->jour = atoi(line + 5);
 		}
 		fclose(f);
+		if (!strcmp(src, "noel") && !tdf_noel_visible(b->jour))
+			continue ;
 		b_notion_langue(src, b);
 		g_nb++;
 	}
@@ -2591,6 +2600,7 @@ static void	b_load(void)
 	}
 	b_load_ext("libft");
 	b_load_ext("printf");
+	b_load_ext("noel");
 	qsort(g_b, g_nb, sizeof(t_bexo), b_cmp);
 	for (i = 0; i < g_nb; i++)
 		if (!strcmp(g_b[i].src, "exam"))
@@ -2603,6 +2613,8 @@ static const char	*b_srcname(const char *src)
 		return ("Exam");
 	if (!strcmp(src, "libft"))
 		return ("Libft");
+	if (!strcmp(src, "noel"))
+		return (L("Noël", "Christmas"));
 	return ("printf");
 }
 
@@ -2840,6 +2852,27 @@ static int	b_ext_grade(const t_bexo *b)
 	return (ok);
 }
 
+static int	b_noel_grade(const t_bexo *b)
+{
+	t_xexo	x;
+	char	src[1300];
+	char	sauve[1000];
+	int		ok;
+
+	b_workdir(b, src, sizeof(src));
+	snprintf(sauve, sizeof(sauve), "%s", g_bankdir);
+	snprintf(g_bankdir, sizeof(g_bankdir), "%s/banque/noel", g_root);
+	ok = exo_lire(g_bankdir, b->name, &x);
+	g_st.trace = 2;
+	g_mem_strict = 1;
+	ok = ok && grade(&x, src, 0) == 0;
+	g_mem_strict = 0;
+	if (!ok)
+		trace_show(&x);
+	snprintf(g_bankdir, sizeof(g_bankdir), "%s", sauve);
+	return (ok);
+}
+
 static void	b_grademe(void)
 {
 	t_bexo	*b;
@@ -2867,6 +2900,8 @@ static void	b_grademe(void)
 		if (!ok)
 			trace_show(&g_bank[b->ex]);
 	}
+	else if (!strcmp(b->src, "noel"))
+		ok = b_noel_grade(b);
 	else
 		ok = b_ext_grade(b);
 	if (ok)
@@ -2876,6 +2911,8 @@ static void	b_grademe(void)
 		b_mark(b);
 		if (first)
 			reward(10 + 5 * b->niv, L("nouvel exercice de la banque", "new bank exercise"));
+		if (first && !strcmp(b->src, "noel") && b->jour == tdf_noel_jour())
+			reward(10 + 5 * b->niv, L("défi de Noël réussi le jour même", "Christmas challenge passed on its own day"));
 		save_write();
 	}
 	else
@@ -3162,7 +3199,7 @@ static int	banque_cli(const char *quoi, const char *src, const char *nom)
 	if (!strcmp(quoi, "liste"))
 	{
 		for (i = 0; i < g_nb; i++)
-			printf("B\t%s\t%s\t%d\t%d\t%s\n", g_b[i].src, g_b[i].name, g_b[i].niv, b_done(&g_b[i]), g_b[i].notion);
+			printf("B\t%s\t%s\t%d\t%d\t%s\t%d\n", g_b[i].src, g_b[i].name, g_b[i].niv, b_done(&g_b[i]), g_b[i].notion, g_b[i].jour);
 		return (0);
 	}
 	for (k = -1, i = 0; i < g_nb && k < 0; i++)
@@ -3210,7 +3247,7 @@ int	main(int ac, char **av)
 	if (abs && strlen(abs) < sizeof(g_root))
 		snprintf(g_root, sizeof(g_root), "%s", abs);
 	free(abs);
-	snprintf(g_bankdir, sizeof(g_bankdir), "%s/banque/exam", g_root);
+	snprintf(g_bankdir, sizeof(g_bankdir), "%s/banque/%s", g_root, getenv("TDF_EXAM_BANQUE") && !strcmp(getenv("TDF_EXAM_BANQUE"), "noel") ? "noel" : "exam");
 	snprintf(g_work, sizeof(g_work), "%s/exam", g_root);
 	snprintf(g_build, sizeof(g_build), "%s/.build", g_work);
 	g_color = isatty(1) && !getenv("NO_COLOR");

@@ -2862,3 +2862,19 @@ save file not found: %s	файл сохранения не найден: %s
 unknown function: ft_%s	неизвестная функция: ft_%s
 unknown option: %s	неизвестный параметр: %s
 %s: write --projet PATH instead	%s: пиши вместо этого --projet ПУТЬ
+Christmas	Рождество
+Christmas challenge passed on its own day	рождественское задание пройдено в тот же день
+Loading the calendar...	Загрузка календаря...
+CHRISTMAS CHALLENGES	РОЖДЕСТВЕНСКИЕ ЗАДАНИЯ
+%d of 25 challenges passed · a new challenge every day until December 25	пройдено %d из 25 заданий · новое задание каждый день до 25 декабря
+This challenge opens on December %d.	Это задание откроется %d декабря.
+◀ ▶ ▲ ▼ pick a day   Enter open the challenge   Esc back	◀ ▶ ▲ ▼ выбрать день   Enter открыть задание   Esc назад
+Christmas challenges|One challenge a day until December 25: Octets, a Christmas outfit and a badge to earn.	Рождественские задания|По заданию в день до 25 декабря: Octets, рождественский наряд и значок в награду.
+A new Christmas challenge opens every day until December 25: the ✦ button of the menu.	Каждый день до 25 декабря открывается новое рождественское задание: кнопка ✦ в меню.
+A Christmas challenge passed on its own day earns twice the Octets.	Рождественское задание, пройденное в свой день, приносит вдвое больше Octets.
+Every 5 Christmas challenges passed, a piece of the Christmas outfit joins your wardrobe.	За каждые 5 пройденных рождественских заданий в гардероб добавляется часть рождественского наряда.
+On December 25, a boss waits behind the last box of the calendar.	25 декабря за последней клеткой календаря тебя ждёт босс.
+After Christmas, the challenges stay in the Exercise bank, Christmas tab.	После Рождества задания остаются в Банке упражнений, вкладка «Рождество».
+A memory leak is a gift never opened: it takes up space for nothing.	Утечка памяти — это неоткрытый подарок: занимает место впустую.
+Santa checks his list twice. Your code deserves two reviews too.	Дед Мороз проверяет свой список дважды. Твой код тоже заслуживает двух проверок.
+A malloc with no free is a garland left on all year long.	malloc без free — гирлянда, которая горит весь год.

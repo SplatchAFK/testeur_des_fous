@@ -2862,3 +2862,19 @@ save file not found: %s	archivo de guardado no encontrado: %s
 unknown function: ft_%s	función desconocida: ft_%s
 unknown option: %s	opción desconocida: %s
 %s: write --projet PATH instead	%s: escribe mejor --projet RUTA
+Christmas	Navidad
+Christmas challenge passed on its own day	reto de Navidad superado el mismo día
+Loading the calendar...	Cargando el calendario...
+CHRISTMAS CHALLENGES	RETOS DE NAVIDAD
+%d of 25 challenges passed · a new challenge every day until December 25	%d de 25 retos superados · un reto nuevo cada día hasta el 25 de diciembre
+This challenge opens on December %d.	Este reto se abre el %d de diciembre.
+◀ ▶ ▲ ▼ pick a day   Enter open the challenge   Esc back	◀ ▶ ▲ ▼ elegir un día   Intro abrir el reto   Esc volver
+Christmas challenges|One challenge a day until December 25: Octets, a Christmas outfit and a badge to earn.	Retos de Navidad|Un reto al día hasta el 25 de diciembre: Octets, un atuendo navideño y una insignia que ganar.
+A new Christmas challenge opens every day until December 25: the ✦ button of the menu.	Cada día hasta el 25 de diciembre se abre un reto de Navidad nuevo: botón ✦ del menú.
+A Christmas challenge passed on its own day earns twice the Octets.	Un reto de Navidad superado el mismo día da el doble de Octets.
+Every 5 Christmas challenges passed, a piece of the Christmas outfit joins your wardrobe.	Cada 5 retos de Navidad superados, una pieza del atuendo navideño llega a tu guardarropa.
+On December 25, a boss waits behind the last box of the calendar.	El 25 de diciembre, un jefe te espera tras la última casilla del calendario.
+After Christmas, the challenges stay in the Exercise bank, Christmas tab.	Después de Navidad, los retos se quedan en el Banco de ejercicios, pestaña Navidad.
+A memory leak is a gift never opened: it takes up space for nothing.	Una fuga de memoria es un regalo nunca abierto: ocupa espacio para nada.
+Santa checks his list twice. Your code deserves two reviews too.	Papá Noel revisa su lista dos veces. Tu código también merece dos revisiones.
+A malloc with no free is a garland left on all year long.	Un malloc sin free es una guirnalda encendida todo el año.

@@ -2420,6 +2420,7 @@ typedef struct s_bx
 	char	nom[48];
 	int		niv;
 	int		fait;
+	int		jour;
 	char	notion[160];
 }	t_bx;
 
@@ -2459,7 +2460,7 @@ static void	banque_charger(void)
 {
 	char	cmd[1400];
 	char	l[600];
-	char	*f[6];
+	char	*f[7];
 	char	*p;
 	FILE	*o;
 	int		i;
@@ -2473,7 +2474,7 @@ static void	banque_charger(void)
 		if (strncmp(l, "B\t", 2))
 			continue ;
 		p = l;
-		for (i = 0; i < 6 && p; i++)
+		for (i = 0; i < 7 && p; i++)
 		{
 			f[i] = p;
 			p = strchr(p, '\t');
@@ -2482,6 +2483,7 @@ static void	banque_charger(void)
 		}
 		if (i < 6)
 			continue ;
+		g_bx[g_nbx].jour = i > 6 ? atoi(f[6]) : 0;
 		snprintf(g_bx[g_nbx].src, sizeof(g_bx[0].src), "%s", f[1]);
 		snprintf(g_bx[g_nbx].nom, sizeof(g_bx[0].nom), "%s", f[2]);
 		g_bx[g_nbx].niv = atoi(f[3]);
@@ -2499,6 +2501,8 @@ static const char	*bsrc(const char *s)
 		return ("Exam");
 	if (!strcmp(s, "libft"))
 		return ("Libft");
+	if (!strcmp(s, "noel"))
+		return (L("Noël", "Christmas"));
 	return ("printf");
 }
 
@@ -2662,10 +2666,11 @@ static void	banque_exo(t_bx *b)
 
 void	tdf_banque(void)
 {
-	static const char	*src[3] = {"exam", "libft", "printf"};
+	static const char	*src[4] = {"exam", "libft", "printf", "noel"};
 	static int			onglet;
 	static int			sel;
 	int					vue[300];
+	int					no;
 	int					nv;
 	int					top;
 	int					ok;
@@ -2681,6 +2686,11 @@ void	tdf_banque(void)
 	center(term_rows() / 2, theme()->accent2, L("Chargement de la banque...", "Loading the bank..."));
 	flush();
 	banque_charger();
+	for (no = 4, i = 0; i < g_nbx; i++)
+		if (!strcmp(g_bx[i].src, "noel"))
+			no = 5;
+	if (onglet >= no)
+		onglet = 0;
 	top = 0;
 	cls();
 	while (1)
@@ -2712,9 +2722,9 @@ void	tdf_banque(void)
 			onglet ? bsrc(src[onglet - 1]) : L("Tout", "All"), nv, ok);
 		center(2, ok == nv && nv ? rgb(140, 230, 170) : theme()->accent, tmp);
 		at(x, 4);
-		for (i = 0; i < 4; i++)
+		for (i = 0; i < no; i++)
 		{
-			badge_at(x + i * 14, 4, rgb(150, 195, 255), i ? bsrc(src[i - 1]) : L("Tout", "All"), i == onglet);
+			badge_at(x + i * 14, 4, i == 4 ? rgb(255, 120, 120) : rgb(150, 195, 255), i ? bsrc(src[i - 1]) : L("Tout", "All"), i == onglet);
 		}
 		for (i = top; i < nv && i < top + h; i++)
 		{
@@ -2760,11 +2770,136 @@ void	tdf_banque(void)
 			sel = (sel + tdf_touche_fleche(k)) % nv;
 		else if (k == 1002 || k == 1003)
 		{
-			onglet = (onglet + (k == 1002 ? 1 : 3)) % 4;
+			onglet = (onglet + (k == 1002 ? 1 : no - 1)) % no;
 			sel = 0;
 			top = 0;
 		}
 		else if ((k == '\r' || k == '\n' || k == ' ') && nv)
 			banque_exo(&g_bx[vue[sel]]);
+	}
+}
+
+static void	noel_case(int x, int y, int w, int j, const t_bx *b, int choisi)
+{
+	char	tmp[200];
+	t_rgb	fond;
+	t_rgb	bord;
+
+	fond = !b ? mix(theme()->bg, rgb(60, 60, 75), 0.5) : b->fait ? mix(theme()->bg, rgb(40, 150, 80), 0.35)
+		: mix(theme()->bg, rgb(190, 40, 50), 0.35);
+	if (choisi)
+		fond = mix(fond, rgb(255, 255, 255), 0.15);
+	bord = choisi ? rgb(255, 215, 0) : !b ? rgb(90, 90, 110) : b->fait ? rgb(120, 220, 150) : rgb(230, 90, 95);
+	fill(x, y, w, 3, fond);
+	box(x - 1, y - 1, w + 2, 5, bord);
+	bgc(fond);
+	snprintf(tmp, sizeof(tmp), "%d", j);
+	at(x + 1, y);
+	fg(j == 25 ? rgb(255, 215, 0) : rgb(255, 255, 255));
+	out(tmp);
+	if (b && b->fait)
+	{
+		at(x + w - 2, y);
+		fg(rgb(140, 230, 170));
+		out("✓");
+	}
+	if (b)
+	{
+		coupe_car(tmp, sizeof(tmp), b->nom, w - 2);
+		text_at(x + (w - ulen(tmp)) / 2, y + 1, rgb(255, 255, 255), tmp);
+	}
+	else
+		text_at(x + (w - 3) / 2, y + 1, rgb(150, 150, 170), "···");
+	bgc(theme()->bg);
+}
+
+void	tdf_noel_calendrier(void)
+{
+	static int	sel = -1;
+	int			idx[26];
+	int			ok;
+	int			jour;
+	int			k;
+	int			i;
+	int			w;
+	int			x;
+	int			y;
+	char		tmp[300];
+
+	bgc(theme()->bg);
+	frame();
+	center(term_rows() / 2, theme()->accent2, L("Chargement du calendrier...", "Loading the calendar..."));
+	flush();
+	banque_charger();
+	jour = tdf_noel_fini() ? 25 : tdf_noel_jour();
+	if (jour > 25)
+		jour = 25;
+	if (sel < 0)
+		sel = jour > 0 ? jour - 1 : 0;
+	cls();
+	while (1)
+	{
+		for (i = 0; i < 26; i++)
+			idx[i] = -1;
+		for (ok = 0, i = 0; i < g_nbx; i++)
+			if (!strcmp(g_bx[i].src, "noel") && g_bx[i].jour >= 1 && g_bx[i].jour <= 25)
+			{
+				idx[g_bx[i].jour] = i;
+				ok += g_bx[i].fait;
+			}
+		w = (term_cols() - 8) / 5 - 2;
+		if (w > 18)
+			w = 18;
+		if (w < 6)
+			w = 6;
+		x = (term_cols() - 5 * (w + 2)) / 2 + 1;
+		bgc(theme()->bg);
+		frame();
+		center(1, rgb(255, 110, 110), L("DÉFIS DE NOËL", "CHRISTMAS CHALLENGES"));
+		snprintf(tmp, sizeof(tmp), L("%d défis réussis sur 25 · un nouveau défi chaque jour jusqu'au 25 décembre",
+				"%d of 25 challenges passed · a new challenge every day until December 25"), ok);
+		center(2, ok == 25 ? rgb(140, 230, 170) : theme()->accent, tmp);
+		for (i = 0; i < 25; i++)
+		{
+			y = 5 + (i / 5) * 5;
+			if (y + 3 >= term_rows() - 2)
+				break ;
+			noel_case(x + (i % 5) * (w + 2), y, w, i + 1, idx[i + 1] >= 0 ? &g_bx[idx[i + 1]] : NULL, i == sel);
+		}
+		y = 5 + 25;
+		if (y < term_rows() - 2)
+		{
+			if (idx[sel + 1] >= 0)
+			{
+				snprintf(tmp, sizeof(tmp), "%s · %s %d · %s", g_bx[idx[sel + 1]].nom, L("niv.", "lvl"), g_bx[idx[sel + 1]].niv,
+					g_bx[idx[sel + 1]].notion);
+				center(y, theme()->text, tmp);
+			}
+			else
+			{
+				snprintf(tmp, sizeof(tmp), L("Ce défi s'ouvre le %d décembre.", "This challenge opens on December %d."), sel + 1);
+				center(y, theme()->dim, tmp);
+			}
+		}
+		foot_line(2, L("◀ ▶ ▲ ▼ choisir un jour   Entrée ouvrir le défi   Échap retour",
+				"◀ ▶ ▲ ▼ pick a day   Enter open the challenge   Esc back"));
+		flush();
+		k = key_dir(key_read(200));
+		if (key_quit(k))
+			return ((void)cls());
+		if (k == 1000)
+			sel = (sel + 20) % 25;
+		else if (k == 1001)
+			sel = (sel + 5) % 25;
+		else if (k == 1002)
+			sel = (sel + 1) % 25;
+		else if (k == 1003)
+			sel = (sel + 24) % 25;
+		else if ((k == '\r' || k == '\n' || k == ' ') && idx[sel + 1] >= 0)
+		{
+			banque_exo(&g_bx[idx[sel + 1]]);
+			banque_charger();
+			cls();
+		}
 	}
 }

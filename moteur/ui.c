@@ -161,8 +161,8 @@ static void	fou_petit(int x, int y)
 		at(x, y + r);
 		for (c = 0; c < g_fou_bloc_w; c++)
 		{
-			h = g_fou_bloc[r][c][0];
-			b = g_fou_bloc[r][c][1];
+			h = tdf_fou_bloc()[r][c][0];
+			b = tdf_fou_bloc()[r][c][1];
 			ch = perso_fou(rgb(h[0], h[1], h[2]));
 			cb = perso_fou(rgb(b[0], b[1], b[2]));
 			bgc(b[3] && h[3] ? lumiere(x + c, y + r, cb.r, cb.g, cb.b) : theme()->bg);
@@ -476,6 +476,8 @@ static void	mu_charger(t_mu *m)
 	mu_ajouter(m, "correction", tdf_nouveau("3.3") ? L("!Mode correction|Pour corriger un autre étudiant : le testeur ne regarde que son dossier, avec des vérifs de rendu et des tests précis. Sans cinématiques ni animations.", "!Grading mode|To grade another student: the tester only looks at their folder, with submission checks and single tests. No cutscenes or animations.") : L("Mode correction|Pour corriger un autre étudiant : le testeur ne regarde que son dossier, avec des vérifs de rendu et des tests précis. Sans cinématiques ni animations.", "Grading mode|To grade another student: the tester only looks at their folder, with submission checks and single tests. No cutscenes or animations."), NULL);
 	mu_ajouter(m, "exam", L("Exam en C|Examen blanc de 3 h, série d'exercices ou entraînement : tout se règle aux flèches", "C exam|3-hour mock exam, exercise series or training: all set with the arrows"), NULL);
 	mu_ajouter(m, "banque", L("Banque d'exercices|Les exercices du testeur au choix : exam, Libft, printf", "Exercise bank|The tester's exercises, your pick: exam, Libft, printf"), NULL);
+	if (tdf_noel())
+		mu_ajouter(m, "noel", L("Défis de Noël|Un défi par jour jusqu'au 25 décembre : des Octets, une tenue de Noël et un badge à gagner.", "Christmas challenges|One challenge a day until December 25: Octets, a Christmas outfit and a badge to earn."), NULL);
 	if (tdf_derniere_existe())
 	{
 		mu_ajouter(m, "revoir", L("Revoir la dernière tentative|Tous les tests de ton dernier passage, avec pourquoi ça passe ou non", "Review the last attempt|Every test of your last run, with why it passes or not"), NULL);
@@ -805,6 +807,57 @@ static int	bulle_couper(const char *s, int w, char l[][200], int max)
 	return (*s ? -1 : n);
 }
 
+static const char	*astuce_noel(int i)
+{
+	if (i == 0)
+		return (L("Un nouveau défi de Noël s'ouvre chaque jour jusqu'au 25 décembre : bouton ✦ du menu.",
+				"A new Christmas challenge opens every day until December 25: the ✦ button of the menu."));
+	if (i == 1)
+		return (L("Un défi de Noël réussi le jour même rapporte deux fois plus d'Octets.",
+				"A Christmas challenge passed on its own day earns twice the Octets."));
+	if (i == 2)
+		return (L("Tous les 5 défis de Noël réussis, une pièce de la tenue de Noël rejoint ta garde-robe.",
+				"Every 5 Christmas challenges passed, a piece of the Christmas outfit joins your wardrobe."));
+	if (i == 3)
+		return (L("Le 25 décembre, un boss t'attend derrière la dernière case du calendrier.",
+				"On December 25, a boss waits behind the last box of the calendar."));
+	if (i == 4)
+		return (L("Après Noël, les défis restent dans la Banque d'exercices, onglet Noël.",
+				"After Christmas, the challenges stay in the Exercise bank, Christmas tab."));
+	if (i == 5)
+		return (L("Une fuite mémoire, c'est un cadeau jamais ouvert : il prend de la place pour rien.",
+				"A memory leak is a gift never opened: it takes up space for nothing."));
+	if (i == 6)
+		return (L("Le Père Noël vérifie sa liste deux fois. Ton code mérite aussi deux relectures.",
+				"Santa checks his list twice. Your code deserves two reviews too."));
+	return (L("Un malloc sans free, c'est une guirlande qui reste allumée toute l'année.",
+			"A malloc with no free is a garland left on all year long."));
+}
+
+static void	neige(int cols, int rows, long anim)
+{
+	unsigned int	h;
+	int				n;
+	int				i;
+	int				x;
+	int				y;
+
+	if (!tdf_noel() || anim_off() || tdf_correction(NULL, 0) || rows < 4)
+		return ;
+	n = cols * rows / 45;
+	for (i = 0; i < n; i++)
+	{
+		h = (unsigned int)(i + 1) * 2654435761u;
+		x = (int)((h >> 7) % (unsigned int)cols) + (int)(1.5 * sin(anim / 1100.0 + i));
+		y = (int)(((h >> 3) % 997 + anim / (170 + (h % 5) * 70)) % (rows - 1));
+		if (x < 0 || x >= cols)
+			continue ;
+		at(x, y);
+		fg(mix(theme()->bg, rgb(235, 242, 255), 0.30 + 0.12 * (h % 4)));
+		out(h % 3 ? "·" : "*");
+	}
+}
+
 static void	bulle_choisir(t_zone *z, int nz, long anim)
 {
 	t_zone	*q;
@@ -826,11 +879,13 @@ static void	bulle_choisir(t_zone *z, int nz, long anim)
 		i = rand() % 100 < 35 ? NB_ASTUCES + (rand() % 12 == 0 ? rand() % NB_BLAGUES
 				: NB_BLAGUES + rand() % (NB_ROSES - NB_BLAGUES)) : rand() % NB_ASTUCES;
 	while (i == g_bulle.prec);
+	if (tdf_noel() && rand() % 100 < 35)
+		i = 1000 + rand() % 8;
 	g_bulle.w = q->w < 34 ? q->w : 34;
 	g_bulle.n = 0;
-	if (i < NB_ASTUCES)
+	if (i < NB_ASTUCES || i >= 1000)
 		snprintf(g_bulle.l[g_bulle.n++], 200, "%s", L("Le savais-tu ?", "Did you know?"));
-	k = bulle_couper(astuce(i), g_bulle.w, g_bulle.l + g_bulle.n, 9 - g_bulle.n);
+	k = bulle_couper(i >= 1000 ? astuce_noel(i - 1000) : astuce(i), g_bulle.w, g_bulle.l + g_bulle.n, 9 - g_bulle.n);
 	if (k < 0 || q->y1 - q->y0 < g_bulle.n + k)
 	{
 		g_bulle.suite = anim + 500;
@@ -884,7 +939,10 @@ static void	bulle(t_zone *z, int nz, long anim)
 		box(g_bulle.x - 1, g_bulle.y - 1, g_bulle.w + 2, g_bulle.n + 2, c);
 	for (i = 0; i < g_bulle.n; i++)
 	{
-		base = g_bulle.cur >= NB_ASTUCES ? rgb(255, 140, 220) : (i == 0 ? rgb(255, 190, 70) : rgb(255, 255, 85));
+		if (g_bulle.cur >= 1000)
+			base = i == 0 ? rgb(255, 120, 120) : rgb(175, 245, 190);
+		else
+			base = g_bulle.cur >= NB_ASTUCES ? rgb(255, 140, 220) : (i == 0 ? rgb(255, 190, 70) : rgb(255, 255, 85));
 		if (dt < 350)
 			c = mix(theme()->bg, base, dt / 350.0);
 		else if (dt > 14000)
@@ -960,6 +1018,7 @@ static int	mu_ecran(t_mu *m, int *sel)
 		rows = term_rows();
 		bgc(theme()->bg);
 		frame();
+		neige(cols, rows, anim);
 		tw = entete_police_largeur("TESTEUR");
 		if (entete_police_largeur("DES FOUS") > tw)
 			tw = entete_police_largeur("DES FOUS");
@@ -1013,6 +1072,11 @@ static int	mu_ecran(t_mu *m, int *sel)
 				bgc(mix(theme()->bg, rgb(70, 200, 255), i == *sel ? 0.45 : 0.20));
 				fg(i == *sel ? rgb(255, 255, 255) : rgb(150, 225, 255));
 			}
+			else if (!strcmp(m->act[i], "noel"))
+			{
+				bgc(mix(theme()->bg, rgb(200, 40, 50), i == *sel ? 0.50 : 0.25));
+				fg(i == *sel ? rgb(255, 255, 255) : rgb(255, 190, 190));
+			}
 			else if (i == *sel)
 			{
 				bgc(mix(theme()->bg, theme()->accent, 0.22));
@@ -1020,7 +1084,7 @@ static int	mu_ecran(t_mu *m, int *sel)
 			}
 			else
 				fg(i == 0 ? theme()->accent : theme()->text);
-			outf(" %s %-*s", i == *sel ? tdf_curseur() : !strcmp(m->act[i], "correction") ? "◆" : " ", iw - 4, lab);
+			outf(" %s %-*s", i == *sel ? tdf_curseur() : !strcmp(m->act[i], "correction") ? "◆" : !strcmp(m->act[i], "noel") ? "✦" : " ", iw - 4, lab);
 			bgc(theme()->bg);
 			if (m->items[i][0] == '!')
 			{
@@ -1131,7 +1195,9 @@ int	tdf_menu_principal(void (*profile)(void), void (*boss)(void), void (*credits
 			tdf_sortie(a, NULL);
 			return (46);
 		}
-		if (!strcmp(a, "banque"))
+		if (!strcmp(a, "noel"))
+			tdf_noel_calendrier();
+		else if (!strcmp(a, "banque"))
 			tdf_banque();
 		else if (!strcmp(a, "chevalier"))
 			tdf_menu_chevalier(profile);
