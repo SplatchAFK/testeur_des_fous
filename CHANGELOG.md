@@ -2,6 +2,11 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.7.2 · 2026-12-04
+
+- Mise à jour : une fois par jour, le testeur lit la dernière version dans le fichier `version.txt` de la dernière release GitHub (les autres vérifications de la journée passent toujours par les tags et `moteur/version.h`). GitHub compte les téléchargements de ce fichier : c'est le nombre de testeurs lancés par jour. Rien d'autre n'est envoyé.
+- Chaque nouvelle version pousse automatiquement sa release (tag `vX.Y.Z`, `version.txt`, notes tirées de ce fichier) grâce à `.github/workflows/release.yml`.
+
 ## 3.7.1 · 2026-12-04
 
 - Menu principal : la description de l'entrée choisie prend toute la place libre sous la liste (jusqu'à 6 lignes). En 80x24 et 100x30, elle n'est plus coupée au milieu d'une phrase.

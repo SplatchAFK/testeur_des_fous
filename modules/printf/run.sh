@@ -177,10 +177,20 @@ ver_gt() {
 	[ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)" = "$1" ]
 }
 update_remote() {
-	local v="" w="" t="" raw="https://raw.githubusercontent.com/$UPD_REPO/HEAD/$UPD_VH"
+	local v="" w="" t="" r="" jour f raw="https://raw.githubusercontent.com/$UPD_REPO/HEAD/$UPD_VH"
+	local rel="https://github.com/$UPD_REPO/releases/latest/download/version.txt"
 	command -v timeout >/dev/null 2>&1 && t="timeout 2"
 	[ -z "$t" ] && command -v gtimeout >/dev/null 2>&1 && t="gtimeout 2"
-	if [ -n "$t" ] && git -C "$UPD_DIR" remote get-url origin >/dev/null 2>&1; then
+	jour=$(date -u +%Y-%m-%d)
+	f="$HOME/.testeur_des_fous/maj_jour.txt"
+	if [ "$(cat "$f" 2>/dev/null)" != "$jour" ]; then
+		if command -v curl >/dev/null 2>&1; then r=$(curl -fsSL --max-time 2 "$rel" 2>/dev/null)
+		elif command -v wget >/dev/null 2>&1; then r=$(wget -q -T 2 -O - "$rel" 2>/dev/null); fi
+		r=$(printf '%s\n' "$r" | sed -n '1s/^v\{0,1\}\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)[[:space:]]*$/\1/p')
+		[ -n "$r" ] && printf '%s\n' "$jour" > "$f"
+		v="$r"
+	fi
+	if [ -z "$v" ] && [ -n "$t" ] && git -C "$UPD_DIR" remote get-url origin >/dev/null 2>&1; then
 		v=$(GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes -oConnectTimeout=2' \
 			$t git -C "$UPD_DIR" ls-remote --tags origin 2>/dev/null </dev/null \
 			| sed -n 's#.*refs/tags/v\{0,1\}\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$#\1#p' \
