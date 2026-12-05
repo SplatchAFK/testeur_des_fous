@@ -108,7 +108,7 @@ tdf_parasites() {
 		[ -n "$f" ] || continue
 		b="$(basename "$f")"
 		dir="$(dirname "$f")"
-		n="$(echo "$f" | tr -cd '/' | wc -c)"
+		n="$(echo "$f" | tr -cd '/' | wc -c | tr -d ' ')"
 		if [ "$b" = README.md ] && [ "$f" != README.md ]; then
 			printf '%s\t%s\n' "$f" "$(tt "README en trop : le seul attendu est à la racine, la norminette de la moulinette le refuse" "extra README: the only one expected is at the root, the moulinette's norminette rejects it")"
 			continue
