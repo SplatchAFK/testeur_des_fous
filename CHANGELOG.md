@@ -9,6 +9,7 @@ Le numéro de version est dans `moteur/version.h`.
 - En mode correction, seuls le module et « correction » sont comptés, jamais les résultats du corrigé.
 - `TDF_SANS_PARTAGE=1` ou `TDF_NO_UPDATE=1` coupent tout envoi.
 - La release automatique ajoute un fichier par fait de `moteur/compteurs.txt` et un par version depuis la 3.8.0.
+- macOS : le Makefile n'est plus signalé en trop à tort (`wc -c` y ajoute des espaces devant le nombre).
 
 ## 3.7.2 · 2026-12-04
 
