@@ -24,13 +24,12 @@ jobs:
         run: |
           v=$(sed -n 's/^# *define TDF_VERSION "\([0-9.]*\)".*/\1/p' moteur/version.h | head -1)
           [ -n "$v" ] || { echo "version introuvable"; exit 1; }
-          if gh release view "v$v" >/dev/null 2>&1; then
-            echo "v$v existe déjà"
-            exit 0
+          if ! gh release view "v$v" >/dev/null 2>&1; then
+            printf '%s\n' "$v" > version.txt
+            awk -v t="## $v " 'index($0, t) == 1 {on = 1; next} /^## / && on {exit} on' CHANGELOG.md > notes.md
+            [ -s notes.md ] || echo "Voir CHANGELOG.md" > notes.md
+            gh release create "v$v" version.txt --title "$v" --notes-file notes.md --target "$GITHUB_SHA" --latest
           fi
-          printf '%s\n' "$v" > version.txt
-          awk -v t="## $v " 'index($0, t) == 1 {on = 1; next} /^## / && on {exit} on' CHANGELOG.md > notes.md
-          [ -s notes.md ] || echo "Voir CHANGELOG.md" > notes.md
           mkdir -p compteurs
           while read -r c; do
             [ -n "$c" ] && printf '1\n' > "compteurs/c_$c.txt"
@@ -38,4 +37,17 @@ jobs:
           for x in $(sed -n 's/^## \([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\) .*/\1/p' CHANGELOG.md); do
             [ "$(printf '%s\n3.8.0\n' "$x" | sort -V | head -1)" = 3.8.0 ] && printf '1\n' > "compteurs/c_v_$(printf '%s' "$x" | tr . _).txt"
           done
-          gh release create "v$v" version.txt compteurs/*.txt --title "$v" --notes-file notes.md --target "$GITHUB_SHA" --latest
+          deja=$(gh release view "v$v" --json assets --jq '.assets[].name')
+          for f in compteurs/*.txt; do
+            n=$(basename "$f")
+            printf '%s\n' "$deja" | grep -qx "$n" && continue
+            ok=0
+            for essai in 1 2 3 4 5 6; do
+              if gh release upload "v$v" "$f"; then ok=1; break; fi
+              echo "GitHub refuse $n (essai $essai), nouvel essai dans 60 s"
+              sleep 60
+            done
+            [ "$ok" = 1 ] || exit 1
+            sleep 2
+          done
+          echo "v$v : $(gh release view "v$v" --json assets --jq '.assets | length') fichiers"

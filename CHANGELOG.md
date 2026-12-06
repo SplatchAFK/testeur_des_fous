@@ -8,7 +8,7 @@ Le numéro de version est dans `moteur/version.h`.
 - Avec Oui, le testeur télécharge en tâche de fond de petits fichiers `c_<fait>.txt` de la dernière release, chacun une fois par jour au plus : module lancé, mode (banque, examen blanc, correction, debug, valgrind, audit, lore), langue, système, shell, compilateur, réglages, tranche de réussite, fonctions Libft, conversions ft_printf et sujets d'exam ratés, type d'erreur, durée, version, nouvel ordinateur ou retour. GitHub compte ces téléchargements : Splatch ne voit que des totaux. La liste complète est dans `moteur/compteurs.txt` ; rien d'autre ne peut partir (ni login, ni code, ni chemin, ni nom de test libre).
 - En mode correction, seuls le module et « correction » sont comptés, jamais les résultats du corrigé.
 - `TDF_SANS_PARTAGE=1` ou `TDF_NO_UPDATE=1` coupent tout envoi.
-- La release automatique ajoute un fichier par fait de `moteur/compteurs.txt` et un par version depuis la 3.8.0.
+- La release automatique ajoute un fichier par fait de `moteur/compteurs.txt` et un par version depuis la 3.8.0. Elle crée d'abord la release avec `version.txt`, puis envoie les compteurs un par un avec une pause (GitHub refuse 189 fichiers d'un coup), réessaie en cas de refus et complète une release incomplète si on la relance.
 - macOS : le Makefile n'est plus signalé en trop à tort (`wc -c` y ajoute des espaces devant le nombre).
 
 ## 3.7.2 · 2026-12-04
