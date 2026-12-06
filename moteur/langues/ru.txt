@@ -2907,3 +2907,9 @@ The series and the difficulty are now set in the menu: C exam › Mode.	Сери
 test the get_next_line in this folder	проверить get_next_line в этой папке
 only these BUFFER_SIZE values	только эти значения BUFFER_SIZE
 every detail	все подробности
+Want to help Splatch improve the tester? If you say yes, the tester counts general facts on GitHub, each at most once a day: module started, language, system, success range, failed functions and exam subjects, version. Never your login, your code, your paths or your files: Splatch only sees totals. GitHub sees your IP address, as for the update check. You can change your mind in Settings.	Хочешь помочь Splatch улучшить тестер? Если ответишь да, тестер считает на GitHub общие факты, каждый не чаще раза в день: запущенный модуль, язык, система, диапазон успеха, проваленные функции и задания экзамена, версия. Никогда твой логин, твой код, твои пути или твои файлы: Splatch видит только итоги. GitHub видит твой IP-адрес, как при проверке обновлений. Ты можешь передумать в Настройках.
+Yes, share|	Да, делиться|
+No thanks|	Нет, спасибо|
+ANONYMOUS STATS	АНОНИМНАЯ СТАТИСТИКА
+Anonymous stats	Анонимная статистика
+Help Splatch with anonymous totals, at most once a day. Enter to see what is counted and change.	Помоги Splatch анонимными итогами, не чаще раза в день. Enter, чтобы увидеть, что считается, и изменить.

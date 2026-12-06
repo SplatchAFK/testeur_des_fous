@@ -90,6 +90,7 @@ norminette_installer() {
 . "$TDF_RACINE/moteur/debug.sh"
 . "$TDF_RACINE/moteur/cli.sh"
 . "$TDF_RACINE/moteur/preuves.sh"
+. "$TDF_RACINE/moteur/partage.sh"
 ARGS_ORIG=("$@")
 
 usage() {
@@ -552,8 +553,8 @@ choisir_au_menu() {
 		libft|printf|gnl) MODULE="$a"; PROJET="$p" ;;
 		revoir) revoir_derniere; return 1 ;;
 		tout) tout_voir; return 1 ;;
-		lore_printf) TDF_ECRAN=lore TDF_PROJET="" bash "$TDF_RACINE/modules/printf/run.sh" --menu; return 1 ;;
-		lore_gnl|lore_exam|lore_fin) lore_scene "$a"; return 1 ;;
+		lore_printf) tdf_partage_avant; tdf_compter mode_lore; TDF_ECRAN=lore TDF_PROJET="" bash "$TDF_RACINE/modules/printf/run.sh" --menu; return 1 ;;
+		lore_gnl|lore_exam|lore_fin) tdf_partage_avant; tdf_compter mode_lore; lore_scene "$a"; return 1 ;;
 		exam) MODULE=exam; PROJET="" ;;
 		banque)
 			voir_banque && return 1
@@ -1064,6 +1065,7 @@ export TDF_LIBFT="${LIBFTS[0]:-}"
 [ -n "$TDF_LIBFT" ] || unset TDF_LIBFT
 
 debug_ouvrir ${ARGS_ORIG[@]+"${ARGS_ORIG[@]}"}
+tdf_partage_lancement
 TDF_JOURNAL_MOD="lanceur"
 tdf_journal "projets trouvés : libft ${#LIBFTS[@]}, ft_printf ${#PRINTFS[@]}, gnl ${#GNLS[@]} · module $MODULE · projet ${PROJET:-aucun}"
 trap 'tdf_journal "interrompu (Ctrl+C)"; debug_fermer "interrompu"; [ -n "${POUSSE_TMP:-}" ] && rm -rf "$POUSSE_TMP"; exit 130' INT
@@ -1089,6 +1091,8 @@ while :; do
 	mkdir -p "$DOSSIER" && : > "$DOSSIER/.module_lance"
 	export TDF_PROJET="$PROJET"
 	tdf_journal "lancement du module $MODULE ${SUITE[*]:-}"
+	partage_debut="$(date +%s)"
+	tdf_partage_avant
 	tdf_chrono_debut mod "module $MODULE"
 	if [ "$MENU_UNIQUE" = 1 ] && rapport_texte; then
 		mkdir -p "$DOSSIER/derniere"
@@ -1108,6 +1112,9 @@ while :; do
 	fi
 	tdf_chrono_fin mod "module $MODULE" "code $code"
 	[ "$code" = 47 ] && exec env TDF_NO_UPDATE=1 bash "$TDF_RACINE/run.sh" ${ARGS_ORIG[@]+"${ARGS_ORIG[@]}"}
+	if [ "$code" != 130 ]; then
+		if [ -n "${CORR_TITRE:-}" ] || [ -f "$DOSSIER/correction.txt" ]; then tdf_partage_apres "$MODULE" "$partage_debut" 1; else tdf_partage_apres "$MODULE" "$partage_debut" 0; fi
+	fi
 	[ "$MENU_UNIQUE" = 1 ] && [ "$code" != 130 ] && noter_historique "$MODULE" "${PROJET_VRAI:-$PROJET}"
 	if [ "$code" != 130 ] && [ -z "${TDF_SANS_STATS:-}" ] && [ -z "${CORR_TITRE:-}" ] && [ ! -f "$DOSSIER/correction.txt" ] && [ -n "${PROJET:-}" ]; then
 		tdf_preuve_noter "$MODULE" "$PROJET" "${PROJET_VRAI:-$PROJET}" "$DOSSIER"

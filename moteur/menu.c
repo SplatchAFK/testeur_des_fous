@@ -1915,6 +1915,67 @@ static void	bulles_basculer(void)
 	fclose(f);
 }
 
+static void	partage_ecrire(int v)
+{
+	char	p[700];
+	FILE	*f;
+
+	snprintf(p, sizeof(p), "%s/partage.txt", g_savedir);
+	f = fopen(p, "w");
+	if (!f)
+		return ;
+	fprintf(f, "%d\n", v ? 1 : 0);
+	fclose(f);
+}
+
+int	tdf_partage(void)
+{
+	char	p[700];
+	FILE	*f;
+	int		c;
+
+	snprintf(p, sizeof(p), "%s/partage.txt", g_savedir);
+	f = fopen(p, "r");
+	if (!f)
+		return (-1);
+	c = fgetc(f);
+	fclose(f);
+	return (c == '1');
+}
+
+static const char	*partage_texte(void)
+{
+	return (L("Tu veux aider Splatch à améliorer le testeur ? Si tu dis oui, le testeur compte sur GitHub des faits généraux, chacun une fois par jour au plus : module lancé, langue, système, tranche de réussite, fonctions et sujets d'exam ratés, version. Jamais ton login, ton code, tes chemins ni tes fichiers : Splatch ne voit que des totaux. GitHub voit ton adresse IP, comme pour la vérification de mise à jour. Tu peux changer d'avis dans Paramètres.",
+			"Want to help Splatch improve the tester? If you say yes, the tester counts general facts on GitHub, each at most once a day: module started, language, system, success range, failed functions and exam subjects, version. Never your login, your code, your paths or your files: Splatch only sees totals. GitHub sees your IP address, as for the update check. You can change your mind in Settings."));
+}
+
+void	tdf_partage_question(void)
+{
+	const char	*items[2];
+	int			sel;
+	int			r;
+
+	items[0] = L("Oui, partager|", "Yes, share|");
+	items[1] = L("Non merci|", "No thanks|");
+	sel = 0;
+	r = page(L("STATS ANONYMES", "ANONYMOUS STATS"), partage_texte(), items, 2, &sel);
+	partage_ecrire(r == 0);
+}
+
+static void	partage_basculer(void)
+{
+	const char	*items[2];
+	int			sel;
+	int			r;
+
+	items[0] = L("Oui, partager|", "Yes, share|");
+	items[1] = L("Non merci|", "No thanks|");
+	sel = tdf_partage() == 1 ? 0 : 1;
+	r = page(L("STATS ANONYMES", "ANONYMOUS STATS"), partage_texte(), items, 2, &sel);
+	if (r >= 0)
+		partage_ecrire(r == 0);
+}
+
 int	tdf_correction_accueil(void)
 {
 	char		ch[600];
@@ -2303,10 +2364,11 @@ void	tdf_rapport(const char *path, const char *titre)
 void	tdf_menu_params(void (*credits)(void))
 {
 	static int	sel;
-	const char	*items[14];
-	int			act[14];
+	const char	*items[15];
+	int			act[15];
 	char		bl[200];
 	char		cl[300];
+	char		pl[300];
 	int			n;
 	int			i;
 
@@ -2351,6 +2413,12 @@ void	tdf_menu_params(void (*credits)(void))
 				"Blue for OK and orange for WRONG instead of green and red (colour blindness). Enter to change."));
 		act[n] = 12;
 		items[n++] = cl;
+		snprintf(pl, sizeof(pl), "%s%s : %s|%s", tdf_nouveau("3.8") ? "!" : "", L("Stats anonymes", "Anonymous stats"),
+			tdf_partage() == 1 ? L("oui", "yes") : L("non", "no"),
+			L("Aider Splatch avec des totaux anonymes, une fois par jour au plus. Entrée pour voir ce qui est compté et changer.",
+				"Help Splatch with anonymous totals, at most once a day. Enter to see what is counted and change."));
+		act[n] = 13;
+		items[n++] = pl;
 		if (tdf_derniere_existe())
 		{
 			act[n] = 11;
@@ -2408,6 +2476,8 @@ void	tdf_menu_params(void (*credits)(void))
 		}
 		else if (act[i] == 12)
 			couleurs_basculer();
+		else if (act[i] == 13)
+			partage_basculer();
 	}
 }
 

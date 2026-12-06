@@ -2,6 +2,14 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.8.0 · 2026-12-06
+
+- Stats anonymes : au premier lancement, une question une seule fois, « Partager des stats anonymes ? » (Oui choisi d'avance, Échap pour refuser). Le choix se change dans Paramètres › Stats anonymes (badge NEW). Sans réponse ou avec Non, rien de nouveau n'est envoyé.
+- Avec Oui, le testeur télécharge en tâche de fond de petits fichiers `c_<fait>.txt` de la dernière release, chacun une fois par jour au plus : module lancé, mode (banque, examen blanc, correction, debug, valgrind, audit, lore), langue, système, shell, compilateur, réglages, tranche de réussite, fonctions Libft, conversions ft_printf et sujets d'exam ratés, type d'erreur, durée, version, nouvel ordinateur ou retour. GitHub compte ces téléchargements : Splatch ne voit que des totaux. La liste complète est dans `moteur/compteurs.txt` ; rien d'autre ne peut partir (ni login, ni code, ni chemin, ni nom de test libre).
+- En mode correction, seuls le module et « correction » sont comptés, jamais les résultats du corrigé.
+- `TDF_SANS_PARTAGE=1` ou `TDF_NO_UPDATE=1` coupent tout envoi.
+- La release automatique ajoute un fichier par fait de `moteur/compteurs.txt` et un par version depuis la 3.8.0.
+
 ## 3.7.2 · 2026-12-04
 
 - Mise à jour : une fois par jour, le testeur lit la dernière version dans le fichier `version.txt` de la dernière release GitHub (les autres vérifications de la journée passent toujours par les tags et `moteur/version.h`). GitHub compte les téléchargements de ce fichier : c'est le nombre de testeurs lancés par jour. Rien d'autre n'est envoyé.
