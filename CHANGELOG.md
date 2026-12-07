@@ -2,6 +2,13 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.8.3 · 2026-12-07
+
+- Stats anonymes : la première session après une mise à jour automatique ne coupe plus le partage. Avant, le testeur se relançait avec `TDF_NO_UPDATE=1`, ce qui coupait aussi les envois de ceux qui avaient dit Oui. Il se relance maintenant avec `TDF_MAJ_FAITE=1` en plus, et le partage reste actif. `TDF_NO_UPDATE=1` seul coupe toujours tout envoi.
+- Effet à partir des mises à jour qui partent de la 3.8.3 : la relance vers la 3.8.3 elle-même suit encore l'ancien code.
+- Les lancements de Splatch ne sont plus comptés : pour le login `romasant`, ou si le fichier `~/.testeur_des_fous/pas_compte` ou `C:\Users\<nom>\.testeur_pas_compte` existe, le testeur ne télécharge ni `version.txt` ni aucun compteur. La mise à jour se vérifie quand même, par les tags et `version.h`.
+- La release automatique ajoute `c_temoin.txt`, un fichier que le testeur ne télécharge jamais : ses téléchargements viennent de robots ou de visiteurs et sont retirés des chiffres dans Stat des fous.
+
 ## 3.8.2 · 2026-12-07
 
 - Retour au testeur de la 3.8.0, sans aucun changement de fonctionnement. La release 3.8.1 (un essai retiré le jour même) restait la « dernière version » sur GitHub alors que le code était revenu en 3.8.0 : à chaque lancement, le testeur annonçait une mise à jour vers la 3.8.1, faisait un `git pull` qui ne changeait rien, puis recommençait la fois suivante. La 3.8.2 devient la dernière version et arrête cette boucle.

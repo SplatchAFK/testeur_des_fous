@@ -176,6 +176,14 @@ build_jeu() {
 ver_gt() {
 	[ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)" = "$1" ]
 }
+upd_pas_compte() {
+	local p
+	[ "$(id -un 2>/dev/null)" = romasant ] || [ "${USER:-}" = romasant ] || [ "${LOGNAME:-}" = romasant ] && return 0
+	for p in "$HOME/.testeur_des_fous/pas_compte" /mnt/c/Users/*/.testeur_pas_compte /c/Users/*/.testeur_pas_compte; do
+		[ -e "$p" ] && return 0
+	done
+	return 1
+}
 update_remote() {
 	local v="" w="" t="" r="" jour f raw="https://raw.githubusercontent.com/$UPD_REPO/HEAD/$UPD_VH"
 	local rel="https://github.com/$UPD_REPO/releases/latest/download/version.txt"
@@ -183,7 +191,7 @@ update_remote() {
 	[ -z "$t" ] && command -v gtimeout >/dev/null 2>&1 && t="gtimeout 2"
 	jour=$(date -u +%Y-%m-%d)
 	f="$HOME/.testeur_des_fous/maj_jour.txt"
-	if [ "$(cat "$f" 2>/dev/null)" != "$jour" ]; then
+	if [ "$(cat "$f" 2>/dev/null)" != "$jour" ] && ! upd_pas_compte; then
 		if command -v curl >/dev/null 2>&1; then r=$(curl -fsSL --max-time 2 "$rel" 2>/dev/null)
 		elif command -v wget >/dev/null 2>&1; then r=$(wget -q -T 2 -O - "$rel" 2>/dev/null); fi
 		r=$(printf '%s\n' "$r" | sed -n '1s/^v\{0,1\}\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)[[:space:]]*$/\1/p')
@@ -257,7 +265,7 @@ update_check() {
 	printf "$(tt "  %s   mise à jour réussie : v%s. Relance du testeur...%s\n" "  %s   update done: v%s. Restarting the tester...%s\n")" "$V" "$remote" "$Z"
 	sleep 1
 	[ -n "${TDF_RACINE:-}" ] && exit 47
-	TDF_NO_UPDATE=1 exec bash "$UPD_DIR/run.sh" printf ${UPD_ARGS[@]+"${UPD_ARGS[@]}"}
+	TDF_NO_UPDATE=1 TDF_MAJ_FAITE=1 exec bash "$UPD_DIR/run.sh" printf ${UPD_ARGS[@]+"${UPD_ARGS[@]}"}
 }
 UPD_DIR="$(cd "$TDF_DIR/../.." && pwd)"; UPD_GAME="testeur"; UPD_NAME="printf"
 UPD_VER="$(sed -n 's/^# *define TDF_VERSION "\(.*\)"/\1/p' "$MOT/version.h" 2>/dev/null | head -1)"

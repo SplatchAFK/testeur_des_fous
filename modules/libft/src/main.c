@@ -250,7 +250,7 @@ int	main(int ac, char **av)
 	else if (g_accueil == 2)
 		tdf_nouveautes();
 	if (!relance && unique && !results && !(ecran && ecran[0]) && tdf_partage() < 0
-		&& !getenv("TDF_SANS_PARTAGE") && (!getenv("TDF_NO_UPDATE") || getenv("TDF_PARTAGE_URL")))
+		&& !getenv("TDF_SANS_PARTAGE") && (!getenv("TDF_NO_UPDATE") || getenv("TDF_PARTAGE_URL") || getenv("TDF_MAJ_FAITE")))
 		tdf_partage_question();
 	if (results && !relance && first && !unique)
 		story_libft_intro();

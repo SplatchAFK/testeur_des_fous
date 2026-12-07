@@ -523,7 +523,7 @@ choisir_au_menu() {
 	rm -f "$DOSSIER/menu_choix"
 	TDF_PROJETS="$projets" TDF_DEPART="$DEPART" TDF_PROJET="" bash "$TDF_RACINE/modules/libft/run.sh" --menu
 	code=$?
-	[ "$code" = 47 ] && exec env TDF_NO_UPDATE=1 bash "$TDF_RACINE/run.sh" ${ARGS_ORIG[@]+"${ARGS_ORIG[@]}"}
+	[ "$code" = 47 ] && exec env TDF_NO_UPDATE=1 TDF_MAJ_FAITE=1 bash "$TDF_RACINE/run.sh" ${ARGS_ORIG[@]+"${ARGS_ORIG[@]}"}
 	unset TDF_CORR_ACCUEIL
 	export TDF_NO_UPDATE=1
 	tdf_langue_lire
@@ -1111,7 +1111,7 @@ while :; do
 		code=$?
 	fi
 	tdf_chrono_fin mod "module $MODULE" "code $code"
-	[ "$code" = 47 ] && exec env TDF_NO_UPDATE=1 bash "$TDF_RACINE/run.sh" ${ARGS_ORIG[@]+"${ARGS_ORIG[@]}"}
+	[ "$code" = 47 ] && exec env TDF_NO_UPDATE=1 TDF_MAJ_FAITE=1 bash "$TDF_RACINE/run.sh" ${ARGS_ORIG[@]+"${ARGS_ORIG[@]}"}
 	if [ "$code" != 130 ]; then
 		if [ -n "${CORR_TITRE:-}" ] || [ -f "$DOSSIER/correction.txt" ]; then tdf_partage_apres "$MODULE" "$partage_debut" 1; else tdf_partage_apres "$MODULE" "$partage_debut" 0; fi
 	fi

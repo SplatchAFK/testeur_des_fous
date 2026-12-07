@@ -1,6 +1,15 @@
 TDF_PARTAGE_COUPE=""
+tdf_pas_compte() {
+	local p
+	[ "$(id -un 2>/dev/null)" = romasant ] || [ "${USER:-}" = romasant ] || [ "${LOGNAME:-}" = romasant ] && return 0
+	for p in "$HOME/.testeur_des_fous/pas_compte" /mnt/c/Users/*/.testeur_pas_compte /c/Users/*/.testeur_pas_compte; do
+		[ -e "$p" ] && return 0
+	done
+	return 1
+}
+tdf_pas_compte && export TDF_SANS_PARTAGE=1
 if [ -z "${TDF_PARTAGE_URL:-}" ]; then
-	[ -n "${TDF_NO_UPDATE:-}" ] && TDF_PARTAGE_COUPE=1
+	[ -n "${TDF_NO_UPDATE:-}" ] && [ -z "${TDF_MAJ_FAITE:-}" ] && TDF_PARTAGE_COUPE=1
 	TDF_PARTAGE_URL="https://github.com/SplatchAFK/testeur_des_fous/releases/latest/download"
 fi
 
