@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+. "$(cd "$(dirname "$0")" && pwd)/../../moteur/ban.sh" || exit 1
 set -u
 
 TDF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

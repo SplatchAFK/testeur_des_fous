@@ -1,4 +1,5 @@
 #!/bin/bash
+. "$(cd "$(dirname "$0")" && pwd)/../../moteur/ban.sh" || exit 1
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 export TDF_RACINE="${TDF_RACINE:-$(cd "$HERE/../.." && pwd)}"
