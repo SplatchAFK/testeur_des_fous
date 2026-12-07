@@ -2,6 +2,8 @@
 
 > **Version 3.8.1** · [nouveautés](docs/nouveautes/3.7.md) · [historique](CHANGELOG.md) · créé et vibe-codé par **Splatch** (`romasant`) pour les étudiants de 42 Next · projet étudiant non officiel.
 
+> ⚠️ Le seul dépôt officiel est celui-ci, `SplatchAFK/testeur_des_fous`. Le dépôt `Sam-Sepi00l/Testeur-de-Gauche` est une copie, pas affiliée à Splatch, ce n'est pas l'auteur du présent projet.
+
 **Un seul testeur pour Libft, ft_printf et get_next_line, un examshell en C, une banque d'exercices et un mode correction.** Il teste comme la moulinette, ne contient aucune solution et n'écrit rien à ta place : il casse ton code et te montre où regarder. Tout se fait aux flèches, dans un seul menu.
 
 <p align="center"><img src="docs/captures/menu.png" width="820" alt="Le menu du testeur des fous"></p>
