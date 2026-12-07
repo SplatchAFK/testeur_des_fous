@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-. "$(cd "$(dirname "$0")" && pwd)/moteur/ban.sh" || exit 1
 set -u
 
 TDF_RACINE="$(cd "$(dirname "$0")" && pwd)"
