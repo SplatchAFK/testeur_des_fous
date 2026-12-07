@@ -2,6 +2,12 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.8.2 · 2026-12-07
+
+- Retour au testeur de la 3.8.0, sans aucun changement de fonctionnement. La release 3.8.1 (un essai retiré le jour même) restait la « dernière version » sur GitHub alors que le code était revenu en 3.8.0 : à chaque lancement, le testeur annonçait une mise à jour vers la 3.8.1, faisait un `git pull` qui ne changeait rien, puis recommençait la fois suivante. La 3.8.2 devient la dernière version et arrête cette boucle.
+- Ceux qui avaient pris la 3.8.1 sont remis à jour automatiquement vers la 3.8.2.
+- `AGENTS.md` et `CLAUDE.md` ne parlent plus d'un fichier qui n'existe plus.
+
 ## 3.8.0 · 2026-12-06
 
 - Stats anonymes : au premier lancement, une question une seule fois, « Partager des stats anonymes ? » (Oui choisi d'avance, Échap pour refuser). Le choix se change dans Paramètres › Stats anonymes (badge NEW). Sans réponse ou avec Non, rien de nouveau n'est envoyé.
