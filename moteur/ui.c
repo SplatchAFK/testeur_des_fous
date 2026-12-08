@@ -927,11 +927,11 @@ static void	bulle(t_zone *z, int nz, long anim)
 typedef struct s_evb
 {
 	int			badge;
-	const char	*px[4];
+	const char	*px[6];
 }	t_evb;
 
 static const t_evb	g_evb[] = {
-	{12, {"...RW", "..RR.", ".RRR.", "WWWWW"}}
+	{12, {"...RRRDD...", "..LRRRR.DD.", "..LRRRRD.WW", ".LRRRRRRDWW", "WWWWWWWWWG.", "GWWWWWWWGG."}}
 };
 
 static const char	*evb_nom(int i)
@@ -957,9 +957,15 @@ static int	evb_px(char c, t_rgb *r)
 {
 	if (c == 'R')
 		*r = rgb(220, 45, 55);
+	else if (c == 'D')
+		*r = rgb(150, 25, 35);
+	else if (c == 'L')
+		*r = rgb(250, 95, 100);
 	else if (c == 'W')
 		*r = rgb(245, 245, 250);
-	return (c == 'R' || c == 'W');
+	else if (c == 'G')
+		*r = rgb(190, 195, 210);
+	return (c == 'R' || c == 'D' || c == 'L' || c == 'W' || c == 'G');
 }
 
 static void	evb_icone(int x, int y, const t_evb *b, int actif)
@@ -973,7 +979,7 @@ static void	evb_icone(int x, int y, const t_evb *b, int actif)
 	int		z;
 
 	fond = actif ? mix(theme()->bg, theme()->accent, 0.35) : theme()->bg;
-	for (j = 0; j < 2; j++)
+	for (j = 0; j < 3; j++)
 	{
 		at(x, y + j);
 		bgc(fond);
@@ -1003,19 +1009,19 @@ static void	evb_ligne(int x, int y, int sel)
 	if (!n)
 		return ;
 	for (i = 0; i < n; i++)
-		evb_icone(x + i * 8, y, &g_evb[ids[i]], i == sel);
+		evb_icone(x + i * 13, y, &g_evb[ids[i]], i == sel);
 	if (sel >= 0 && sel < n)
 	{
 		snprintf(tmp, sizeof(tmp), " %s ", evb_nom(ids[sel]));
-		at(x + n * 8, y);
+		at(x + n * 13, y);
 		bgc(mix(theme()->bg, theme()->accent, 0.35));
 		fg(rgb(255, 255, 255));
 		out(tmp);
 		bgc(theme()->bg);
-		text_at(x + n * 8, y + 1, theme()->dim, L("◀ ▶ · Échap : menu", "◀ ▶ · Esc: menu"));
+		text_at(x + n * 13, y + 1, theme()->dim, L("◀ ▶ · Échap : menu", "◀ ▶ · Esc: menu"));
 	}
 	else
-		text_at(x + n * 8, y + 1, theme()->dim, L("◀ : badges", "◀ : badges"));
+		text_at(x + n * 13, y + 1, theme()->dim, L("◀ : badges", "◀ : badges"));
 }
 
 static int	mu_largeur(t_mu *m)
@@ -1134,13 +1140,13 @@ static int	mu_ecran(t_mu *m, int *sel)
 		else if (av)
 			avatar_panel(bx, y, &g_save.look, g_save.title, now_ms());
 		ix = bx + (av ? 32 : 0);
-		nb = av && !tdf_correction(NULL, 0) && rows >= y + 24 ? evb_liste(ids) : 0;
+		nb = av && !tdf_correction(NULL, 0) && rows >= y + 25 ? evb_liste(ids) : 0;
 		if (!nb)
 			bs = -1;
 		if (nb)
 		{
 			k = perso_couleur_cadre(PC_CADRE, &cc) ? y + 21 : y + 20;
-			fill(bx - 1, k, 31, 2, theme()->bg);
+			fill(bx - 1, k, 31, 3, theme()->bg);
 			evb_ligne(bx, k, bs);
 		}
 		for (i = 0; i < m->n; i++)
