@@ -76,7 +76,7 @@ Examen blanc de 3 h, série d'exercices ou entraînement libre, tout se règle a
 
 1. Lis le sujet dans `testeur_des_fous/exam/sujet/<exercice>/`.
 2. Écris ton code dans `testeur_des_fous/exam/rendu/<exercice>/`, dans un autre terminal.
-3. Dans l'examshell, tape `grademe`. Autres commandes : `sujet` (`sujet en`, `sujet es`…), `status`, `help`, `finish`.
+3. Dans l'examshell, tape `grademe`. Autres commandes : `sujet` (`sujet en`, `sujet es`…), `status`, `help`, `finish`. En entraînement et en série, `reroll` donne un autre exercice du même niveau.
 
 La correction compile avec `cc -Wall -Wextra -Werror`, refuse les fonctions non autorisées, compare ta sortie octet par octet et signale les erreurs mémoire. Une commande mal tapée ? Le testeur propose la bonne.
 

@@ -2,6 +2,11 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.8.4 · 2026-12-08
+
+- Examshell : en mode Entraînement et en mode Série, `reroll` est libre, sans code. Il donne un autre exercice du même niveau (de préférence un exercice jamais réussi) et ne compte pas comme un cheat : les Octets restent gagnés. Il apparaît sous les commandes et dans `help`.
+- En mode Examen, `reroll` demande toujours un code, comme `skip` et `trace` ; en Conditions réelles, aucun cheat.
+
 ## 3.8.3 · 2026-12-07
 
 - Stats anonymes : la première session après une mise à jour automatique ne coupe plus le partage. Avant, le testeur se relançait avec `TDF_NO_UPDATE=1`, ce qui coupait aussi les envois de ceux qui avaient dit Oui. Il se relance maintenant avec `TDF_MAJ_FAITE=1` en plus, et le partage reste actif. `TDF_NO_UPDATE=1` seul coupe toujours tout envoi.

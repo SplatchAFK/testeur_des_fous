@@ -2913,3 +2913,6 @@ No thanks|	Hayır, teşekkürler|
 ANONYMOUS STATS	ANONİM İSTATİSTİKLER
 Anonymous stats	Anonim istatistikler
 Help Splatch with anonymous totals, at most once a day. Enter to see what is counted and change.	Splatch'e anonim toplamlarla yardım et, günde en fazla bir kez. Neyin sayıldığını görmek ve değiştirmek için Enter.
+another exercise	başka alıştırma
+another exercise of the same level	aynı seviyeden başka bir alıştırma
+  %sskip, trace: with a code (command: code YOUR_CODE)%s\n\n	  %sskip, trace: kodla (komut: code KODUN)%s\n\n

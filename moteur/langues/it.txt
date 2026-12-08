@@ -2913,3 +2913,6 @@ No thanks|	No grazie|
 ANONYMOUS STATS	STATISTICHE ANONIME
 Anonymous stats	Statistiche anonime
 Help Splatch with anonymous totals, at most once a day. Enter to see what is counted and change.	Aiuta Splatch con totali anonimi, al massimo una volta al giorno. Invio per vedere cosa viene contato e cambiare.
+another exercise	un altro esercizio
+another exercise of the same level	un altro esercizio dello stesso livello
+  %sskip, trace: with a code (command: code YOUR_CODE)%s\n\n	  %sskip, trace: con un codice (comando: code IL_TUO_CODICE)%s\n\n

@@ -801,6 +801,11 @@ static void	commandes(void)
 	badge(255, 165, 175, "finish", L("terminer", "finish"));
 	printf("   ");
 	badge(205, 180, 255, "help", L("aide", "help"));
+	if (g_st.mode)
+	{
+		printf("\n\n  ");
+		badge(130, 220, 230, "reroll", L("autre exercice", "another exercise"));
+	}
 	printf("\n\n");
 }
 
@@ -1630,6 +1635,11 @@ static int	do_cheat(const char *cmd)
 		printf(L("  conditions réelles : aucun cheat pendant cette session\n", "  real conditions: no cheats during this session\n"));
 		return (0);
 	}
+	if (g_st.mode && !strcmp(cmd, "reroll"))
+	{
+		next_exo();
+		return (0);
+	}
 	if (!code_ok())
 	{
 		printf(L("  %scommande verrouillée%s : il faut un code, à demander à splatch_afk sur Discord.\n", "  %slocked command%s: you need a code, ask splatch_afk on Discord.\n"), C_WN, C_R);
@@ -1675,14 +1685,22 @@ static void	show_help(void)
 	printf("\n\n  ");
 	badge(205, 180, 255, "help   ", L("cette aide", "this help"));
 	printf("\n\n");
-	printf(L("  %sskip, reroll, trace : avec un code (commande : code TON_CODE)%s\n\n", "  %sskip, reroll, trace: with a code (command: code YOUR_CODE)%s\n\n"), C_D, C_R);
+	if (g_st.mode)
+	{
+		printf("  ");
+		badge(130, 220, 230, "reroll ", L("un autre exercice du même niveau", "another exercise of the same level"));
+		printf("\n\n");
+		printf(L("  %sskip, trace : avec un code (commande : code TON_CODE)%s\n\n", "  %sskip, trace: with a code (command: code YOUR_CODE)%s\n\n"), C_D, C_R);
+	}
+	else
+		printf(L("  %sskip, reroll, trace : avec un code (commande : code TON_CODE)%s\n\n", "  %sskip, reroll, trace: with a code (command: code YOUR_CODE)%s\n\n"), C_D, C_R);
 	printf(L("  Écris ton code dans un autre terminal ou dans ton éditeur, dans le dossier rendu/.\n\n", "  Write your code in another terminal or in your editor, in the rendu/ folder.\n\n"));
 }
 
 static char	g_hist[32][256];
 static int	g_nhist;
 
-static const char	*const g_cmd_exam[] = {"grademe", "sujet", "status", "clear", "help", "aide", "finish", NULL};
+static const char	*const g_cmd_exam[] = {"grademe", "sujet", "status", "reroll", "clear", "help", "aide", "finish", NULL};
 static const char	*const g_cmd_banque[] = {"liste", "cherche", "ouvre", "grademe", "sujet", "fait", "aide", "quitter", NULL};
 
 static int	code_langue(const char *c)
