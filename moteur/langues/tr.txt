@@ -2916,3 +2916,187 @@ Help Splatch with anonymous totals, at most once a day. Enter to see what is cou
 another exercise	başka alıştırma
 another exercise of the same level	aynı seviyeden başka bir alıştırma
   %sskip, trace: with a code (command: code YOUR_CODE)%s\n\n	  %sskip, trace: kodla (komut: code KODUN)%s\n\n
+test your push_swap	push_swap'ını test et
+Test my push_swap       	push_swap'ımı test et       
+Errors, small and big stacks, subject levels, --bench, adaptive thresholds	Hatalar, küçük ve büyük yığınlar, konu seviyeleri, --bench, uyarlanabilir eşikler
+ · your list %d/%d	 · listen %d/%d
+   %sTraining · pick your exercises%s	   %sAntrenman · alıştırmalarını seç%s
+\n   %s%d checked out of %d · they come in the order of the list, then it starts again%s\n\n	\n   %s%d / %d işaretli · listedeki sırayla gelir, sonra baştan başlar%s\n\n
+%s%sConfirm%s\n	%s%sOnayla%s\n
+%sUncheck everything%s\n	%sTüm işaretleri kaldır%s\n
+%s%s Level %d%s %s· the whole level%s\n	%s%s Seviye %d%s %s· tüm seviye%s\n
+✓ already passed	✓ zaten geçildi
+\n  %s↑ ↓ pick   Enter or Space check   ◀ ▶ previous, next level   Esc confirm%s\n	\n  %s↑ ↓ seç   Enter veya Boşluk işaretle   ◀ ▶ önceki, sonraki seviye   Esc onayla%s\n
+%d chosen	%d seçili
+at random	rastgele
+Enter: the list of every exercise, check the ones you want to work on. Nothing checked: at random in the level.	Enter: tüm alıştırmaların listesi, çalışmak istediklerini işaretle. Hiçbiri işaretli değilse: seviyede rastgele.
+test the push_swap in this folder	bu klasördeki push_swap'ı test et
+file not found	dosya bulunamadı
+No Makefile: nothing to build.	Makefile yok: derlenecek bir şey yok.
+Makefile: NAME, all, clean, fclean, re	Makefile: NAME, all, clean, fclean, re
+not found:	bulunamadı:
+Makefile: -Wall -Wextra -Werror	Makefile: -Wall -Wextra -Werror
+missing:	eksik:
+Makefile: the subject asks for cc	Makefile: konu cc istiyor
+the subject (chapter 7) requires it	konu (bölüm 7) bunu zorunlu kılıyor
+imposed 1st line	zorunlu 1. satır
+1st line not in italics	1. satır italik değil
+section %s missing	%s bölümü eksik
+README.md: explanation of the algorithms not found	README.md: algoritmaların açıklaması bulunamadı
+the subject wants the algorithms, the adaptive thresholds and their complexity; the tester does not judge the content	konu algoritmaları, uyarlanabilir eşikleri ve karmaşıklıklarını istiyor; test aracı içeriği yargılamaz
+README.md: use of AI not found	README.md: yapay zekâ kullanımı bulunamadı
+the Resources section must say how AI was used, and for which parts	Resources bölümü yapay zekânın nasıl ve hangi kısımlar için kullanıldığını söylemeli
+README.md: only one login on the 1st line	README.md: 1. satırda tek giriş adı
+push_swap is a pair project: both logins and each one's share must appear	push_swap ikili bir proje: iki giriş adı ve her birinin payı görünmeli
+garbage file: %s	fazladan dosya: %s
+Build	Derleme
+The tester could not build its checker:	Test aracı denetleyicisini derleyemedi:
+make builds push_swap	make push_swap'ı derliyor
+external functions: read, write, malloc, free, exit	dış fonksiyonlar: read, write, malloc, free, exit
+forbidden:	yasak:
+call to%s	çağrı:%s
+often added by the compiler (big array set to zero, struct copy): check it is not a call written by hand	çoğu zaman derleyici ekler (sıfırlanan büyük dizi, struct kopyası): elle yazılmış bir çağrı olmadığını kontrol et
+global variables: no .o found, not checked	global değişkenler: .o bulunamadı, kontrol edilmedi
+no global variable	global değişken yok
+found:	bulunanlar:
+static variable outside functions: %s	fonksiyonların dışında static değişken: %s
+the subject forbids global variables: a file static is one for many evaluators, unless it is const	konu global değişkenleri yasaklıyor: dosya düzeyinde static, const değilse birçok değerlendirici için globaldir
+libft/ built by the Makefile	libft/ Makefile tarafından derleniyor
+the subject wants the Makefile to build the libft with its own Makefile	konu, Makefile'ın libft'yi kendi Makefile'ıyla derlemesini istiyor
+crash (signal %s: 11 = segfault, 6 = abort, 7 or 10 = bus error)	çökme (sinyal %s: 11 = segfault, 6 = abort, 7 veya 10 = bus error)
+time limit exceeded: infinite loop or far too slow	süre sınırı aşıldı: sonsuz döngü ya da çok yavaş
+huge output (more than 64 MB): a loop that prints forever	devasa çıktı (64 MB'tan fazla): sonsuza dek yazdıran bir döngü
+cannot run ./push_swap	./push_swap başlatılamıyor
+line %s: '%s' is not an operation (sa sb ss pa pb ra rb rr rra rrb rrr, one per line)	satır %s: '%s' bir işlem değil (sa sb ss pa pb ra rb rr rra rrb rrr, satır başına bir)
+at the end, stack b is not empty (%s number(s))	sonunda b yığını boş değil (%s sayı)
+at the end, stack a is not sorted: %s comes before %s (position %s)	sonunda a yığını sıralı değil: %s, %s'den önce geliyor (konum %s)
+Arguments and errors	Argümanlar ve hatalar
+no argument: prints nothing	argüman yok: hiçbir şey yazdırmaz
+got: %s	alınan: %s
+Error is written on standard output: it must go to standard error (fd 2)	Error standart çıktıya yazılıyor: hata çıktısına (fd 2) gitmeli
+expected: Error on standard error and nothing else · got on standard output: %s	beklenen: hata çıktısında Error ve başka hiçbir şey · standart çıktıda alınan: %s
+expected on standard error: Error\\n · got: %s	hata çıktısında beklenen: Error\\n · alınan: %s
+nothing	hiçbir şey
+not an integer: 0 one 2 3	tam sayı değil: 0 one 2 3
+not an integer: 1 2a 3	tam sayı değil: 1 2a 3
+not an integer: 4.2	tam sayı değil: 4.2
+lone sign: + and -	yalnız işaret: + ve -
+duplicate: 3 2 3	tekrar: 3 2 3
+duplicates far apart	birbirinden uzak tekrarlar
+outside int: 2147483648	int dışında: 2147483648
+outside int: -2147483649	int dışında: -2147483649
+outside int: 99999999999999999999	int dışında: 99999999999999999999
+outside int that wraps back into int: 4294967297	int dışında ama int'e geri dönen: 4294967297
+int limits: 2147483647 -2147483648 0	int sınırları: 2147483647 -2147483648 0
+your program prints Error	programın Error yazdırıyor
+your program sorts (%s moves)	programın sıralıyor (%s hamle)
+your program prints nothing	programın hiçbir şey yazdırmıyor
+output: %s %s	çıktı: %s %s
+the subject does not decide: be ready to explain it at evaluation	konu bunu belirlemiyor: değerlendirmede açıklamaya hazır ol
+empty argument: ""	boş argüman: ""
+every number in one argument: "3 2 1"	tüm sayılar tek argümanda: "3 2 1"
+plus sign: +5 3	artı işareti: +5 3
+-0 and 0: duplicate or not?	-0 ve 0: tekrar mı değil mi?
+unknown option: --vite 3 2 1	bilinmeyen seçenek: --vite 3 2 1
+Already sorted: nothing to print	Zaten sıralı: yazdırılacak bir şey yok
+%s: no move	%s: hamle yok
+%s move(s) printed although the stack is already sorted: the subject wants the smallest list possible	yığın zaten sıralı olduğu hâlde %s hamle yazdırıldı: konu mümkün olan en kısa listeyi istiyor
+1 2 3 4 5 with a forced strategy: useless moves	1 2 3 4 5 zorunlu stratejiyle: gereksiz hamleler
+Small stacks: every possible order	Küçük yığınlar: tüm olası sıralar
+2 numbers: %s move(s)	2 sayı: %s hamle
+%s numbers: the %s orders	%s sayı: %s sıranın tamamı
+%s numbers: the %s orders are sorted, %s moves at most	%s sayı: %s sıranın hepsi sıralandı, en fazla %s hamle
+the worst: %s · average %s moves	en kötüsü: %s · ortalama %s hamle
+small stacks: the subject sets no move limit	küçük yığınlar: konu hamle sınırı koymuyor
+many evaluators expect 3 moves at most for 3 numbers and 12 for 5: aim for these values	birçok değerlendirici 3 sayı için en fazla 3, 5 sayı için 12 hamle bekler: bu değerleri hedefle
+%s random numbers · %s runs	%s rastgele sayı · %s çalıştırma
+%s numbers: failing	%s sayı: başarısız
+numbers: %s	sayılar: %s
+%s numbers: %s run(s) badly sorted out of %s	%s sayı: %s çalıştırmadan %s tanesi yanlış sıralı
+%s numbers: the %s runs are correctly sorted	%s sayı: %s çalıştırmanın hepsi doğru sıralı
+excellent (less than %s)	mükemmel (%s altında)
+good (less than %s)	iyi (%s altında)
+pass (less than %s)	geçer (%s altında)
+%s numbers: %s moves at worst · level %s	%s sayı: en kötü durumda %s hamle · seviye %s
+best %s · average %s · worst %s · slowest %s ms	en iyi %s · ortalama %s · en kötü %s · en yavaş %s ms
+%s numbers: %s moves at worst, you need less than %s to pass	%s sayı: en kötü durumda %s hamle, geçmek için %s altı gerekiyor
+%s numbers: %s %% of the runs under %s	%s sayı: çalıştırmaların %s %% kadarı %s altında
+at evaluation, a few random draws decide: aim for 100 %	değerlendirmede birkaç rastgele deneme karar verir: 100 %'ü hedefle
+Strategy selector	Strateji seçici
+--%s: %s numbers	--%s: %s sayı
+--%s sorts 5, 100 and 500 numbers	--%s 5, 100 ve 500 sayıyı sıralıyor
+moves at worst: 5 numbers %s · 100 numbers %s · 500 numbers %s	en kötü durumda hamle: 5 sayı %s · 100 sayı %s · 500 sayı %s
+not recognised	tanınmadı
+--bench mode	--bench modu
+without --bench: nothing on standard error	--bench olmadan: hata çıktısında hiçbir şey yok
+the bench is printed although --bench is not given	--bench verilmediği hâlde bench yazdırılıyor
+--bench: 100 numbers	--bench: 100 sayı
+with --bench, the moves must stay alone on standard output	--bench ile hamleler standart çıktıda tek başına kalmalı
+no [bench] line on standard error · got: %s	hata çıktısında [bench] satırı yok · alınan: %s
+unreadable disorder: '%s'	okunamayan düzensizlik: '%s'
+disorder: %s printed, %s%% expected	düzensizlik: %s yazdırıldı, %s%% bekleniyordu
+total_ops: %s printed, %s real moves	total_ops: %s yazdırıldı, gerçek hamle %s
+%s: missing	%s: eksik
+%s: %s printed, %s real	%s: %s yazdırıldı, gerçek %s
+strategy without a readable complexity class: '%s'	okunabilir karmaşıklık sınıfı olmayan strateji: '%s'
+--bench: disorder, strategy, total and the 11 operations right	--bench: düzensizlik, strateji, toplam ve 11 işlem doğru
+disorder %s · %s · %s moves	düzensizlik %s · %s · %s hamle
+--bench: disorder format	--bench: düzensizlik biçimi
+the subject shows a percentage with two decimals (49.93%%) · got: %s	konu iki ondalıklı bir yüzde gösteriyor (49.93%%) · alınan: %s
+--bench --%s: announced strategy	--bench --%s: bildirilen strateji
+expected %s · got: %s	beklenen %s · alınan: %s
+--bench --%s: strategy name	--bench --%s: strateji adı
+got: %s · the name must let you recognise the chosen strategy	alınan: %s · ad, seçilen stratejiyi tanıtmalı
+--bench --%s: %s	--bench --%s: %s
+options in the other order: --adaptive --bench	seçenekler diğer sırada: --adaptive --bench
+the subject does not set the order of the options, but an evaluator may try it	konu seçeneklerin sırasını belirlemiyor ama bir değerlendirici deneyebilir
+Adaptive mode: disorder thresholds	Uyarlanabilir mod: düzensizlik eşikleri
+no readable --bench: threshold not checked	okunabilir --bench yok: eşik kontrol edilmedi
+disorder %s%% · %s	düzensizlik %s%% · %s
+disorder %s%%: the subject requires %s · got: %s	düzensizlik %s%%: konu %s istiyor · alınan: %s
+disorder 10 %: O(n²)	düzensizlik 10 %: O(n²)
+disorder 35 %: O(n√n)	düzensizlik 35 %: O(n√n)
+disorder 80 %: O(n log n)	düzensizlik 80 %: O(n log n)
+disorder exactly 20 % (2 1 3 5 4): O(n√n)	düzensizlik tam 20 % (2 1 3 5 4): O(n√n)
+disorder exactly 50 % (4 3 1 2 5): O(n log n)	düzensizlik tam 50 % (4 3 1 2 5): O(n log n)
+disorder 100 % (5 4 3 2 1): O(n log n)	düzensizlik 100 % (5 4 3 2 1): O(n log n)
+valgrind not found: leaks not checked	valgrind bulunamadı: sızıntılar kontrol edilmedi
+install valgrind for this test	bu test için valgrind kur
+memory error:	bellek hatası:
+valgrind: error (duplicate)	valgrind: hata (tekrar)
+valgrind: error (not an integer)	valgrind: hata (tam sayı değil)
+valgrind: 5 numbers	valgrind: 5 sayı
+valgrind: 100 numbers	valgrind: 100 sayı
+no relink: a 2nd make rebuilds nothing	relink yok: 2. make hiçbir şeyi yeniden derlemiyor
+not among the files to hand in (Makefile, *.h, *.c)	teslim edilecek dosyalar arasında değil (Makefile, *.h, *.c)
+!push_swap|Tests your push_swap: errors, every small stack, 100 and 500 numbers, --bench, adaptive mode, step by step.	!push_swap|push_swap'ını test eder: hatalar, tüm küçük yığınlar, 100 ve 500 sayı, --bench, uyarlanabilir mod, adım adım.
+push_swap|Tests your push_swap: errors, every small stack, 100 and 500 numbers, --bench, adaptive mode, step by step.	push_swap|push_swap'ını test eder: hatalar, tüm küçük yığınlar, 100 ve 500 sayı, --bench, uyarlanabilir mod, adım adım.
+~push_swap|Put your push_swap folder next to the tester to enable it.	~push_swap|Etkinleştirmek için push_swap klasörünü test aracının yanına koy.
+Crash: the subject forbids segfault, bus error and double free, even on a strange input.	Çökme: konu segfault, bus error ve double free'yi garip bir girdide bile yasaklıyor.
+%d numbers: worst %d · average %d	%d sayı: en kötü %d · ortalama %d
+… and %d more	… ve %d tane daha
+STEP BY STEP · move %d of %d · %s	ADIM ADIM · hamle %d / %d · %s
+STEP BY STEP · start · %d moves	ADIM ADIM · başlangıç · %d hamle
+Stop: the next line is not an operation.	Dur: sonraki satır bir işlem değil.
+End: stack a is sorted, stack b is empty.	Son: a yığını sıralı, b yığını boş.
+End: it is not sorted.	Son: sıralı değil.
+stack a	a yığını
+stack b	b yığını
+Space: pause   ◀ ▶ one move   ▲ ▼ speed   Esc: back	Boşluk: duraklat   ◀ ▶ bir hamle   ▲ ▼ hız   Esc: geri
+◀ ▶ one move   Space: play   ▲ ▼ speed   Enter: jump to the end   Esc: back	◀ ▶ bir hamle   Boşluk: oynat   ▲ ▼ hız   Enter: sona atla   Esc: geri
+PUSH_SWAP RESULTS · test interrupted	PUSH_SWAP SONUÇLARI · test kesildi
+PUSH_SWAP RESULTS  ·  %d OK  ·  %d failing  ·  %d for info	PUSH_SWAP SONUÇLARI  ·  %d OK  ·  %d başarısız  ·  %d bilgi
+ Enter: watch step by step 	 Enter: adım adım izle 
+No result: run the test of your push_swap again.	Sonuç yok: push_swap testini yeniden başlat.
+▲ ▼ pick   Enter: step by step (▸)   n: norminette   Esc: back to the menu	▲ ▼ seç   Enter: adım adım (▸)   n: norminette   Esc: menüye dön
+Test my project|Pick the folder of your Libft, ft_printf, get_next_line or push_swap. '.': the folder you are in.	Projemi test et|Libft, ft_printf, get_next_line veya push_swap klasörünü seç. ".": bulunduğun klasör.
+The push_swap update, the tester's last C project.\n\nInside:\n• a full tester for push_swap, which has no moulinette\n• every sort replayed step by step, stacks drawn\n• the exam: pick your exercises from a list\n• tests up to 3 times faster, without removing a single one\n\nThe Christmas challenges stay open until December 25.\n\n◀ ▶ to turn the pages.	push_swap güncellemesi, test aracının C'deki son projesi.\n\nİçinde:\n• moulinette'i olmayan push_swap için eksiksiz bir test\n• her sıralama adım adım yeniden oynatılır, yığınlar çizilir\n• sınav: alıştırmalarını bir listeden seç\n• testler 3 kata kadar daha hızlı, hiçbiri çıkarılmadan\n\nNoel görevleri 25 Aralık'a kadar açık kalıyor.\n\n◀ ▶ sayfaları çevirmek için.
+The push_swap tester	push_swap testi
+Test my project › your push_swap folder, recognised by its Makefile.\n\nWhat is checked:\n• the submission: Makefile, README, Norm, allowed functions, global variables\n• errors: Error on standard error, duplicates, outside int\n• every stack of 3, 4 and 5 numbers\n• 100 and 500 numbers, with the subject's levels\n• --simple, --medium, --complex, --adaptive and --bench\n• leaks, with valgrind\n\nThe tester says what breaks, never how to write it.	Projemi test et › Makefile'ından tanınan push_swap klasörün.\n\nKontrol edilenler:\n• teslim: Makefile, README, Norm, izin verilen fonksiyonlar, global değişkenler\n• hatalar: hata çıktısında Error, tekrarlar, int dışı\n• 3, 4 ve 5 sayılık tüm yığınlar\n• konunun seviyeleriyle 100 ve 500 sayı\n• --simple, --medium, --complex, --adaptive ve --bench\n• valgrind ile sızıntılar\n\nTest aracı neyin bozulduğunu söyler, asla nasıl yazılacağını değil.
+Step by step	Adım adım
+In the results, a line marked ▸ keeps your program's moves. Enter: stacks a and b are replayed move by move, each number as a coloured bar.\n\n◀ ▶ one move, Space play or pause, ▲ ▼ speed, Enter jumps to the end.\n\nAt the end, the tester says whether stack a is sorted, or at which move it stops. Enough to see where your algorithm loses moves.	Sonuçlarda ▸ ile işaretli bir satır programının hamlelerini saklar. Enter: a ve b yığınları hamle hamle yeniden oynatılır, her sayı renkli bir çubuktur.\n\n◀ ▶ bir hamle, Boşluk oynat veya duraklat, ▲ ▼ hız, Enter sona atlar.\n\nSonunda test aracı a yığınının sıralı olup olmadığını ya da hangi hamlede durduğunu söyler. Algoritmanın nerede hamle kaybettiğini görmek için.
+Exam: your list	Sınav: listen
+C exam › Mode training › Exercises: the list of every exercise, level by level. Check the ones you want to work on; the ones already passed carry a ✓.\n\nThey come in the order of your list, then it starts again. Nothing checked: at random in the level, as before.\n\nYour list is kept for next time.	C sınavı › Antrenman modu › Alıştırmalar: tüm alıştırmaların listesi, seviye seviye. Çalışmak istediklerini işaretle; geçtiklerinde bir ✓ var.\n\nListendeki sırayla gelirler, sonra baştan başlar. Hiçbiri işaretli değilse: eskisi gibi seviyede rastgele.\n\nListen bir sonraki sefer için saklanır.
+Faster	Daha hızlı
+Tests now run in parallel, without removing a single one:\n\n• Libft: 11.0 s → 8.3 s\n• ft_printf: 15.4 s → 9.4 s\n• get_next_line: 20.1 s → 7.6 s\n• push_swap: about 7 s for a clean project\n\nMeasured on the same PC. Same tests, same reliability.	Testler artık paralel çalışıyor, hiçbiri çıkarılmadan:\n\n• Libft: 11,0 sn → 8,3 sn\n• ft_printf: 15,4 sn → 9,4 sn\n• get_next_line: 20,1 sn → 7,6 sn\n• push_swap: temiz bir proje için yaklaşık 7 sn\n\nAynı bilgisayarda ölçüldü. Aynı testler, aynı güvenilirlik.
+The testeur des fous tests your Libft, ft_printf, get_next_line and push_swap like the moulinette, and trains you for the exam. Everything works with the arrows: ↑ ↓ to pick, Enter to confirm, Esc to go back.	testeur des fous, Libft'ini, ft_printf'ini, get_next_line'ını ve push_swap'ını moulinette gibi test eder ve seni sınava hazırlar. Her şey ok tuşlarıyla: ↑ ↓ seç, Enter onayla, Esc geri.

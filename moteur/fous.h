@@ -608,6 +608,7 @@ int				tdf_norme_compte(const char *path, int *nfich);
 int				tdf_norme_de(const char *path, const char *fichier, char out[][200], int max);
 void			tdf_norme_voir(const char *path, const char *projet);
 void			tdf_ecran_gnl(const char *path);
+void			tdf_ecran_ps(const char *path);
 int				key_dir(int k);
 void			tdf_clic(int *x, int *y);
 void			tdf_souris(int oui);

@@ -123,6 +123,13 @@ static int	ecran_direct(const char *e)
 		snprintf(p, sizeof(p), "%s/derniere/gnl.res", g_savedir);
 		tdf_ecran_gnl(p);
 	}
+	else if (!strcmp(e, "push_swap"))
+	{
+		char	p[700];
+
+		snprintf(p, sizeof(p), "%s/derniere/push_swap.res", g_savedir);
+		tdf_ecran_ps(p);
+	}
 	else if (!strcmp(e, "rapport"))
 		tdf_rapport(getenv("TDF_RAPPORT"), getenv("TDF_RAPPORT_TITRE") ? getenv("TDF_RAPPORT_TITRE") : "");
 	else

@@ -487,6 +487,85 @@ static int	pick(int level, int avoid)
 	return (avoid);
 }
 
+static char	g_xchoix[XMAXEXO];
+static int	g_nxchoix;
+
+static void	choix_path(char *b, size_t n)
+{
+	snprintf(b, n, "%s/exam_choix.txt", g_home);
+}
+
+static void	choix_load(void)
+{
+	FILE	*f;
+	char	path[1000];
+	char	nom[64];
+	int		i;
+
+	memset(g_xchoix, 0, sizeof(g_xchoix));
+	g_nxchoix = 0;
+	choix_path(path, sizeof(path));
+	f = fopen(path, "r");
+	if (!f)
+		return ;
+	while (fscanf(f, "%63s", nom) == 1)
+	{
+		i = exo_find(nom);
+		if (i >= 0 && !g_xchoix[i])
+		{
+			g_xchoix[i] = 1;
+			g_nxchoix++;
+		}
+	}
+	fclose(f);
+}
+
+static void	choix_save(void)
+{
+	FILE	*f;
+	char	path[1000];
+	int		i;
+
+	choix_path(path, sizeof(path));
+	if (!g_nxchoix)
+	{
+		unlink(path);
+		return ;
+	}
+	f = fopen(path, "w");
+	if (!f)
+		return ;
+	for (i = 0; i < g_nbank; i++)
+		if (g_xchoix[i])
+			fprintf(f, "%s\n", g_bank[i].name);
+	fclose(f);
+}
+
+static int	choix_suivant(int cur)
+{
+	int	i;
+	int	k;
+
+	for (k = 1; k <= g_nbank; k++)
+	{
+		i = ((cur < 0 ? -1 : cur) + k) % g_nbank;
+		if (g_xchoix[i])
+			return (i);
+	}
+	return (cur);
+}
+
+static int	choix_rang(int cur)
+{
+	int	i;
+	int	r;
+
+	r = 0;
+	for (i = 0; i <= cur && i < g_nbank; i++)
+		r += g_xchoix[i];
+	return (r);
+}
+
 static void	install(void)
 {
 	t_xexo	*x;
@@ -775,7 +854,11 @@ static void	entete(void)
 			g_cfg.serie, C_R, g_st.solved);
 	}
 	else
+	{
 		printf(L("   %sEntraînement%s · niveau %d · %d réussi(s)", "   %sTraining%s · level %d · %d passed"), C_B, C_R, g_st.level, g_st.solved);
+		if (g_nxchoix && g_st.exo >= 0 && g_xchoix[g_st.exo])
+			printf(L(" · ta liste %d/%d", " · your list %d/%d"), choix_rang(g_st.exo), g_nxchoix);
+	}
 	if (g_st.limit)
 	{
 		fmt_time(remaining(), t, sizeof(t));
@@ -1506,7 +1589,13 @@ static void	view_exo(void)
 
 static void	next_exo(void)
 {
-	g_st.exo = pick(g_st.level, g_st.exo);
+	if (g_st.mode == 1 && g_nxchoix)
+	{
+		g_st.exo = choix_suivant(g_st.exo);
+		g_st.level = g_bank[g_st.exo].level;
+	}
+	else
+		g_st.exo = pick(g_st.level, g_st.exo);
 	g_st.fails = 0;
 	g_st.lastfail = 0;
 	install();
@@ -2165,6 +2254,10 @@ static int	largeur(const char *s)
 	return (n);
 }
 
+static const char	*g_ligne_new;
+
+static void	badge_new(const char *depuis);
+
 static int	reglage_ligne(int r, int sel, const char *nom, const char *val, const char *desc, const char **d)
 {
 	int	pad;
@@ -2174,12 +2267,142 @@ static int	reglage_ligne(int r, int sel, const char *nom, const char *val, const
 		pad = 1;
 	if (r == sel)
 	{
-		printf("  %s❯ %s%*s%s %s◀ %s ▶%s\n", C_AC, nom, pad, "", C_R, C_B, val, C_R);
+		printf("  %s❯ %s%*s%s %s◀ %s ▶%s", C_AC, nom, pad, "", C_R, C_B, val, C_R);
 		*d = desc;
 	}
 	else
-		printf("    %s%*s %s\n", nom, pad, "", val);
+		printf("    %s%*s %s", nom, pad, "", val);
+	if (g_ligne_new)
+		badge_new(g_ligne_new);
+	g_ligne_new = NULL;
+	printf("\n");
 	return (r + 1);
+}
+
+static void	badge_new(const char *depuis)
+{
+	char	cle[24];
+
+	snprintf(cle, sizeof(cle), " %s ", depuis);
+	if (g_color && strstr(TDF_NEW_ACTIFS, cle))
+		printf(" \033[1;48;2;255;55;110;38;2;255;255;255m NEW \033[0m");
+}
+
+static int	choix_niveau_plein(int niv)
+{
+	int	i;
+	int	n;
+
+	n = 0;
+	for (i = 0; i < g_nbank; i++)
+		if (g_bank[i].level == niv && !g_xchoix[i])
+			return (0);
+		else if (g_bank[i].level == niv)
+			n++;
+	return (n > 0);
+}
+
+static void	choix_ecran(void)
+{
+	struct winsize	w;
+	int				rang[XMAXEXO + XLEVELS + 2];
+	int				nr;
+	int				sel;
+	int				top;
+	int				h;
+	int				k;
+	int				i;
+	int				niv;
+	int				r;
+
+	sel = 0;
+	top = 0;
+	while (1)
+	{
+		nr = 0;
+		rang[nr++] = -100;
+		rang[nr++] = -99;
+		for (niv = 1; niv <= XLEVELS; niv++)
+		{
+			rang[nr++] = -niv;
+			for (i = 0; i < g_nbank; i++)
+				if (g_bank[i].level == niv)
+					rang[nr++] = i;
+		}
+		h = 24;
+		if (ioctl(1, TIOCGWINSZ, &w) == 0 && w.ws_row > 10)
+			h = w.ws_row;
+		h -= 11;
+		if (h < 5)
+			h = 5;
+		if (sel < top)
+			top = sel;
+		if (sel >= top + h)
+			top = sel - h + 1;
+		cadre_debut();
+		ecran();
+		printf("\n  %s════════════════════════ EXAMSHELL ════════════════════════%s\n", C_AC, C_R);
+		printf(L("   %sEntraînement · choisis tes exercices%s", "   %sTraining · pick your exercises%s"), C_B, C_R);
+		badge_new("3.9");
+		printf(L("\n   %s%d coché(s) sur %d · ils passent dans l'ordre de la liste, puis on recommence%s\n\n",
+				"\n   %s%d checked out of %d · they come in the order of the list, then it starts again%s\n\n"),
+			C_D, g_nxchoix, g_nbank, C_R);
+		for (i = top; i < nr && i < top + h; i++)
+		{
+			r = rang[i];
+			printf("  %s%s%s ", C_AC, i == sel ? "❯" : " ", C_R);
+			if (r == -100)
+				printf(L("%s%sValider%s\n", "%s%sConfirm%s\n"), i == sel ? C_B : "", C_OK, C_R);
+			else if (r == -99)
+				printf(L("%sTout décocher%s\n", "%sUncheck everything%s\n"), i == sel ? C_B : C_D, C_R);
+			else if (r < 0)
+				printf(L("%s%s Niveau %d%s %s· tout le niveau%s\n", "%s%s Level %d%s %s· the whole level%s\n"),
+					level_color(-r), choix_niveau_plein(-r) ? "[x]" : "[ ]", -r, C_R, C_D, C_R);
+			else
+				printf("    %s%s%s %s%-24s%s %s%s%s\n", g_xchoix[r] ? C_OK : C_D, g_xchoix[r] ? "[x]" : "[ ]", C_R,
+					i == sel ? C_B : "", g_bank[r].name, C_R, C_OK, done_has(g_bank[r].name) ? L("✓ déjà réussi", "✓ already passed") : "", C_R);
+		}
+		if (nr > h)
+			printf(L("  %s%d-%d sur %d%s\n", "  %s%d-%d of %d%s\n"), C_D, top + 1, i, nr, C_R);
+		printf(L("\n  %s↑ ↓ choisir   Entrée ou Espace cocher   ◀ ▶ niveau précédent, suivant   Échap valider%s\n",
+				"\n  %s↑ ↓ pick   Enter or Space check   ◀ ▶ previous, next level   Esc confirm%s\n"), C_D, C_R);
+		k = touche(0, 0);
+		if (k < 0 || k == 27)
+			break ;
+		if (k == 1000)
+			sel = ((sel - g_nrep) % nr + nr) % nr;
+		else if (k == 1001)
+			sel = (sel + g_nrep) % nr;
+		else if (k == 1002 || k == 1003)
+		{
+			i = sel;
+			do
+				i = (i + (k == 1002 ? 1 : nr - 1)) % nr;
+			while (rang[i] >= 0 || rang[i] <= -99);
+			sel = i;
+		}
+		else if (k == '\n' || k == '\r' || k == ' ')
+		{
+			r = rang[sel];
+			if (r == -100)
+				break ;
+			if (r == -99)
+				memset(g_xchoix, 0, sizeof(g_xchoix));
+			else if (r < 0)
+			{
+				niv = choix_niveau_plein(-r);
+				for (i = 0; i < g_nbank; i++)
+					if (g_bank[i].level == -r)
+						g_xchoix[i] = !niv;
+			}
+			else
+				g_xchoix[r] = !g_xchoix[r];
+			g_nxchoix = 0;
+			for (i = 0; i < g_nbank; i++)
+				g_nxchoix += g_xchoix[i];
+		}
+	}
+	choix_save();
 }
 
 static int	reglages_fleches(void)
@@ -2189,12 +2412,13 @@ static int	reglages_fleches(void)
 	int					sel;
 	int					n;
 	int					k;
-	int					id[9];
+	int					id[10];
 	int					haut;
 	long				t0;
 
 	sel = 0;
 	t0 = ms_now();
+	choix_load();
 	while (1)
 	{
 		if (g_cfg.real)
@@ -2237,9 +2461,21 @@ static int	reglages_fleches(void)
 		}
 		else if (g_cfg.mode == 1)
 		{
-			snprintf(v, sizeof(v), "%d", g_cfg.level);
-			id[n] = 3;
-			n = reglage_ligne(n, sel, L("Niveau", "Level"), v, L("Le niveau des exercices proposés, de 1 à 4.", "The level of the exercises, from 1 to 4."), &desc);
+			if (g_nxchoix)
+				snprintf(v, sizeof(v), L("%d choisi(s)", "%d chosen"), g_nxchoix);
+			else
+				snprintf(v, sizeof(v), "%s", L("au hasard", "at random"));
+			id[n] = 9;
+			g_ligne_new = "3.9";
+			n = reglage_ligne(n, sel, L("Exercices", "Exercises"), v,
+					L("Entrée : la liste de tous les exercices, coche ceux que tu veux travailler. Rien de coché : au hasard dans le niveau.",
+						"Enter: the list of every exercise, check the ones you want to work on. Nothing checked: at random in the level."), &desc);
+			if (!g_nxchoix)
+			{
+				snprintf(v, sizeof(v), "%d", g_cfg.level);
+				id[n] = 3;
+				n = reglage_ligne(n, sel, L("Niveau", "Level"), v, L("Le niveau des exercices proposés, de 1 à 4.", "The level of the exercises, from 1 to 4."), &desc);
+			}
 		}
 		else
 		{
@@ -2299,6 +2535,8 @@ static int	reglages_fleches(void)
 				g_cfg.serie = k == 1003 ? (g_cfg.serie + 3) % 5 + 1 : g_cfg.serie % 5 + 1;
 			else if (id[sel] == 2)
 				g_cfg.diff = (g_cfg.diff + (k == 1003 ? XLEVELS : 1)) % (XLEVELS + 1);
+			else if (id[sel] == 9)
+				choix_ecran();
 			else if (id[sel] == 3)
 				g_cfg.level = k == 1003 ? (g_cfg.level + XLEVELS - 2) % XLEVELS + 1 : g_cfg.level % XLEVELS + 1;
 			else if (id[sel] == 4)
@@ -3299,6 +3537,7 @@ int	main(int ac, char **av)
 	g_color = isatty(1) && !getenv("NO_COLOR");
 	g_tty = isatty(0) && isatty(1);
 	bank_load();
+	choix_load();
 	sh("mkdir -p %s %s", q(g_work), q(g_build));
 	if (i < ac && !strcmp(av[i], "--generer") && i + 1 < ac)
 		return (generate(av[i + 1], ac - i - 2, av + i + 2));

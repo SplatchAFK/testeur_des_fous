@@ -2916,3 +2916,187 @@ Help Splatch with anonymous totals, at most once a day. Enter to see what is cou
 another exercise	un altro esercizio
 another exercise of the same level	un altro esercizio dello stesso livello
   %sskip, trace: with a code (command: code YOUR_CODE)%s\n\n	  %sskip, trace: con un codice (comando: code IL_TUO_CODICE)%s\n\n
+test your push_swap	testa il tuo push_swap
+Test my push_swap       	Testa il mio push_swap       
+Errors, small and big stacks, subject levels, --bench, adaptive thresholds	Errori, pile piccole e grandi, livelli del soggetto, --bench, soglie adattive
+ · your list %d/%d	 · la tua lista %d/%d
+   %sTraining · pick your exercises%s	   %sAllenamento · scegli i tuoi esercizi%s
+\n   %s%d checked out of %d · they come in the order of the list, then it starts again%s\n\n	\n   %s%d spuntati su %d · arrivano nell'ordine della lista, poi si ricomincia%s\n\n
+%s%sConfirm%s\n	%s%sConferma%s\n
+%sUncheck everything%s\n	%sTogli tutte le spunte%s\n
+%s%s Level %d%s %s· the whole level%s\n	%s%s Livello %d%s %s· tutto il livello%s\n
+✓ already passed	✓ già superato
+\n  %s↑ ↓ pick   Enter or Space check   ◀ ▶ previous, next level   Esc confirm%s\n	\n  %s↑ ↓ scegli   Invio o Spazio spunta   ◀ ▶ livello precedente, successivo   Esc conferma%s\n
+%d chosen	%d scelto/i
+at random	a caso
+Enter: the list of every exercise, check the ones you want to work on. Nothing checked: at random in the level.	Invio: la lista di tutti gli esercizi, spunta quelli su cui vuoi lavorare. Niente spuntato: a caso nel livello.
+test the push_swap in this folder	testa il push_swap di questa cartella
+file not found	file non trovato
+No Makefile: nothing to build.	Nessun Makefile: niente da costruire.
+Makefile: NAME, all, clean, fclean, re	Makefile: NAME, all, clean, fclean, re
+not found:	non trovato:
+Makefile: -Wall -Wextra -Werror	Makefile: -Wall -Wextra -Werror
+missing:	manca:
+Makefile: the subject asks for cc	Makefile: il soggetto chiede cc
+the subject (chapter 7) requires it	il soggetto (capitolo 7) lo richiede
+imposed 1st line	1ª riga imposta
+1st line not in italics	1ª riga non in corsivo
+section %s missing	manca la sezione %s
+README.md: explanation of the algorithms not found	README.md: spiegazione degli algoritmi non trovata
+the subject wants the algorithms, the adaptive thresholds and their complexity; the tester does not judge the content	il soggetto vuole gli algoritmi, le soglie adattive e la loro complessità; il tester non giudica il contenuto
+README.md: use of AI not found	README.md: uso dell'IA non trovato
+the Resources section must say how AI was used, and for which parts	la sezione Resources deve dire come è stata usata l'IA e per quali parti
+README.md: only one login on the 1st line	README.md: un solo login nella 1ª riga
+push_swap is a pair project: both logins and each one's share must appear	push_swap è un progetto in coppia: devono comparire i due login e la parte di ciascuno
+garbage file: %s	file parassita: %s
+Build	Compilazione
+The tester could not build its checker:	Il tester non ha potuto costruire il suo verificatore:
+make builds push_swap	make costruisce push_swap
+external functions: read, write, malloc, free, exit	funzioni esterne: read, write, malloc, free, exit
+forbidden:	vietate:
+call to%s	chiamata a%s
+often added by the compiler (big array set to zero, struct copy): check it is not a call written by hand	spesso aggiunta dal compilatore (grande array azzerato, copia di struct): verifica che non sia una chiamata scritta a mano
+global variables: no .o found, not checked	variabili globali: nessun .o trovato, non verificato
+no global variable	nessuna variabile globale
+found:	trovate:
+static variable outside functions: %s	variabile static fuori dalle funzioni: %s
+the subject forbids global variables: a file static is one for many evaluators, unless it is const	il soggetto vieta le variabili globali: uno static di file lo è per molti valutatori, a meno che sia const
+libft/ built by the Makefile	libft/ costruita dal Makefile
+the subject wants the Makefile to build the libft with its own Makefile	il soggetto vuole che il Makefile costruisca la libft con il suo Makefile
+crash (signal %s: 11 = segfault, 6 = abort, 7 or 10 = bus error)	crash (segnale %s: 11 = segfault, 6 = abort, 7 o 10 = bus error)
+time limit exceeded: infinite loop or far too slow	tempo limite superato: ciclo infinito o troppo lento
+huge output (more than 64 MB): a loop that prints forever	output enorme (più di 64 MB): un ciclo che stampa all'infinito
+cannot run ./push_swap	impossibile avviare ./push_swap
+line %s: '%s' is not an operation (sa sb ss pa pb ra rb rr rra rrb rrr, one per line)	riga %s: '%s' non è un'operazione (sa sb ss pa pb ra rb rr rra rrb rrr, una per riga)
+at the end, stack b is not empty (%s number(s))	alla fine, la pila b non è vuota (%s numero/i)
+at the end, stack a is not sorted: %s comes before %s (position %s)	alla fine, la pila a non è ordinata: %s viene prima di %s (posizione %s)
+Arguments and errors	Argomenti ed errori
+no argument: prints nothing	nessun argomento: non stampa nulla
+got: %s	ottenuto: %s
+Error is written on standard output: it must go to standard error (fd 2)	Error è scritto sull'output standard: deve andare sull'output di errore (fd 2)
+expected: Error on standard error and nothing else · got on standard output: %s	atteso: Error sull'output di errore e nient'altro · ottenuto sull'output standard: %s
+expected on standard error: Error\\n · got: %s	atteso sull'output di errore: Error\\n · ottenuto: %s
+nothing	niente
+not an integer: 0 one 2 3	non è un intero: 0 one 2 3
+not an integer: 1 2a 3	non è un intero: 1 2a 3
+not an integer: 4.2	non è un intero: 4.2
+lone sign: + and -	segno da solo: + e -
+duplicate: 3 2 3	duplicato: 3 2 3
+duplicates far apart	duplicati lontani
+outside int: 2147483648	fuori da int: 2147483648
+outside int: -2147483649	fuori da int: -2147483649
+outside int: 99999999999999999999	fuori da int: 99999999999999999999
+outside int that wraps back into int: 4294967297	fuori da int che ricade in int: 4294967297
+int limits: 2147483647 -2147483648 0	limiti di int: 2147483647 -2147483648 0
+your program prints Error	il tuo programma stampa Error
+your program sorts (%s moves)	il tuo programma ordina (%s mosse)
+your program prints nothing	il tuo programma non stampa nulla
+output: %s %s	output: %s %s
+the subject does not decide: be ready to explain it at evaluation	il soggetto non lo decide: preparati a spiegarlo in valutazione
+empty argument: ""	argomento vuoto: ""
+every number in one argument: "3 2 1"	tutti i numeri in un argomento: "3 2 1"
+plus sign: +5 3	segno più: +5 3
+-0 and 0: duplicate or not?	-0 e 0: duplicato o no?
+unknown option: --vite 3 2 1	opzione sconosciuta: --vite 3 2 1
+Already sorted: nothing to print	Già ordinato: niente da stampare
+%s: no move	%s: nessuna mossa
+%s move(s) printed although the stack is already sorted: the subject wants the smallest list possible	%s mossa/e stampata/e anche se la pila è già ordinata: il soggetto vuole la lista più corta possibile
+1 2 3 4 5 with a forced strategy: useless moves	1 2 3 4 5 con una strategia forzata: mosse inutili
+Small stacks: every possible order	Pile piccole: tutti gli ordini possibili
+2 numbers: %s move(s)	2 numeri: %s mossa/e
+%s numbers: the %s orders	%s numeri: i %s ordini
+%s numbers: the %s orders are sorted, %s moves at most	%s numeri: i %s ordini sono ordinati, al massimo %s mosse
+the worst: %s · average %s moves	il peggiore: %s · media %s mosse
+small stacks: the subject sets no move limit	pile piccole: il soggetto non fissa un limite di mosse
+many evaluators expect 3 moves at most for 3 numbers and 12 for 5: aim for these values	molti valutatori si aspettano al massimo 3 mosse per 3 numeri e 12 per 5: punta a questi valori
+%s random numbers · %s runs	%s numeri casuali · %s esecuzioni
+%s numbers: failing	%s numeri: in errore
+numbers: %s	numeri: %s
+%s numbers: %s run(s) badly sorted out of %s	%s numeri: %s esecuzione/i ordinata/e male su %s
+%s numbers: the %s runs are correctly sorted	%s numeri: le %s esecuzioni sono ordinate bene
+excellent (less than %s)	eccellente (meno di %s)
+good (less than %s)	buono (meno di %s)
+pass (less than %s)	sufficiente (meno di %s)
+%s numbers: %s moves at worst · level %s	%s numeri: %s mosse nel caso peggiore · livello %s
+best %s · average %s · worst %s · slowest %s ms	migliore %s · media %s · peggiore %s · più lento %s ms
+%s numbers: %s moves at worst, you need less than %s to pass	%s numeri: %s mosse nel caso peggiore, ti servono meno di %s per passare
+%s numbers: %s %% of the runs under %s	%s numeri: %s %% delle esecuzioni sotto %s
+at evaluation, a few random draws decide: aim for 100 %	in valutazione decidono alcune estrazioni casuali: punta al 100 %
+Strategy selector	Selettore di strategia
+--%s: %s numbers	--%s: %s numeri
+--%s sorts 5, 100 and 500 numbers	--%s ordina 5, 100 e 500 numeri
+moves at worst: 5 numbers %s · 100 numbers %s · 500 numbers %s	mosse nel caso peggiore: 5 numeri %s · 100 numeri %s · 500 numeri %s
+not recognised	non riconosciuta
+--bench mode	modalità --bench
+without --bench: nothing on standard error	senza --bench: niente sull'output di errore
+the bench is printed although --bench is not given	il bench viene stampato anche senza --bench
+--bench: 100 numbers	--bench: 100 numeri
+with --bench, the moves must stay alone on standard output	con --bench, le mosse devono restare sole sull'output standard
+no [bench] line on standard error · got: %s	nessuna riga [bench] sull'output di errore · ottenuto: %s
+unreadable disorder: '%s'	disordine illeggibile: '%s'
+disorder: %s printed, %s%% expected	disordine: %s stampato, %s%% atteso
+total_ops: %s printed, %s real moves	total_ops: %s stampato, %s mosse reali
+%s: missing	%s: manca
+%s: %s printed, %s real	%s: %s stampato, %s reale
+strategy without a readable complexity class: '%s'	strategia senza classe di complessità leggibile: '%s'
+--bench: disorder, strategy, total and the 11 operations right	--bench: disordine, strategia, totale e le 11 operazioni giusti
+disorder %s · %s · %s moves	disordine %s · %s · %s mosse
+--bench: disorder format	--bench: formato del disordine
+the subject shows a percentage with two decimals (49.93%%) · got: %s	il soggetto mostra una percentuale con due decimali (49.93%%) · ottenuto: %s
+--bench --%s: announced strategy	--bench --%s: strategia annunciata
+expected %s · got: %s	atteso %s · ottenuto: %s
+--bench --%s: strategy name	--bench --%s: nome della strategia
+got: %s · the name must let you recognise the chosen strategy	ottenuto: %s · il nome deve far riconoscere la strategia scelta
+--bench --%s: %s	--bench --%s: %s
+options in the other order: --adaptive --bench	opzioni nell'altro ordine: --adaptive --bench
+the subject does not set the order of the options, but an evaluator may try it	il soggetto non fissa l'ordine delle opzioni, ma un valutatore può provarlo
+Adaptive mode: disorder thresholds	Modalità adattiva: soglie di disordine
+no readable --bench: threshold not checked	nessun --bench leggibile: soglia non verificata
+disorder %s%% · %s	disordine %s%% · %s
+disorder %s%%: the subject requires %s · got: %s	disordine %s%%: il soggetto richiede %s · ottenuto: %s
+disorder 10 %: O(n²)	disordine 10 %: O(n²)
+disorder 35 %: O(n√n)	disordine 35 %: O(n√n)
+disorder 80 %: O(n log n)	disordine 80 %: O(n log n)
+disorder exactly 20 % (2 1 3 5 4): O(n√n)	disordine esattamente 20 % (2 1 3 5 4): O(n√n)
+disorder exactly 50 % (4 3 1 2 5): O(n log n)	disordine esattamente 50 % (4 3 1 2 5): O(n log n)
+disorder 100 % (5 4 3 2 1): O(n log n)	disordine 100 % (5 4 3 2 1): O(n log n)
+valgrind not found: leaks not checked	valgrind non trovato: leak non verificati
+install valgrind for this test	installa valgrind per questo test
+memory error:	errore di memoria:
+valgrind: error (duplicate)	valgrind: errore (duplicato)
+valgrind: error (not an integer)	valgrind: errore (non è un intero)
+valgrind: 5 numbers	valgrind: 5 numeri
+valgrind: 100 numbers	valgrind: 100 numeri
+no relink: a 2nd make rebuilds nothing	nessun relink: un 2º make non ricostruisce nulla
+not among the files to hand in (Makefile, *.h, *.c)	non è tra i file da consegnare (Makefile, *.h, *.c)
+!push_swap|Tests your push_swap: errors, every small stack, 100 and 500 numbers, --bench, adaptive mode, step by step.	!push_swap|Testa il tuo push_swap: errori, tutte le pile piccole, 100 e 500 numeri, --bench, modalità adattiva, passo dopo passo.
+push_swap|Tests your push_swap: errors, every small stack, 100 and 500 numbers, --bench, adaptive mode, step by step.	push_swap|Testa il tuo push_swap: errori, tutte le pile piccole, 100 e 500 numeri, --bench, modalità adattiva, passo dopo passo.
+~push_swap|Put your push_swap folder next to the tester to enable it.	~push_swap|Metti la tua cartella push_swap accanto al tester per attivarlo.
+Crash: the subject forbids segfault, bus error and double free, even on a strange input.	Crash: il soggetto vieta segfault, bus error e double free, anche con un input strano.
+%d numbers: worst %d · average %d	%d numeri: peggiore %d · media %d
+… and %d more	… e altri %d
+STEP BY STEP · move %d of %d · %s	PASSO DOPO PASSO · mossa %d di %d · %s
+STEP BY STEP · start · %d moves	PASSO DOPO PASSO · inizio · %d mosse
+Stop: the next line is not an operation.	Stop: la riga successiva non è un'operazione.
+End: stack a is sorted, stack b is empty.	Fine: la pila a è ordinata, la pila b è vuota.
+End: it is not sorted.	Fine: non è ordinato.
+stack a	pila a
+stack b	pila b
+Space: pause   ◀ ▶ one move   ▲ ▼ speed   Esc: back	Spazio: pausa   ◀ ▶ una mossa   ▲ ▼ velocità   Esc: indietro
+◀ ▶ one move   Space: play   ▲ ▼ speed   Enter: jump to the end   Esc: back	◀ ▶ una mossa   Spazio: avvia   ▲ ▼ velocità   Invio: salta alla fine   Esc: indietro
+PUSH_SWAP RESULTS · test interrupted	RISULTATI PUSH_SWAP · test interrotto
+PUSH_SWAP RESULTS  ·  %d OK  ·  %d failing  ·  %d for info	RISULTATI PUSH_SWAP  ·  %d OK  ·  %d in errore  ·  %d per info
+ Enter: watch step by step 	 Invio: guarda passo dopo passo 
+No result: run the test of your push_swap again.	Nessun risultato: rilancia il test del tuo push_swap.
+▲ ▼ pick   Enter: step by step (▸)   n: norminette   Esc: back to the menu	▲ ▼ scegli   Invio: passo dopo passo (▸)   n: norminette   Esc: torna al menu
+Test my project|Pick the folder of your Libft, ft_printf, get_next_line or push_swap. '.': the folder you are in.	Testa il mio progetto|Scegli la cartella della tua Libft, ft_printf, get_next_line o push_swap. «.»: la cartella in cui sei.
+The push_swap update, the tester's last C project.\n\nInside:\n• a full tester for push_swap, which has no moulinette\n• every sort replayed step by step, stacks drawn\n• the exam: pick your exercises from a list\n• tests up to 3 times faster, without removing a single one\n\nThe Christmas challenges stay open until December 25.\n\n◀ ▶ to turn the pages.	L'aggiornamento push_swap, l'ultimo progetto in C del tester.\n\nIn programma:\n• un tester completo per push_swap, che non ha moulinette\n• ogni ordinamento rivisto passo dopo passo, con le pile disegnate\n• l'esame: scegli i tuoi esercizi da una lista\n• test fino a 3 volte più veloci, senza toglierne nessuno\n\nLe sfide di Natale restano aperte fino al 25 dicembre.\n\n◀ ▶ per sfogliare le pagine.
+The push_swap tester	Il tester push_swap
+Test my project › your push_swap folder, recognised by its Makefile.\n\nWhat is checked:\n• the submission: Makefile, README, Norm, allowed functions, global variables\n• errors: Error on standard error, duplicates, outside int\n• every stack of 3, 4 and 5 numbers\n• 100 and 500 numbers, with the subject's levels\n• --simple, --medium, --complex, --adaptive and --bench\n• leaks, with valgrind\n\nThe tester says what breaks, never how to write it.	Testa il mio progetto › la tua cartella push_swap, riconosciuta dal suo Makefile.\n\nCosa viene verificato:\n• la consegna: Makefile, README, Norma, funzioni permesse, variabili globali\n• gli errori: Error sull'output di errore, duplicati, fuori da int\n• tutte le pile di 3, 4 e 5 numeri\n• 100 e 500 numeri, con i livelli del soggetto\n• --simple, --medium, --complex, --adaptive e --bench\n• i leak, con valgrind\n\nIl tester dice cosa si rompe, mai come scriverlo.
+Step by step	Passo dopo passo
+In the results, a line marked ▸ keeps your program's moves. Enter: stacks a and b are replayed move by move, each number as a coloured bar.\n\n◀ ▶ one move, Space play or pause, ▲ ▼ speed, Enter jumps to the end.\n\nAt the end, the tester says whether stack a is sorted, or at which move it stops. Enough to see where your algorithm loses moves.	Nei risultati, una riga segnata con ▸ conserva le mosse del tuo programma. Invio: le pile a e b vengono rigiocate mossa per mossa, ogni numero come una barra colorata.\n\n◀ ▶ una mossa, Spazio avvia o pausa, ▲ ▼ velocità, Invio salta alla fine.\n\nAlla fine, il tester dice se la pila a è ordinata, o a quale mossa si ferma. Per vedere dove il tuo algoritmo perde mosse.
+Exam: your list	Esame: la tua lista
+C exam › Mode training › Exercises: the list of every exercise, level by level. Check the ones you want to work on; the ones already passed carry a ✓.\n\nThey come in the order of your list, then it starts again. Nothing checked: at random in the level, as before.\n\nYour list is kept for next time.	Esame in C › Modalità allenamento › Esercizi: la lista di tutti gli esercizi, livello per livello. Spunta quelli su cui vuoi lavorare; quelli già superati hanno un ✓.\n\nArrivano nell'ordine della tua lista, poi si ricomincia. Niente spuntato: a caso nel livello, come prima.\n\nLa tua lista viene conservata per la prossima volta.
+Faster	Più veloce
+Tests now run in parallel, without removing a single one:\n\n• Libft: 11.0 s → 8.3 s\n• ft_printf: 15.4 s → 9.4 s\n• get_next_line: 20.1 s → 7.6 s\n• push_swap: about 7 s for a clean project\n\nMeasured on the same PC. Same tests, same reliability.	I test ora girano in parallelo, senza toglierne nessuno:\n\n• Libft: 11,0 s → 8,3 s\n• ft_printf: 15,4 s → 9,4 s\n• get_next_line: 20,1 s → 7,6 s\n• push_swap: circa 7 s per un progetto pulito\n\nMisurato sullo stesso PC. Stessi test, stessa affidabilità.
+The testeur des fous tests your Libft, ft_printf, get_next_line and push_swap like the moulinette, and trains you for the exam. Everything works with the arrows: ↑ ↓ to pick, Enter to confirm, Esc to go back.	Il testeur des fous testa la tua Libft, il tuo ft_printf, il tuo get_next_line e il tuo push_swap come la moulinette, e ti allena per l'esame. Tutto si fa con le frecce: ↑ ↓ per scegliere, Invio per confermare, Esc per tornare indietro.

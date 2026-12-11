@@ -285,14 +285,35 @@ export LSAN_OPTIONS="exitcode=23:log_path=$TDF_SANLOG"
 export UBSAN_OPTIONS="halt_on_error=1:exitcode=77:print_stacktrace=1:log_path=$TDF_SANLOG"
 : > "$BUILD/res.tsv"
 tdf_ch_debut "tests" "${#LISTE[@]}"
+JOBS="$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 2)"
+case "$JOBS" in ''|*[!0-9]*) JOBS=2 ;; esac
+[ "$JOBS" -gt 2 ] && JOBS=$((JOBS - 1))
+CATS="base taille fin fd lecture malloc info"
+pids=()
+rm -f "$BUILD"/res_*.tsv
 for t in "${LISTE[@]}"; do
-	tdf_ch_pas "BUFFER_SIZE=$t"
 	if [ ! -x "$BUILD/t_$t" ]; then
-		printf 'C\t%s\t%s\n' "$t" "$(grep -m1 -E 'error' "$BUILD/err_$t" | sed "s#$PROJET/##" | tr '\t' ' ')" >> "$BUILD/res.tsv"
+		printf 'C\t%s\t%s\n' "$t" "$(grep -m1 -E 'error' "$BUILD/err_$t" | sed "s#$PROJET/##" | tr '\t' ' ')" > "$BUILD/res_$t.tsv"
 		continue
 	fi
-	rm -rf "$BUILD/fichiers"/*
-	"$BUILD/t_$t" "$BUILD/fichiers" 2>/dev/null | sed "s/^/$t	/" >> "$BUILD/res.tsv"
+	for c in $CATS; do
+		while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do sleep 0.05; done
+		rm -rf "$BUILD/fichiers_${t}_$c"
+		mkdir -p "$BUILD/fichiers_${t}_$c"
+		( "$BUILD/t_$t" "$BUILD/fichiers_${t}_$c" "$c" 2>/dev/null | sed "s/^/$t	/" > "$BUILD/res_${t}_$c.tsv" ) &
+		pids+=("$t $!")
+	done
+done
+for t in "${LISTE[@]}"; do
+	for e in ${pids[@]+"${pids[@]}"}; do
+		case "$e" in "$t "*) wait "${e#* }" ;; esac
+	done
+	if [ -f "$BUILD/res_$t.tsv" ]; then
+		cat "$BUILD/res_$t.tsv" >> "$BUILD/res.tsv"
+	else
+		for c in $CATS; do cat "$BUILD/res_${t}_$c.tsv" >> "$BUILD/res.tsv" 2>/dev/null; done
+	fi
+	tdf_ch_pas "BUFFER_SIZE=$t"
 done
 tdf_ch_fin
 

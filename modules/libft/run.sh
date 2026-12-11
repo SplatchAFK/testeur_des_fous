@@ -348,7 +348,7 @@ build_game() {
 	local objs=() o f pids=() n=0 nft=0
 	local GSRC=("$SRC"/main.c "$SRC"/screens.c "$MOT"/ui.c "$SRC"/train.c "$SRC"/scene.c
 		"$MOT"/save.c "$MOT"/data.c "$MOT"/avatar.c "$MOT"/art.c "$MOT"/term.c
-		"$MOT"/font.c "$MOT"/menu.c "$MOT"/stats.c "$SRC"/lib.c "$MOT"/hub.c "$MOT"/images.c "$MOT"/cine.c "$MOT"/rendu.c "$MOT"/tour.c "$MOT"/gardien.c "$MOT"/carte.c "$MOT"/langue.c "$MOT"/textes.c "$MOT"/entete.c "$MOT"/fou_ascii.c "$MOT"/fou_blocs.c "$MOT"/histoires.c "$MOT"/norme.c "$MOT"/gnl_ecran.c "$MOT"/tenues.c "$MOT"/perso.c "$SRC"/story.c)
+		"$MOT"/font.c "$MOT"/menu.c "$MOT"/stats.c "$SRC"/lib.c "$MOT"/hub.c "$MOT"/images.c "$MOT"/cine.c "$MOT"/rendu.c "$MOT"/tour.c "$MOT"/gardien.c "$MOT"/carte.c "$MOT"/langue.c "$MOT"/textes.c "$MOT"/entete.c "$MOT"/fou_ascii.c "$MOT"/fou_blocs.c "$MOT"/histoires.c "$MOT"/norme.c "$MOT"/gnl_ecran.c "$MOT"/ps_ecran.c "$MOT"/tenues.c "$MOT"/perso.c "$SRC"/story.c)
 	local GX="" GOBJ="" key g ok=1
 	for f in "$ROOT"/ft_*.c; do [ -f "$f" ] && nft=$((nft + 1)); done
 	tdf_ch_debut "$(tt "préparation" "preparation")" $((nft + ${#GSRC[@]} + 1))
@@ -678,10 +678,22 @@ finish_norm() {
 	fi
 }
 
+AUDIT_PID=""
+audit_prepare() {
+	local A="$BUILD/audit"
+	rm -rf "$A" "$A.out"; mkdir -p "$A"
+	cp "$ROOT"/ft_*.c "$ROOT"/libft.h "$ROOT"/Makefile "$A"/ 2>/dev/null
+	[ -f "$A/Makefile" ] || return 0
+	( cd "$A" && make > "$A.out" 2>&1 ) </dev/null &
+	AUDIT_PID=$!
+}
+
 run_audit() {
 	local A="$BUILD/audit" out nsrc nobj bad extra key mst mlabel mdetail
-	rm -rf "$A"; mkdir -p "$A"
-	cp "$ROOT"/ft_*.c "$ROOT"/libft.h "$ROOT"/Makefile "$A"/ 2>/dev/null
+	if [ -z "$AUDIT_PID" ]; then
+		rm -rf "$A"; mkdir -p "$A"
+		cp "$ROOT"/ft_*.c "$ROOT"/libft.h "$ROOT"/Makefile "$A"/ 2>/dev/null
+	fi
 	emit "S	audit moulinette"
 	section "$(tt "Audit · ce que la moulinette regarde" "Audit · what the moulinette looks at")"
 
@@ -715,7 +727,14 @@ run_audit() {
 		audit_line ko "$(tt "ar et pas libtool (sujet 4.1)" "ar and not libtool (subject 4.1)")"
 	else audit_line ok "$(tt "ar et pas libtool (sujet 4.1)" "ar and not libtool (subject 4.1)")"; fi
 
-	out="$(cd "$A" && make 2>&1)"
+	if [ -n "$AUDIT_PID" ]; then
+		wait "$AUDIT_PID" 2>/dev/null
+		while kill -0 "$AUDIT_PID" 2>/dev/null; do sleep 0.02; done
+		out="$(cat "$A.out" 2>/dev/null)"
+		AUDIT_PID=""
+	else
+		out="$(cd "$A" && make 2>&1)"
+	fi
 	if [ ! -f "$A/libft.a" ]; then
 		audit_line ko "$(tt "make crée libft.a à la racine" "make creates libft.a at the root")" "$(echo "$out" | grep -m2 -E '\*\*\*|No rule|error:' | cut -c1-90 | tr '\n' ' ')"
 		emit "AD"
@@ -870,6 +889,7 @@ run_all() {
 
 	emit "S	vérification des 43 prototypes"
 	header
+	[ -z "${TDF_CAS:-}" ] && [ "$CFG_AUDIT" != 2 ] && audit_prepare
 	inc_fs=()
 	for f in "$ROOT"/*.c "$ROOT"/*.h; do [ -f "$f" ] && inc_fs+=("$f"); done
 	tdf_inclusions "$ROOT" ${inc_fs[@]+"${inc_fs[@]}"} > "$BUILD/inc.txt"

@@ -2,6 +2,15 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
+## 3.9.0 · 2026-12-11
+
+- push_swap : nouveau module, d'après le sujet v1.2 (le projet n'a pas de moulinette). Rendu (Makefile, `-Wall -Wextra -Werror`, relink, README avec algorithmes, IA et deux logins, Norme, fichiers en trop), fonctions autorisées, variables globales (un `static` de fichier est une NOTE), libft construite par le Makefile, erreurs (`Error` sur la sortie d'erreur, 10 cas), limites de `int`, piles déjà triées, tous les ordres de 3, 4 et 5 nombres, 100 nombres (100 tirages) et 500 nombres (50 tirages) avec pire cas, moyenne et palier du sujet, `--simple`, `--medium`, `--complex`, `--adaptive`, `--bench` (désordre, total, 11 opérations, classe de complexité), seuils adaptatifs à 10, 20, 35, 50, 80 et 100 % de désordre, fuites avec valgrind. Chaque sortie est vérifiée coup par coup par un vérificateur écrit pour le testeur (`modules/push_swap/src/tdf_ps.c`) : crash avec son signal, boucle infinie, sortie géante, opération inconnue.
+- push_swap : écran de résultats avec jauges des paliers, et **pas à pas** (badge NEW) : Entrée sur une ligne marquée ▸ rejoue les piles a et b coup par coup (◀ ▶, Espace, ▲ ▼, Entrée pour la fin).
+- Le dossier push_swap est reconnu partout : liste des projets trouvés, choix du dossier, menu des modules (badge NEW), « Revoir la dernière tentative ».
+- Examshell : en mode entraînement, la ligne « Exercices » des réglages (badge NEW) ouvre la liste de tous les exercices à cocher, un par un ou par niveau. Ils arrivent dans l'ordre de la liste, puis elle recommence ; rien de coché, au hasard comme avant. Le choix est gardé dans `~/.testeur_des_fous/exam_choix.txt`.
+- Vitesse, sans retirer aucun test : get_next_line lance ses BUFFER_SIZE et catégories en parallèle, ft_printf compile et lance en tâche de fond, le contrôle des includes est parallèle, l'audit Libft compile plus tôt, le relevé du mode debug tourne en fond. Sur un même PC : Libft 11,0 → 8,3 s, ft_printf 15,4 → 9,4 s, get_next_line 20,1 → 7,6 s (31,7 → 11,1 s avec des bugs).
+- Pages Nouveautés de la 3.9 dans le testeur et dans `docs/nouveautes/3.9.md`. README et captures à jour (nouvelle capture push_swap). Tous les nouveaux textes en 8 langues.
+
 ## 3.8.4 · 2026-12-08
 
 - Examshell : en mode Entraînement et en mode Série, `reroll` est libre, sans code. Il donne un autre exercice du même niveau (de préférence un exercice jamais réussi) et ne compte pas comme un cheat : les Octets restent gagnés. Il apparaît sous les commandes et dans `help`.

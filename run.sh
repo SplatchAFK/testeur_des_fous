@@ -104,6 +104,7 @@ usage() {
 	u "libft" "$(tt "tester ta Libft" "test your Libft")"
 	u "printf" "$(tt "tester ton ft_printf" "test your ft_printf")"
 	u "gnl" "$(tt "tester ton get_next_line" "test your get_next_line")"
+	u "push_swap" "$(tt "tester ton push_swap" "test your push_swap")"
 	u "exam" "$(tt "passer un exam en C (4 niveaux, grademe)" "take a C exam (4 levels, grademe)")"
 	u "banque" "$(tt "la banque d'exercices (exam, Libft, printf)" "the exercise bank (exam, Libft, printf)")"
 	u "correction [CHEMIN]" "$(tt "le mode correction, sur le dossier du corrigé" "grading mode, on the graded folder")"
@@ -135,9 +136,14 @@ est_gnl() {
 	[ -f "$1/get_next_line.c" ] && [ -f "$1/get_next_line.h" ]
 }
 
+est_push_swap() {
+	[ -f "$1/Makefile" ] && grep -Eq '^NAME[[:space:]]*[:?+]?=[[:space:]]*push_swap[[:space:]]*$' "$1/Makefile"
+}
+
 LIBFTS=()
 PRINTFS=()
 GNLS=()
+PUSHSWAPS=()
 VUS="|"
 
 examiner() {
@@ -147,7 +153,9 @@ examiner() {
 	[ "$d" = "$(cd "$TDF_RACINE" && pwd -P)" ] && return 0
 	case "$VUS" in *"|$d|"*) return 0 ;; esac
 	VUS="$VUS$d|"
-	if est_printf "$d"; then
+	if est_push_swap "$d"; then
+		PUSHSWAPS+=("$d")
+	elif est_printf "$d"; then
 		PRINTFS+=("$d")
 	elif est_libft "$d"; then
 		LIBFTS+=("$d")
@@ -340,6 +348,7 @@ nom_module() {
 		libft) printf 'Libft' ;;
 		printf) printf 'ft_printf' ;;
 		gnl) printf 'get_next_line' ;;
+		push_swap) printf 'push_swap' ;;
 		*) printf '%s' "$1" ;;
 	esac
 }
@@ -365,11 +374,16 @@ voir_gnl() {
 	TDF_ECRAN=gnl TDF_PROJET="" bash "$TDF_RACINE/modules/libft/run.sh" --menu
 }
 
+voir_ps() {
+	TDF_ECRAN=push_swap TDF_PROJET="" bash "$TDF_RACINE/modules/libft/run.sh" --menu
+}
+
 revoir_derniere() {
 	local m
 	m="$(head -1 "$DOSSIER/derniere/module" 2>/dev/null)"
 	case "$m" in
 		gnl) voir_gnl ;;
+		push_swap) voir_ps ;;
 		libft|printf)
 			TDF_ECRAN=revoir TDF_REVOIR="$DOSSIER/derniere/$m.res" TDF_PROJET="" bash "$TDF_RACINE/modules/$m/run.sh" --menu
 			;;
@@ -401,7 +415,8 @@ correction_preparer() {
 	local a="$1" p="$2" t="" quoi
 	case "$a" in corr_test) t="${p#*$'\t'}"; p="${p%%$'\t'*}" ;; esac
 	PROJET="$p"
-	if est_printf "$PROJET"; then MODULE=printf
+	if est_push_swap "$PROJET"; then MODULE=push_swap
+	elif est_printf "$PROJET"; then MODULE=printf
 	elif est_libft "$PROJET"; then MODULE=libft
 	elif est_gnl "$PROJET"; then MODULE=gnl
 	else
@@ -475,7 +490,7 @@ options_test() {
 	[ -n "${CORR_TITRE:-}" ] && return 0
 	[ -f "$DOSSIER/correction.txt" ] && return 0
 	unset TDF_SANS_HISTOIRE
-	case "$MODULE" in libft|printf|gnl) ;; *) return 0 ;; esac
+	case "$MODULE" in libft|printf|gnl|push_swap) ;; *) return 0 ;; esac
 	[ -f "$f" ] || return 0
 	grep -q '^debug=1' "$f" && SUITE+=(--debug)
 	grep -q '^audit=1' "$f" && [ "$MODULE" = libft ] && SUITE+=(--audit)
@@ -491,6 +506,7 @@ rapport_texte() {
 	[ -n "${CORR_TITRE:-}" ] && return 0
 	case " ${SUITE[*]:-} " in *" --debug "*) return 0 ;; esac
 	[ "$MODULE" = gnl ] && return 0
+	[ "$MODULE" = push_swap ] && return 0
 	{ [ "$MODULE" = libft ] || [ "$MODULE" = printf ]; } && case " ${SUITE[*]:-} " in *" --no-lore "*) return 0 ;; esac
 	return 1
 }
@@ -520,6 +536,7 @@ choisir_au_menu() {
 	for p in ${LIBFTS[@]+"${LIBFTS[@]}"}; do projets+="libft"$'\t'"$p"$'\n'; done
 	for p in ${PRINTFS[@]+"${PRINTFS[@]}"}; do projets+="printf"$'\t'"$p"$'\n'; done
 	for p in ${GNLS[@]+"${GNLS[@]}"}; do projets+="gnl"$'\t'"$p"$'\n'; done
+	for p in ${PUSHSWAPS[@]+"${PUSHSWAPS[@]}"}; do projets+="push_swap"$'\t'"$p"$'\n'; done
 	rm -f "$DOSSIER/menu_choix"
 	TDF_PROJETS="$projets" TDF_DEPART="$DEPART" TDF_PROJET="" bash "$TDF_RACINE/modules/libft/run.sh" --menu
 	code=$?
@@ -550,7 +567,7 @@ choisir_au_menu() {
 			correction_preparer "$a" "$p" || return 1
 			return 0
 			;;
-		libft|printf|gnl) MODULE="$a"; PROJET="$p" ;;
+		libft|printf|gnl|push_swap) MODULE="$a"; PROJET="$p" ;;
 		revoir) revoir_derniere; return 1 ;;
 		tout) tout_voir; return 1 ;;
 		lore_printf) tdf_partage_avant; tdf_compter mode_lore; TDF_ECRAN=lore TDF_PROJET="" bash "$TDF_RACINE/modules/printf/run.sh" --menu; return 1 ;;
@@ -562,7 +579,8 @@ choisir_au_menu() {
 			;;
 		autre)
 			PROJET="$p"
-			if est_printf "$PROJET"; then MODULE=printf
+			if est_push_swap "$PROJET"; then MODULE=push_swap
+			elif est_printf "$PROJET"; then MODULE=printf
 			elif est_libft "$PROJET"; then MODULE=libft
 			elif est_gnl "$PROJET"; then MODULE=gnl
 			else
@@ -676,6 +694,10 @@ menu_depart() {
 			items+=("$(tt "Tester mon get_next_line" "Test my get_next_line   ") $(court "$p")|$(tt "Toutes les tailles de BUFFER_SIZE, les fuites, la Norme, les fichiers parasites" "Every BUFFER_SIZE, leaks, the Norm, garbage files")")
 			acts+=("gnl|$p")
 		done
+		for p in ${PUSHSWAPS[@]+"${PUSHSWAPS[@]}"}; do
+			items+=("$(tt "Tester mon push_swap    " "Test my push_swap       ") $(court "$p")|$(tt "Erreurs, petites et grandes piles, paliers du sujet, --bench, seuils du mode adaptatif" "Errors, small and big stacks, subject levels, --bench, adaptive thresholds")")
+			acts+=("push_swap|$p")
+		done
 		items+=("$(tt "Exam en C|Examen blanc de 3 h, série d'exercices ou entraînement : tout se règle aux flèches" "C exam|3-hour mock exam, exercise series or training: all set with the arrows")")
 		acts+=("exam|")
 		items+=("$(tt "Banque d'exercices|Les exercices du testeur au choix : exam, Libft, printf" "Exercise bank|The tester's exercises, your pick: exam, Libft, printf")")
@@ -692,7 +714,7 @@ menu_depart() {
 		acts+=("autre|")
 		items+=("$(tt "Quitter|" "Quit|")")
 		acts+=("quitter|")
-		n=$(( ${#LIBFTS[@]} + ${#PRINTFS[@]} + ${#GNLS[@]} ))
+		n=$(( ${#LIBFTS[@]} + ${#PRINTFS[@]} + ${#GNLS[@]} + ${#PUSHSWAPS[@]} ))
 		if [ "$n" = 0 ]; then
 			sous="$(tt "Aucun projet trouvé ici ni à côté du testeur. L'exam et la banque marchent sans projet." "No project found here or next to the tester. The exam and the bank work without a project.")"
 		else
@@ -705,7 +727,7 @@ menu_depart() {
 		SUITE=()
 		unset TDF_ECRAN
 		case "$a" in
-			libft|printf|gnl) MODULE="$a"; PROJET="$p"; return 0 ;;
+			libft|printf|gnl|push_swap) MODULE="$a"; PROJET="$p"; return 0 ;;
 			exam) MODULE=exam; PROJET=""; return 0 ;;
 			banque) MODULE=exam; PROJET=""; SUITE+=(--banque); return 0 ;;
 			chevalier|lore|stats)
@@ -735,7 +757,8 @@ menu_depart() {
 					continue
 				fi
 				PROJET="$(cd "$p" && pwd -P)"
-				if est_printf "$PROJET"; then MODULE=printf
+				if est_push_swap "$PROJET"; then MODULE=push_swap
+				elif est_printf "$PROJET"; then MODULE=printf
 				elif est_libft "$PROJET"; then MODULE=libft
 				elif est_gnl "$PROJET"; then MODULE=gnl
 				else
@@ -820,7 +843,7 @@ while [ $# -gt 0 ]; do
 		banque)
 			if [ -z "$MODULE" ]; then MODULE=exam; SUITE+=(--banque); else SUITE+=("$a"); fi
 			;;
-		libft|printf|exam|gnl)
+		libft|printf|exam|gnl|push_swap)
 			if [ -z "$MODULE" ]; then MODULE="$a"; else SUITE+=("$a"); fi
 			;;
 		--version|-V)
@@ -902,7 +925,9 @@ elif [ "$MODULE" = exam ]; then
 	PROJET=""
 	detecter
 elif [ -n "$PROJET" ]; then
-	if est_printf "$PROJET"; then
+	if est_push_swap "$PROJET"; then
+		[ -n "$MODULE" ] || MODULE="push_swap"
+	elif est_printf "$PROJET"; then
 		[ -n "$MODULE" ] || MODULE="printf"
 	elif est_libft "$PROJET"; then
 		[ -n "$MODULE" ] || MODULE="libft"
@@ -929,8 +954,10 @@ else
 			MODULE="libft"
 		elif [ ${#PRINTFS[@]} -gt 0 ] && [ ${#LIBFTS[@]} -eq 0 ] && [ ${#GNLS[@]} -eq 0 ]; then
 			MODULE="printf"
-		elif [ ${#GNLS[@]} -gt 0 ] && [ ${#LIBFTS[@]} -eq 0 ] && [ ${#PRINTFS[@]} -eq 0 ]; then
+		elif [ ${#GNLS[@]} -gt 0 ] && [ ${#LIBFTS[@]} -eq 0 ] && [ ${#PRINTFS[@]} -eq 0 ] && [ ${#PUSHSWAPS[@]} -eq 0 ]; then
 			MODULE="gnl"
+		elif [ ${#PUSHSWAPS[@]} -gt 0 ] && [ ${#LIBFTS[@]} -eq 0 ] && [ ${#PRINTFS[@]} -eq 0 ] && [ ${#GNLS[@]} -eq 0 ]; then
+			MODULE="push_swap"
 		fi
 	fi
 	CHOIX=()
@@ -943,6 +970,9 @@ else
 	fi
 	if [ -z "$MODULE" ] || [ "$MODULE" = gnl ]; then
 		for p in ${GNLS[@]+"${GNLS[@]}"}; do CHOIX+=("$p"); NOMS+=("gnl"); done
+	fi
+	if [ -z "$MODULE" ] || [ "$MODULE" = push_swap ]; then
+		for p in ${PUSHSWAPS[@]+"${PUSHSWAPS[@]}"}; do CHOIX+=("$p"); NOMS+=("push_swap"); done
 	fi
 	if [ -z "$MODULE" ] && [ ${#CHOIX[@]} -ne 1 ]; then
 		CHOIX+=("" "" "")
@@ -970,6 +1000,7 @@ else
 				exam) etiquette="$(tt "Exam en C" "C exam")" ;;
 				banque) etiquette="$(tt "Banque d'exercices : exam, Libft, printf" "Exercise bank: exam, Libft, printf")" ;;
 				gnl) etiquette="GNL" ;;
+				push_swap) etiquette="push_swap" ;;
 				menu) etiquette="$(tt "Menu seul : stats, chevalier, lore (sans tester)" "Menu only: stats, knight, lore (no tests)")" ;;
 				*) etiquette="ft_printf" ;;
 			esac
@@ -1036,7 +1067,7 @@ fi
 
 if [ "$MENU_UNIQUE" = 0 ] && [ "$MENU" = 0 ] && [ -n "$PROJET" ] && [ -t 0 ] && [ -t 1 ]; then
 	case "$MODULE" in
-		libft|printf|gnl)
+		libft|printf|gnl|push_swap)
 			case " ${SUITE[*]:-} " in
 				*" --no-lore "*|*" -v "*) ;;
 				*)
@@ -1051,13 +1082,14 @@ if [ "$MENU_UNIQUE" = 0 ] && [ "$MENU" = 0 ] && [ -n "$PROJET" ] && [ -t 0 ] && 
 	esac
 fi
 
-[ ${#LIBFTS[@]} -eq 0 ] && [ ${#PRINTFS[@]} -eq 0 ] && [ ${#GNLS[@]} -eq 0 ] && detecter
+[ ${#LIBFTS[@]} -eq 0 ] && [ ${#PRINTFS[@]} -eq 0 ] && [ ${#GNLS[@]} -eq 0 ] && [ ${#PUSHSWAPS[@]} -eq 0 ] && detecter
 TDF_DISPO="$MODULE exam"
 RETOUR_MODULE=""
 RETOUR_PROJET=""
 [ ${#LIBFTS[@]} -gt 0 ] && TDF_DISPO="$TDF_DISPO libft"
 [ ${#PRINTFS[@]} -gt 0 ] && TDF_DISPO="$TDF_DISPO printf"
 [ ${#GNLS[@]} -gt 0 ] && TDF_DISPO="$TDF_DISPO gnl"
+[ ${#PUSHSWAPS[@]} -gt 0 ] && TDF_DISPO="$TDF_DISPO push_swap"
 export TDF_DISPO
 export TDF_NOM
 export TDF_RACINE
@@ -1127,7 +1159,7 @@ while :; do
 	if [ "$code" != 0 ] && [ "$code" != 1 ] && [ "$code" != 45 ] && [ "$code" != 130 ]; then
 		tdf_journal "ERREUR : le module $MODULE s'est arrêté avec le code $code"
 	fi
-	if { [ "$MODULE" = exam ] || [ "$MODULE" = gnl ]; } && [ -n "$RETOUR_MODULE" ]; then
+	if { [ "$MODULE" = exam ] || [ "$MODULE" = gnl ] || [ "$MODULE" = push_swap ]; } && [ -n "$RETOUR_MODULE" ]; then
 		MODULE="$RETOUR_MODULE"
 		PROJET="$RETOUR_PROJET"
 		RETOUR_MODULE=""
@@ -1143,6 +1175,9 @@ while :; do
 		if [ "$MODULE" = gnl ] && [ "$debug_suite" = 0 ] && [ -z "${CORR_TITRE:-}" ] && [ -s "$DOSSIER/derniere/gnl.res" ] && [ "$DOSSIER/derniere/gnl.res" -nt "$DOSSIER/.module_lance" ]; then
 			printf 'gnl\n' > "$DOSSIER/derniere/module"
 			voir_gnl
+		elif [ "$MODULE" = push_swap ] && [ "$debug_suite" = 0 ] && [ -z "${CORR_TITRE:-}" ] && [ -s "$DOSSIER/derniere/push_swap.res" ] && [ "$DOSSIER/derniere/push_swap.res" -nt "$DOSSIER/.module_lance" ]; then
+			printf 'push_swap\n' > "$DOSSIER/derniere/module"
+			voir_ps
 		elif rapport_texte; then
 			voir_rapport "$DOSSIER/derniere/rapport.txt" "${CORR_TITRE:-$(tt "Rapport des tests" "Test report")}"
 		fi
@@ -1163,6 +1198,8 @@ while :; do
 		exam|banque) RETOUR_MODULE="$MODULE"; RETOUR_PROJET="$PROJET"; PROJET="" ;;
 		gnl) [ ${#GNLS[@]} -gt 0 ] || { debug_fermer "code 0"; exit 0; }
 			RETOUR_MODULE="$MODULE"; RETOUR_PROJET="$PROJET"; PROJET="${GNLS[0]}"; export TDF_RETOUR=1 ;;
+		push_swap) [ ${#PUSHSWAPS[@]} -gt 0 ] || { debug_fermer "code 0"; exit 0; }
+			RETOUR_MODULE="$MODULE"; RETOUR_PROJET="$PROJET"; PROJET="${PUSHSWAPS[0]}"; export TDF_RETOUR=1 ;;
 		*) debug_fermer "code 0"; exit 0 ;;
 	esac
 	MODULE="$suivant"

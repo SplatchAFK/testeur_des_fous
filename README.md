@@ -1,8 +1,8 @@
 # Le testeur des fous
 
-> **Version 3.8.4** · [nouveautés](docs/nouveautes/3.7.md) · [historique](CHANGELOG.md) · créé et vibe-codé par **Splatch** (`romasant`) pour les étudiants de 42 Next · projet étudiant non officiel.
+> **Version 3.9.0** · [nouveautés](docs/nouveautes/3.9.md) · [historique](CHANGELOG.md) · créé et vibe-codé par **Splatch** (`romasant`) pour les étudiants de 42 Next · projet étudiant non officiel.
 
-**Un seul testeur pour Libft, ft_printf et get_next_line, un examshell en C, une banque d'exercices et un mode correction.** Il teste comme la moulinette, ne contient aucune solution et n'écrit rien à ta place : il casse ton code et te montre où regarder. Tout se fait aux flèches, dans un seul menu.
+**Un seul testeur pour Libft, ft_printf, get_next_line et push_swap, un examshell en C, une banque d'exercices et un mode correction.** Il teste comme la moulinette, ne contient aucune solution et n'écrit rien à ta place : il casse ton code et te montre où regarder. Tout se fait aux flèches, dans un seul menu.
 
 <p align="center"><img src="docs/captures/menu.png" width="820" alt="Le menu du testeur des fous"></p>
 
@@ -18,18 +18,21 @@ ton_dossier/
 ├── testeur_des_fous/
 ├── libft/
 ├── ft_printf/
-└── get_next_line/
+├── get_next_line/
+└── push_swap/
 ```
 
 Mets ton terminal en plein écran, choisis ta langue, suis le tuto (7 écrans, tu peux le passer). Il te faut seulement `bash`, `cc` et `make`, sans `sudo`. `norminette` et `valgrind` servent s'ils sont installés (pour ft_printf, valgrind a aussi besoin de ses en-têtes, paquet `valgrind-devel` ; sinon le testeur utilise ASan).
 
 Astuce : Paramètres › « Installer la commande tdf », puis `tdf` suffit dans n'importe quel dossier. Le testeur se met à jour tout seul au lancement (une vérification par heure au plus) ; `tdf maj` force la mise à jour. Une fois par jour, cette vérification lit le fichier `version.txt` de la dernière release : GitHub compte ces téléchargements, ce qui donne le nombre de testeurs lancés chaque jour. Au premier lancement, le testeur te demande une seule fois si tu veux partager des stats anonymes : avec Oui, il compte de la même façon, une fois par jour au plus, des faits généraux (module, langue, système, tranche de réussite, fonctions et sujets d'exam ratés, version), tous listés dans `moteur/compteurs.txt`. Jamais ton login, ton code, tes chemins ni tes fichiers. Tu changes d'avis dans Paramètres › Stats anonymes ; `TDF_SANS_PARTAGE=1` coupe tout. Tu as supprimé puis recloné le testeur ailleurs ? Paramètres › « Réinstaller la commande tdf ».
 
-Après chaque mise à jour, Paramètres › « Nouveautés » montre ce qui a changé, page par page, avec un bouton pour y aller ([nouveautés de la 3.7](docs/nouveautes/3.7.md)).
+Après chaque mise à jour, Paramètres › « Nouveautés » montre ce qui a changé, page par page, avec un bouton pour y aller ([nouveautés de la 3.9](docs/nouveautes/3.9.md)).
 
 ## Tester ton projet
 
 « Tester mon projet », puis « . » pour le dossier où tu es, Tab pour parcourir comme dans zsh, ou un des projets trouvés. Les résultats s'affichent tout de suite : Entrée sur une fonction ouvre un petit menu (fiche, norminette, audit de la moulinette, relancer les tests). « Revoir la dernière tentative » les rouvre plus tard, et « Tout voir » montre tout le détail : chaque test ligne par ligne, la norminette complète, ce que le module a affiché et le journal.
+
+Les tests tournent en parallèle sur tous les cœurs du PC, sans en retirer un seul : sur un même PC, Libft passe de 11 à 8 s, ft_printf de 15 à 9 s, get_next_line de 20 à 8 s, et un push_swap propre prend environ 7 s.
 
 <p align="center"><img src="docs/captures/libft.png" width="720" alt="Résultats Libft : une case par fonction, Entrée ouvre la fiche, la norminette, l'audit ou la relance"></p>
 
@@ -38,11 +41,19 @@ Après chaque mise à jour, Paramètres › « Nouveautés » montre ce qui a ch
 | Libft | 43 fonctions selon le sujet v1.3 (is* qui renvoient 1, calloc(0) libérable), prototypes comparés au sujet (.h et .c), includes, fuites et erreurs mémoire (ASan, UBSan, valgrind en option), Norme, Makefile (règles, relink, flags), fichiers parasites, fonctions interdites |
 | ft_printf | sujet v1.1 (sans bonus) : chaque conversion, valeur de retour, `write` et `malloc` qui échouent, stress aléatoire, trace au format de la moulinette |
 | get_next_line | sujet v1.3 (sans bonus) : 7 BUFFER_SIZE et sans `-D`, entrée standard, fd invalides, `read` et `malloc` qui échouent, fuites, Norme |
-| push_swap | plus tard |
+| push_swap | sujet v1.2 : erreurs (`Error` sur la sortie d'erreur, doublons, hors `int`), toutes les piles de 3, 4 et 5 nombres, 100 et 500 nombres avec les paliers du sujet, `--simple`, `--medium`, `--complex`, `--adaptive`, `--bench` et les seuils de désordre, fuites, relink, fonctions autorisées, variables globales, Norme, README |
 
 Le testeur compile ton projet comme la moulinette (`CFLAGS` imposés compris), repère les fichiers qu'un `git add .` enverrait en trop et vérifie le README demandé par les sujets (1re ligne, Description, Instructions, Resources, en anglais ou en français).
 
 **Options du test** (sous la liste des dossiers) : mode debug, audit complet, valgrind en plus, sans cinématiques, sans animations. Le mode debug affiche tous les rapports détaillés, avec une barre d'avancement et le temps restant.
+
+## push_swap
+
+push_swap n'a pas de moulinette : le testeur vérifie ce que le sujet demande, sans juger ton algorithme à ta place. Chaque tri est rejoué avec ton propre programme, puis vérifié coup par coup (`sa`, `pb`, `rra`…) : une opération inconnue, une pile b non vide ou un nombre mal placé est signalé avec la ligne exacte. Pour 100 et 500 nombres, des dizaines de tirages donnent ton pire cas, ta moyenne et ton palier (moins de 2000, 1500 ou 700 coups pour 100 nombres ; 12000, 8000 ou 5500 pour 500).
+
+Une ligne marquée ▸ se revoit **pas à pas** : Entrée, et les piles a et b se rejouent coup par coup, chaque nombre en barre de couleur (◀ ▶ un coup, Espace lecture, ▲ ▼ vitesse).
+
+<p align="center"><img src="docs/captures/push_swap.png" width="720" alt="Résultats push_swap : jauges des 100 et 500 nombres, sections du sujet et détail du test choisi"></p>
 
 ## Holygraph 42 Next
 
@@ -76,7 +87,7 @@ Examen blanc de 3 h, série d'exercices ou entraînement libre, tout se règle a
 
 1. Lis le sujet dans `testeur_des_fous/exam/sujet/<exercice>/`.
 2. Écris ton code dans `testeur_des_fous/exam/rendu/<exercice>/`, dans un autre terminal.
-3. Dans l'examshell, tape `grademe`. Autres commandes : `sujet` (`sujet en`, `sujet es`…), `status`, `help`, `finish`. En entraînement et en série, `reroll` donne un autre exercice du même niveau.
+3. Dans l'examshell, tape `grademe`. Autres commandes : `sujet` (`sujet en`, `sujet es`…), `status`, `help`, `finish`. En entraînement et en série, `reroll` donne un autre exercice du même niveau. En entraînement, la ligne « Exercices » des réglages ouvre la liste de tous les exercices : coche ceux que tu veux travailler, ils arrivent dans l'ordre de ta liste.
 
 La correction compile avec `cc -Wall -Wextra -Werror`, refuse les fonctions non autorisées, compare ta sortie octet par octet et signale les erreurs mémoire. Une commande mal tapée ? Le testeur propose la bonne.
 

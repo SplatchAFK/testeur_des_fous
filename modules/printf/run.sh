@@ -858,6 +858,40 @@ run_runner() {
 	fi
 }
 
+mou_compiler() {
+	local dir="$1" log="$2" ok=1
+	shift 2
+	rm -rf "$dir"
+	mkdir -p "$dir"
+	cp -R "$COPY/." "$dir/" 2>/dev/null
+	( cd "$dir" && make fclean >/dev/null 2>&1 )
+	if ! ( cd "$dir" && make "$@" ) > "$log" 2>&1; then
+		ok=0
+	fi
+	printf '#include "%s"\nint main(void)\n{\n\tft_printf("%%d %%s\\n", 42, "ok");\n\treturn (0);\n}\n' \
+		"$(cd "$dir" && find . -name ft_printf.h -not -path '*/.git/*' | head -1 | sed 's#^\./##')" > "$dir/mou_main.c"
+	if ! ( cd "$dir" && cc -Wall -Wextra -Werror mou_main.c -Wl,libftprintf.a -o mou_bin ) >> "$log" 2>&1; then
+		ok=0
+	fi
+	[ "$ok" = 1 ]
+}
+
+MOU_PA=""
+MOU_PB=""
+MOU_PR=""
+if [ -z "$ONLY" ]; then
+	mou_compiler "$BUILD/mou_a" "$BUILD/mou_a.log" &
+	MOU_PA=$!
+	mou_compiler "$BUILD/mou_b" "$BUILD/mou_b.log" CFLAGS="-Wall -Wextra -Werror" &
+	MOU_PB=$!
+	: > "$BUILD/mou.tsv"
+	if [ -x "$BUILD/tdf_runner" ]; then
+		"$BUILD/tdf_runner" --seed "$SEED" --project "$COPY" --srclist "$BUILD/srcs.txt" --vglogdir "$BUILD/vg" \
+			--aide "$AIDE" --machine "$BUILD/mou.tsv" --only moulinette --no-bonus >/dev/null 2>&1 &
+		MOU_PR=$!
+	fi
+fi
+
 RC=0
 if [ -z "$ONLY" ] || [ -n "$DYN_ONLY" ]; then
 	printf "$(tt "\n%s  ── Tests dynamiques ──%s  %s(chaque test dans un processus fils, comparé au vrai printf)%s\n" "\n%s  ── Dynamic tests ──%s  %s(each test in a child process, compared to the real printf)%s\n")" "$B" "$N" "$D" "$N"
@@ -879,24 +913,6 @@ if [ -z "$ONLY" ] || [ -n "$DYN_ONLY" ]; then
 	fi
 fi
 
-mou_compiler() {
-	local dir="$1" log="$2" ok=1
-	shift 2
-	rm -rf "$dir"
-	mkdir -p "$dir"
-	cp -R "$COPY/." "$dir/" 2>/dev/null
-	( cd "$dir" && make fclean >/dev/null 2>&1 )
-	if ! ( cd "$dir" && make "$@" ) > "$log" 2>&1; then
-		ok=0
-	fi
-	printf '#include "%s"\nint main(void)\n{\n\tft_printf("%%d %%s\\n", 42, "ok");\n\treturn (0);\n}\n' \
-		"$(cd "$dir" && find . -name ft_printf.h -not -path '*/.git/*' | head -1 | sed 's#^\./##')" > "$dir/mou_main.c"
-	if ! ( cd "$dir" && cc -Wall -Wextra -Werror mou_main.c -Wl,libftprintf.a -o mou_bin ) >> "$log" 2>&1; then
-		ok=0
-	fi
-	[ "$ok" = 1 ]
-}
-
 trace_moulinette() {
 	local md dossier ok_all=1 ok_pre=1 bloc titre cles k n_ok n_tot ca cb exp alw lab l v
 	local OKS="OK 🔥" KOS="KO 💔"
@@ -904,13 +920,9 @@ trace_moulinette() {
 	mkdir -p "$dossier" 2>/dev/null
 	md="$dossier/trace_printf_$(date +%Y%m%d_%H%M%S).md"
 	ca=1; cb=1
-	mou_compiler "$BUILD/mou_a" "$BUILD/mou_a.log" || ca=0
-	mou_compiler "$BUILD/mou_b" "$BUILD/mou_b.log" CFLAGS="-Wall -Wextra -Werror" || cb=0
-	: > "$BUILD/mou.tsv"
-	if [ -x "$BUILD/tdf_runner" ]; then
-		"$BUILD/tdf_runner" --seed "$SEED" --project "$COPY" --srclist "$BUILD/srcs.txt" --vglogdir "$BUILD/vg" \
-			--aide "$AIDE" --machine "$BUILD/mou.tsv" --only moulinette --no-bonus >/dev/null 2>&1
-	fi
+	[ -n "$MOU_PR" ] && wait "$MOU_PR"
+	wait "$MOU_PA" || ca=0
+	wait "$MOU_PB" || cb=0
 	exp="$OKS"
 	if [ ! -f "$COPY/Makefile" ] || [ -z "$(student_find -name 'ft_printf.h')" ] || [ -z "$(student_find -name '*.c')" ]; then
 		exp="$KOS"; ok_pre=0

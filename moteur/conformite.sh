@@ -149,6 +149,12 @@ tdf_parasites() {
 					*) printf '%s\t%s\n' "$f" "$(tt "pas dans les fichiers à rendre (*.c, */*.c, *.h, */*.h, Makefile)" "not among the files to hand in (*.c, */*.c, *.h, */*.h, Makefile)")" ;;
 				esac
 				;;
+			push_swap)
+				case "$b" in
+					Makefile|README.md|*.c|*.h) ;;
+					*) printf '%s\t%s\n' "$f" "$(tt "pas dans les fichiers à rendre (Makefile, *.h, *.c)" "not among the files to hand in (Makefile, *.h, *.c)")" ;;
+				esac
+				;;
 			gnl)
 				case "$f" in
 					get_next_line.c|get_next_line_utils.c|get_next_line.h|README.md) ;;
@@ -275,61 +281,82 @@ tdf_inc_garde() {
 }
 
 tdf_inclusions() {
-	local d="$1" f rel inc out err dirs=() fn h sym tout n
+	local d="$1" f rel inc out err dirs=() fn h sym tout n tmp jobs_max i pids=() actifs p
 	shift
 	local fs=("$@")
 	while IFS= read -r h; do dirs+=(-I "$h"); done < <(for f in "${fs[@]}"; do [[ "$f" == *.h ]] && dirname "$f"; done | sort -u)
 	tout="$(tdf_inc_code "${fs[@]}")"
+	tmp="$(mktemp -d "${TMPDIR:-/tmp}/tdf_inc.XXXXXX")" || return 0
+	jobs_max="$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)"
+	case "$jobs_max" in ''|*[!0-9]*) jobs_max=4 ;; esac
+	n=0
 	for f in "${fs[@]}"; do
+		n=$((n + 1))
 		[ -f "$f" ] || continue
-		rel="${f#"$d"/}"
-		while IFS= read -r inc; do
-			[ -n "$inc" ] || continue
-			case "$inc" in
-				*.c) printf 'ko\t%s\t%s\n' "$rel" "$(printf "$(tt "inclut un fichier .c (%s) : on n'inclut que des .h" "includes a .c file (%s): only .h files are included")" "$inc")" ;;
-			esac
-		done < <(sed -n 's/^[[:space:]]*#[[:space:]]*include[[:space:]]*"\([^"]*\)".*/\1/p' "$f")
-		if [ "${f##*.}" = c ]; then
-			out="$(LC_ALL=C ${CC:-cc} -fsyntax-only -H -Werror=implicit-function-declaration "${dirs[@]}" "$f" 2>&1)"
-		else
-			out="$(printf '#include "%s"\n#include "%s"\n' "$f" "$f" | LC_ALL=C ${CC:-cc} -fsyntax-only -Wall -Wextra -Werror "${dirs[@]}" -x c - 2>&1)"
-		fi
-		err="$(printf '%s\n' "$out" | grep -m1 'fatal error: .*No such file' | sed -E 's/.*fatal error: ([^:]*):.*/\1/')"
-		[ -n "$err" ] && printf 'ko\t%s\t%s\n' "$rel" "$(printf "$(tt "#include \"%s\" introuvable depuis ce fichier" "#include \"%s\" cannot be found from this file")" "$err")"
-		if [ "${f##*.}" = c ]; then
-			while IFS= read -r fn; do
-				[ -n "$fn" ] || continue
-				h="$(tdf_inc_conseil "$fn")"
-				if [ -n "$h" ]; then
-					printf 'ko\t%s\t%s\n' "$rel" "$(printf "$(tt "utilise %s sans l'avoir déclarée : il manque %s" "uses %s without declaring it: %s is missing")" "$fn" "$h")"
-				else
-					printf 'ko\t%s\t%s\n' "$rel" "$(printf "$(tt "utilise %s sans l'avoir déclarée : il manque l'include du .h qui la déclare" "uses %s without declaring it: the include of the .h that declares it is missing")" "$fn")"
-				fi
-			done < <(printf '%s\n' "$out" | grep -oE "implicit declaration of function '[^']+'" | sed -E "s/.*'([^']+)'/\1/" | sort -u)
-			if [ -z "$err" ] && ! printf '%s\n' "$out" | grep -E '^\.+ ' | sed -E 's/^\.+ //' | grep -q "^$d/\|^\./\|^[^/]"; then
-				printf 'warn\t%s\t%s\n' "$rel" "$(tt "n'inclut aucun .h du projet : si son prototype change, rien ne le compare au .h" "includes no .h of the project: if its prototype changes, nothing compares it with the .h")"
-			fi
-		else
-			if [ -z "$err" ] && printf '%s\n' "$out" | grep -q 'error'; then
-				printf 'ko\t%s\t%s\n' "$rel" "$(printf "$(tt "ne compile pas seul ou inclus deux fois : %s" "does not compile on its own or included twice: %s")" "$(printf '%s\n' "$out" | grep -m1 'error' | sed -E 's/^[^:]*:[0-9]+:[0-9]+: //' | cut -c1-90)")"
-			fi
-			tdf_inc_garde "$f" || printf 'warn\t%s\t%s\n' "$rel" "$(tt "pas de garde d'inclusion (#ifndef ... #define ... en tête du fichier)" "no include guard (#ifndef ... #define ... at the top of the file)")"
-		fi
-		while IFS= read -r inc; do
-			[ -n "$inc" ] || continue
-			sym="$(tdf_inc_symboles "$inc")"
-			[ -n "$sym" ] || continue
+		while :; do
+			actifs=0
+			for p in ${pids[@]+"${pids[@]}"}; do kill -0 "$p" 2>/dev/null && actifs=$((actifs + 1)); done
+			[ "$actifs" -lt "$jobs_max" ] && break
+			sleep 0.02
+		done
+		(
+			rel="${f#"$d"/}"
+			while IFS= read -r inc; do
+				[ -n "$inc" ] || continue
+				case "$inc" in
+					*.c) printf 'ko\t%s\t%s\n' "$rel" "$(printf "$(tt "inclut un fichier .c (%s) : on n'inclut que des .h" "includes a .c file (%s): only .h files are included")" "$inc")" ;;
+				esac
+			done < <(sed -n 's/^[[:space:]]*#[[:space:]]*include[[:space:]]*"\([^"]*\)".*/\1/p' "$f")
 			if [ "${f##*.}" = c ]; then
-				tdf_inc_code "$f" | grep -Eqw "($sym)" && continue
+				out="$(LC_ALL=C ${CC:-cc} -fsyntax-only -H -Werror=implicit-function-declaration "${dirs[@]}" "$f" 2>&1)"
 			else
-				printf '%s\n' "$tout" | grep -Eqw "($sym)" && continue
+				out="$(printf '#include "%s"\n#include "%s"\n' "$f" "$f" | LC_ALL=C ${CC:-cc} -fsyntax-only -Wall -Wextra -Werror "${dirs[@]}" -x c - 2>&1)"
 			fi
-			printf 'warn\t%s\t%s\n' "$rel" "$(printf "$(tt "<%s> inclus pour rien : aucune de ses fonctions ni de ses types n'est utilisé" "<%s> included for nothing: none of its functions or types is used")" "$inc")"
-		done < <(sed -n 's/^[[:space:]]*#[[:space:]]*include[[:space:]]*<\([^>]*\)>.*/\1/p' "$f")
-		if grep -qw restrict "$f"; then
-			printf 'ko\t%s\t%s\n' "$rel" "$(tt "utilise le mot-clé restrict : le sujet l'interdit dans tes prototypes" "uses the restrict keyword: the subject forbids it in your prototypes")"
-		fi
+			err="$(printf '%s\n' "$out" | grep -m1 'fatal error: .*No such file' | sed -E 's/.*fatal error: ([^:]*):.*/\1/')"
+			[ -n "$err" ] && printf 'ko\t%s\t%s\n' "$rel" "$(printf "$(tt "#include \"%s\" introuvable depuis ce fichier" "#include \"%s\" cannot be found from this file")" "$err")"
+			if [ "${f##*.}" = c ]; then
+				while IFS= read -r fn; do
+					[ -n "$fn" ] || continue
+					h="$(tdf_inc_conseil "$fn")"
+					if [ -n "$h" ]; then
+						printf 'ko\t%s\t%s\n' "$rel" "$(printf "$(tt "utilise %s sans l'avoir déclarée : il manque %s" "uses %s without declaring it: %s is missing")" "$fn" "$h")"
+					else
+						printf 'ko\t%s\t%s\n' "$rel" "$(printf "$(tt "utilise %s sans l'avoir déclarée : il manque l'include du .h qui la déclare" "uses %s without declaring it: the include of the .h that declares it is missing")" "$fn")"
+					fi
+				done < <(printf '%s\n' "$out" | grep -oE "implicit declaration of function '[^']+'" | sed -E "s/.*'([^']+)'/\1/" | sort -u)
+				if [ -z "$err" ] && ! printf '%s\n' "$out" | grep -E '^\.+ ' | sed -E 's/^\.+ //' | grep -q "^$d/\|^\./\|^[^/]"; then
+					printf 'warn\t%s\t%s\n' "$rel" "$(tt "n'inclut aucun .h du projet : si son prototype change, rien ne le compare au .h" "includes no .h of the project: if its prototype changes, nothing compares it with the .h")"
+				fi
+			else
+				if [ -z "$err" ] && printf '%s\n' "$out" | grep -q 'error'; then
+					printf 'ko\t%s\t%s\n' "$rel" "$(printf "$(tt "ne compile pas seul ou inclus deux fois : %s" "does not compile on its own or included twice: %s")" "$(printf '%s\n' "$out" | grep -m1 'error' | sed -E 's/^[^:]*:[0-9]+:[0-9]+: //' | cut -c1-90)")"
+				fi
+				tdf_inc_garde "$f" || printf 'warn\t%s\t%s\n' "$rel" "$(tt "pas de garde d'inclusion (#ifndef ... #define ... en tête du fichier)" "no include guard (#ifndef ... #define ... at the top of the file)")"
+			fi
+			while IFS= read -r inc; do
+				[ -n "$inc" ] || continue
+				sym="$(tdf_inc_symboles "$inc")"
+				[ -n "$sym" ] || continue
+				if [ "${f##*.}" = c ]; then
+					tdf_inc_code "$f" | grep -Eqw "($sym)" && continue
+				else
+					printf '%s\n' "$tout" | grep -Eqw "($sym)" && continue
+				fi
+				printf 'warn\t%s\t%s\n' "$rel" "$(printf "$(tt "<%s> inclus pour rien : aucune de ses fonctions ni de ses types n'est utilisé" "<%s> included for nothing: none of its functions or types is used")" "$inc")"
+			done < <(sed -n 's/^[[:space:]]*#[[:space:]]*include[[:space:]]*<\([^>]*\)>.*/\1/p' "$f")
+			if grep -qw restrict "$f"; then
+				printf 'ko\t%s\t%s\n' "$rel" "$(tt "utilise le mot-clé restrict : le sujet l'interdit dans tes prototypes" "uses the restrict keyword: the subject forbids it in your prototypes")"
+			fi
+		) > "$tmp/$n" &
+		pids+=($!)
 	done
+	for p in ${pids[@]+"${pids[@]}"}; do wait "$p"; done
+	i=0
+	while [ "$i" -lt "$n" ]; do
+		i=$((i + 1))
+		[ -f "$tmp/$i" ] && cat "$tmp/$i"
+	done
+	rm -rf "$tmp"
 }
 
 tdf_noms_params() {

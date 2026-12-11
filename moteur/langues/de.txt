@@ -2916,3 +2916,187 @@ Help Splatch with anonymous totals, at most once a day. Enter to see what is cou
 another exercise	andere Aufgabe
 another exercise of the same level	eine andere Aufgabe derselben Stufe
   %sskip, trace: with a code (command: code YOUR_CODE)%s\n\n	  %sskip, trace: mit einem Code (Befehl: code DEIN_CODE)%s\n\n
+test your push_swap	teste dein push_swap
+Test my push_swap       	Mein push_swap testen       
+Errors, small and big stacks, subject levels, --bench, adaptive thresholds	Fehler, kleine und große Stapel, Stufen des Themas, --bench, adaptive Schwellen
+ · your list %d/%d	 · deine Liste %d/%d
+   %sTraining · pick your exercises%s	   %sTraining · wähle deine Aufgaben%s
+\n   %s%d checked out of %d · they come in the order of the list, then it starts again%s\n\n	\n   %s%d von %d markiert · sie kommen in der Reihenfolge der Liste, dann beginnt es von vorn%s\n\n
+%s%sConfirm%s\n	%s%sBestätigen%s\n
+%sUncheck everything%s\n	%sAlles abwählen%s\n
+%s%s Level %d%s %s· the whole level%s\n	%s%s Stufe %d%s %s· die ganze Stufe%s\n
+✓ already passed	✓ schon bestanden
+\n  %s↑ ↓ pick   Enter or Space check   ◀ ▶ previous, next level   Esc confirm%s\n	\n  %s↑ ↓ wählen   Enter oder Leertaste markieren   ◀ ▶ vorige, nächste Stufe   Esc bestätigen%s\n
+%d chosen	%d gewählt
+at random	zufällig
+Enter: the list of every exercise, check the ones you want to work on. Nothing checked: at random in the level.	Enter: die Liste aller Aufgaben, markiere die, an denen du arbeiten willst. Nichts markiert: zufällig in der Stufe.
+test the push_swap in this folder	das push_swap in diesem Ordner testen
+file not found	Datei nicht gefunden
+No Makefile: nothing to build.	Kein Makefile: nichts zu bauen.
+Makefile: NAME, all, clean, fclean, re	Makefile: NAME, all, clean, fclean, re
+not found:	nicht gefunden:
+Makefile: -Wall -Wextra -Werror	Makefile: -Wall -Wextra -Werror
+missing:	fehlt:
+Makefile: the subject asks for cc	Makefile: das Thema verlangt cc
+the subject (chapter 7) requires it	das Thema (Kapitel 7) verlangt es
+imposed 1st line	vorgeschriebene 1. Zeile
+1st line not in italics	1. Zeile nicht kursiv
+section %s missing	Abschnitt %s fehlt
+README.md: explanation of the algorithms not found	README.md: Erklärung der Algorithmen nicht gefunden
+the subject wants the algorithms, the adaptive thresholds and their complexity; the tester does not judge the content	das Thema will die Algorithmen, die adaptiven Schwellen und ihre Komplexität; der Tester bewertet den Inhalt nicht
+README.md: use of AI not found	README.md: Nutzung der KI nicht gefunden
+the Resources section must say how AI was used, and for which parts	der Abschnitt Resources muss sagen, wie KI genutzt wurde und für welche Teile
+README.md: only one login on the 1st line	README.md: nur ein Login in der 1. Zeile
+push_swap is a pair project: both logins and each one's share must appear	push_swap ist ein Paarprojekt: beide Logins und der Anteil jedes Einzelnen müssen erscheinen
+garbage file: %s	überflüssige Datei: %s
+Build	Kompilierung
+The tester could not build its checker:	Der Tester konnte seinen Prüfer nicht bauen:
+make builds push_swap	make baut push_swap
+external functions: read, write, malloc, free, exit	externe Funktionen: read, write, malloc, free, exit
+forbidden:	verboten:
+call to%s	Aufruf von%s
+often added by the compiler (big array set to zero, struct copy): check it is not a call written by hand	oft vom Compiler hinzugefügt (großes Array auf null, Kopie einer struct): prüfe, dass es kein von Hand geschriebener Aufruf ist
+global variables: no .o found, not checked	globale Variablen: kein .o gefunden, nicht geprüft
+no global variable	keine globale Variable
+found:	gefunden:
+static variable outside functions: %s	static-Variable außerhalb der Funktionen: %s
+the subject forbids global variables: a file static is one for many evaluators, unless it is const	das Thema verbietet globale Variablen: eine Datei-static ist für viele Prüfer eine, außer sie ist const
+libft/ built by the Makefile	libft/ vom Makefile gebaut
+the subject wants the Makefile to build the libft with its own Makefile	das Thema will, dass das Makefile die libft mit ihrem eigenen Makefile baut
+crash (signal %s: 11 = segfault, 6 = abort, 7 or 10 = bus error)	Absturz (Signal %s: 11 = segfault, 6 = abort, 7 oder 10 = bus error)
+time limit exceeded: infinite loop or far too slow	Zeitlimit überschritten: Endlosschleife oder viel zu langsam
+huge output (more than 64 MB): a loop that prints forever	riesige Ausgabe (mehr als 64 MB): eine Schleife, die endlos ausgibt
+cannot run ./push_swap	./push_swap kann nicht gestartet werden
+line %s: '%s' is not an operation (sa sb ss pa pb ra rb rr rra rrb rrr, one per line)	Zeile %s: '%s' ist keine Operation (sa sb ss pa pb ra rb rr rra rrb rrr, eine pro Zeile)
+at the end, stack b is not empty (%s number(s))	am Ende ist Stapel b nicht leer (%s Zahl(en))
+at the end, stack a is not sorted: %s comes before %s (position %s)	am Ende ist Stapel a nicht sortiert: %s steht vor %s (Position %s)
+Arguments and errors	Argumente und Fehler
+no argument: prints nothing	kein Argument: gibt nichts aus
+got: %s	erhalten: %s
+Error is written on standard output: it must go to standard error (fd 2)	Error wird auf die Standardausgabe geschrieben: es muss auf die Fehlerausgabe (fd 2)
+expected: Error on standard error and nothing else · got on standard output: %s	erwartet: Error auf der Fehlerausgabe und sonst nichts · erhalten auf der Standardausgabe: %s
+expected on standard error: Error\\n · got: %s	erwartet auf der Fehlerausgabe: Error\\n · erhalten: %s
+nothing	nichts
+not an integer: 0 one 2 3	keine ganze Zahl: 0 one 2 3
+not an integer: 1 2a 3	keine ganze Zahl: 1 2a 3
+not an integer: 4.2	keine ganze Zahl: 4.2
+lone sign: + and -	Vorzeichen allein: + und -
+duplicate: 3 2 3	Duplikat: 3 2 3
+duplicates far apart	weit entfernte Duplikate
+outside int: 2147483648	außerhalb von int: 2147483648
+outside int: -2147483649	außerhalb von int: -2147483649
+outside int: 99999999999999999999	außerhalb von int: 99999999999999999999
+outside int that wraps back into int: 4294967297	außerhalb von int, fällt zurück in int: 4294967297
+int limits: 2147483647 -2147483648 0	Grenzen von int: 2147483647 -2147483648 0
+your program prints Error	dein Programm gibt Error aus
+your program sorts (%s moves)	dein Programm sortiert (%s Züge)
+your program prints nothing	dein Programm gibt nichts aus
+output: %s %s	Ausgabe: %s %s
+the subject does not decide: be ready to explain it at evaluation	das Thema legt es nicht fest: sei bereit, es bei der Bewertung zu erklären
+empty argument: ""	leeres Argument: ""
+every number in one argument: "3 2 1"	alle Zahlen in einem Argument: "3 2 1"
+plus sign: +5 3	Pluszeichen: +5 3
+-0 and 0: duplicate or not?	-0 und 0: Duplikat oder nicht?
+unknown option: --vite 3 2 1	unbekannte Option: --vite 3 2 1
+Already sorted: nothing to print	Schon sortiert: nichts auszugeben
+%s: no move	%s: kein Zug
+%s move(s) printed although the stack is already sorted: the subject wants the smallest list possible	%s Zug/Züge ausgegeben, obwohl der Stapel schon sortiert ist: das Thema will die kürzeste mögliche Liste
+1 2 3 4 5 with a forced strategy: useless moves	1 2 3 4 5 mit erzwungener Strategie: unnötige Züge
+Small stacks: every possible order	Kleine Stapel: alle möglichen Reihenfolgen
+2 numbers: %s move(s)	2 Zahlen: %s Zug/Züge
+%s numbers: the %s orders	%s Zahlen: die %s Reihenfolgen
+%s numbers: the %s orders are sorted, %s moves at most	%s Zahlen: die %s Reihenfolgen sind sortiert, höchstens %s Züge
+the worst: %s · average %s moves	der schlechteste: %s · Durchschnitt %s Züge
+small stacks: the subject sets no move limit	kleine Stapel: das Thema setzt keine Zuggrenze
+many evaluators expect 3 moves at most for 3 numbers and 12 for 5: aim for these values	viele Prüfer erwarten höchstens 3 Züge für 3 Zahlen und 12 für 5: ziele auf diese Werte
+%s random numbers · %s runs	%s zufällige Zahlen · %s Durchläufe
+%s numbers: failing	%s Zahlen: fehlgeschlagen
+numbers: %s	Zahlen: %s
+%s numbers: %s run(s) badly sorted out of %s	%s Zahlen: %s von %s Durchläufen falsch sortiert
+%s numbers: the %s runs are correctly sorted	%s Zahlen: die %s Durchläufe sind richtig sortiert
+excellent (less than %s)	ausgezeichnet (weniger als %s)
+good (less than %s)	gut (weniger als %s)
+pass (less than %s)	bestanden (weniger als %s)
+%s numbers: %s moves at worst · level %s	%s Zahlen: %s Züge im schlechtesten Fall · Stufe %s
+best %s · average %s · worst %s · slowest %s ms	beste %s · Durchschnitt %s · schlechteste %s · langsamste %s ms
+%s numbers: %s moves at worst, you need less than %s to pass	%s Zahlen: %s Züge im schlechtesten Fall, du brauchst weniger als %s zum Bestehen
+%s numbers: %s %% of the runs under %s	%s Zahlen: %s %% der Durchläufe unter %s
+at evaluation, a few random draws decide: aim for 100 %	bei der Bewertung entscheiden ein paar Zufallsziehungen: ziele auf 100 %
+Strategy selector	Strategiewahl
+--%s: %s numbers	--%s: %s Zahlen
+--%s sorts 5, 100 and 500 numbers	--%s sortiert 5, 100 und 500 Zahlen
+moves at worst: 5 numbers %s · 100 numbers %s · 500 numbers %s	Züge im schlechtesten Fall: 5 Zahlen %s · 100 Zahlen %s · 500 Zahlen %s
+not recognised	nicht erkannt
+--bench mode	--bench-Modus
+without --bench: nothing on standard error	ohne --bench: nichts auf der Fehlerausgabe
+the bench is printed although --bench is not given	der Bench wird ausgegeben, obwohl --bench fehlt
+--bench: 100 numbers	--bench: 100 Zahlen
+with --bench, the moves must stay alone on standard output	mit --bench müssen die Züge allein auf der Standardausgabe bleiben
+no [bench] line on standard error · got: %s	keine [bench]-Zeile auf der Fehlerausgabe · erhalten: %s
+unreadable disorder: '%s'	unlesbare Unordnung: '%s'
+disorder: %s printed, %s%% expected	Unordnung: %s ausgegeben, %s%% erwartet
+total_ops: %s printed, %s real moves	total_ops: %s ausgegeben, %s echte Züge
+%s: missing	%s: fehlt
+%s: %s printed, %s real	%s: %s ausgegeben, %s echt
+strategy without a readable complexity class: '%s'	Strategie ohne lesbare Komplexitätsklasse: '%s'
+--bench: disorder, strategy, total and the 11 operations right	--bench: Unordnung, Strategie, Summe und die 11 Operationen richtig
+disorder %s · %s · %s moves	Unordnung %s · %s · %s Züge
+--bench: disorder format	--bench: Format der Unordnung
+the subject shows a percentage with two decimals (49.93%%) · got: %s	das Thema zeigt einen Prozentsatz mit zwei Nachkommastellen (49.93%%) · erhalten: %s
+--bench --%s: announced strategy	--bench --%s: angekündigte Strategie
+expected %s · got: %s	erwartet %s · erhalten: %s
+--bench --%s: strategy name	--bench --%s: Name der Strategie
+got: %s · the name must let you recognise the chosen strategy	erhalten: %s · der Name muss die gewählte Strategie erkennen lassen
+--bench --%s: %s	--bench --%s: %s
+options in the other order: --adaptive --bench	Optionen in der anderen Reihenfolge: --adaptive --bench
+the subject does not set the order of the options, but an evaluator may try it	das Thema legt die Reihenfolge der Optionen nicht fest, aber ein Prüfer kann es ausprobieren
+Adaptive mode: disorder thresholds	Adaptiver Modus: Schwellen der Unordnung
+no readable --bench: threshold not checked	kein lesbares --bench: Schwelle nicht geprüft
+disorder %s%% · %s	Unordnung %s%% · %s
+disorder %s%%: the subject requires %s · got: %s	Unordnung %s%%: das Thema verlangt %s · erhalten: %s
+disorder 10 %: O(n²)	Unordnung 10 %: O(n²)
+disorder 35 %: O(n√n)	Unordnung 35 %: O(n√n)
+disorder 80 %: O(n log n)	Unordnung 80 %: O(n log n)
+disorder exactly 20 % (2 1 3 5 4): O(n√n)	Unordnung genau 20 % (2 1 3 5 4): O(n√n)
+disorder exactly 50 % (4 3 1 2 5): O(n log n)	Unordnung genau 50 % (4 3 1 2 5): O(n log n)
+disorder 100 % (5 4 3 2 1): O(n log n)	Unordnung 100 % (5 4 3 2 1): O(n log n)
+valgrind not found: leaks not checked	valgrind nicht gefunden: Lecks nicht geprüft
+install valgrind for this test	installiere valgrind für diesen Test
+memory error:	Speicherfehler:
+valgrind: error (duplicate)	valgrind: Fehler (Duplikat)
+valgrind: error (not an integer)	valgrind: Fehler (keine ganze Zahl)
+valgrind: 5 numbers	valgrind: 5 Zahlen
+valgrind: 100 numbers	valgrind: 100 Zahlen
+no relink: a 2nd make rebuilds nothing	kein Relink: ein 2. make baut nichts neu
+not among the files to hand in (Makefile, *.h, *.c)	nicht unter den abzugebenden Dateien (Makefile, *.h, *.c)
+!push_swap|Tests your push_swap: errors, every small stack, 100 and 500 numbers, --bench, adaptive mode, step by step.	!push_swap|Testet dein push_swap: Fehler, alle kleinen Stapel, 100 und 500 Zahlen, --bench, adaptiver Modus, Schritt für Schritt.
+push_swap|Tests your push_swap: errors, every small stack, 100 and 500 numbers, --bench, adaptive mode, step by step.	push_swap|Testet dein push_swap: Fehler, alle kleinen Stapel, 100 und 500 Zahlen, --bench, adaptiver Modus, Schritt für Schritt.
+~push_swap|Put your push_swap folder next to the tester to enable it.	~push_swap|Lege deinen push_swap-Ordner neben den Tester, um ihn zu aktivieren.
+Crash: the subject forbids segfault, bus error and double free, even on a strange input.	Absturz: das Thema verbietet segfault, bus error und double free, selbst bei seltsamer Eingabe.
+%d numbers: worst %d · average %d	%d Zahlen: schlechteste %d · Durchschnitt %d
+… and %d more	… und %d weitere
+STEP BY STEP · move %d of %d · %s	SCHRITT FÜR SCHRITT · Zug %d von %d · %s
+STEP BY STEP · start · %d moves	SCHRITT FÜR SCHRITT · Anfang · %d Züge
+Stop: the next line is not an operation.	Halt: die nächste Zeile ist keine Operation.
+End: stack a is sorted, stack b is empty.	Ende: Stapel a ist sortiert, Stapel b ist leer.
+End: it is not sorted.	Ende: es ist nicht sortiert.
+stack a	Stapel a
+stack b	Stapel b
+Space: pause   ◀ ▶ one move   ▲ ▼ speed   Esc: back	Leertaste: Pause   ◀ ▶ ein Zug   ▲ ▼ Tempo   Esc: zurück
+◀ ▶ one move   Space: play   ▲ ▼ speed   Enter: jump to the end   Esc: back	◀ ▶ ein Zug   Leertaste: abspielen   ▲ ▼ Tempo   Enter: zum Ende springen   Esc: zurück
+PUSH_SWAP RESULTS · test interrupted	PUSH_SWAP-ERGEBNISSE · Test abgebrochen
+PUSH_SWAP RESULTS  ·  %d OK  ·  %d failing  ·  %d for info	PUSH_SWAP-ERGEBNISSE  ·  %d OK  ·  %d fehlgeschlagen  ·  %d zur Info
+ Enter: watch step by step 	 Enter: Schritt für Schritt ansehen 
+No result: run the test of your push_swap again.	Kein Ergebnis: starte den Test deines push_swap neu.
+▲ ▼ pick   Enter: step by step (▸)   n: norminette   Esc: back to the menu	▲ ▼ wählen   Enter: Schritt für Schritt (▸)   n: norminette   Esc: zurück zum Menü
+Test my project|Pick the folder of your Libft, ft_printf, get_next_line or push_swap. '.': the folder you are in.	Mein Projekt testen|Wähle den Ordner deiner Libft, ft_printf, get_next_line oder push_swap. „.“: der Ordner, in dem du bist.
+The push_swap update, the tester's last C project.\n\nInside:\n• a full tester for push_swap, which has no moulinette\n• every sort replayed step by step, stacks drawn\n• the exam: pick your exercises from a list\n• tests up to 3 times faster, without removing a single one\n\nThe Christmas challenges stay open until December 25.\n\n◀ ▶ to turn the pages.	Das push_swap-Update, das letzte C-Projekt des Testers.\n\nDabei:\n• ein vollständiger Tester für push_swap, das keine Moulinette hat\n• jede Sortierung Schritt für Schritt abgespielt, mit gezeichneten Stapeln\n• die Prüfung: wähle deine Aufgaben aus einer Liste\n• Tests bis zu 3-mal schneller, ohne einen einzigen zu streichen\n\nDie Weihnachtsaufgaben bleiben bis zum 25. Dezember offen.\n\n◀ ▶ zum Blättern.
+The push_swap tester	Der push_swap-Tester
+Test my project › your push_swap folder, recognised by its Makefile.\n\nWhat is checked:\n• the submission: Makefile, README, Norm, allowed functions, global variables\n• errors: Error on standard error, duplicates, outside int\n• every stack of 3, 4 and 5 numbers\n• 100 and 500 numbers, with the subject's levels\n• --simple, --medium, --complex, --adaptive and --bench\n• leaks, with valgrind\n\nThe tester says what breaks, never how to write it.	Mein Projekt testen › dein push_swap-Ordner, erkannt an seinem Makefile.\n\nWas geprüft wird:\n• die Abgabe: Makefile, README, Norm, erlaubte Funktionen, globale Variablen\n• die Fehler: Error auf der Fehlerausgabe, Duplikate, außerhalb von int\n• alle Stapel mit 3, 4 und 5 Zahlen\n• 100 und 500 Zahlen, mit den Stufen des Themas\n• --simple, --medium, --complex, --adaptive und --bench\n• Lecks, mit valgrind\n\nDer Tester sagt, was kaputtgeht, nie wie man es schreibt.
+Step by step	Schritt für Schritt
+In the results, a line marked ▸ keeps your program's moves. Enter: stacks a and b are replayed move by move, each number as a coloured bar.\n\n◀ ▶ one move, Space play or pause, ▲ ▼ speed, Enter jumps to the end.\n\nAt the end, the tester says whether stack a is sorted, or at which move it stops. Enough to see where your algorithm loses moves.	In den Ergebnissen speichert eine mit ▸ markierte Zeile die Züge deines Programms. Enter: die Stapel a und b werden Zug für Zug abgespielt, jede Zahl als farbiger Balken.\n\n◀ ▶ ein Zug, Leertaste abspielen oder Pause, ▲ ▼ Tempo, Enter springt zum Ende.\n\nAm Ende sagt der Tester, ob Stapel a sortiert ist oder bei welchem Zug es stoppt. So siehst du, wo dein Algorithmus Züge verliert.
+Exam: your list	Prüfung: deine Liste
+C exam › Mode training › Exercises: the list of every exercise, level by level. Check the ones you want to work on; the ones already passed carry a ✓.\n\nThey come in the order of your list, then it starts again. Nothing checked: at random in the level, as before.\n\nYour list is kept for next time.	Prüfung in C › Modus Training › Aufgaben: die Liste aller Aufgaben, Stufe für Stufe. Markiere die, an denen du arbeiten willst; schon bestandene tragen ein ✓.\n\nSie kommen in der Reihenfolge deiner Liste, dann beginnt es von vorn. Nichts markiert: zufällig in der Stufe, wie bisher.\n\nDeine Liste bleibt für das nächste Mal gespeichert.
+Faster	Schneller
+Tests now run in parallel, without removing a single one:\n\n• Libft: 11.0 s → 8.3 s\n• ft_printf: 15.4 s → 9.4 s\n• get_next_line: 20.1 s → 7.6 s\n• push_swap: about 7 s for a clean project\n\nMeasured on the same PC. Same tests, same reliability.	Die Tests laufen jetzt parallel, ohne einen einzigen zu streichen:\n\n• Libft: 11,0 s → 8,3 s\n• ft_printf: 15,4 s → 9,4 s\n• get_next_line: 20,1 s → 7,6 s\n• push_swap: etwa 7 s für ein sauberes Projekt\n\nAuf demselben PC gemessen. Gleiche Tests, gleiche Zuverlässigkeit.
+The testeur des fous tests your Libft, ft_printf, get_next_line and push_swap like the moulinette, and trains you for the exam. Everything works with the arrows: ↑ ↓ to pick, Enter to confirm, Esc to go back.	Der testeur des fous testet deine Libft, dein ft_printf, dein get_next_line und dein push_swap wie die Moulinette und trainiert dich für die Prüfung. Alles geht mit den Pfeiltasten: ↑ ↓ wählen, Enter bestätigen, Esc zurück.

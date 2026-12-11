@@ -211,7 +211,15 @@ int	tdf_menu_tester(const char *train, const char *other, const char *other_labe
 			"get_next_line|Tests your get_next_line with 7 BUFFER_SIZE values, stdin, pipes, read and malloc errors.")
 		: L("~get_next_line|Range ton dossier get_next_line à côté du testeur pour l'activer.",
 			"~get_next_line|Put your get_next_line folder next to the tester to enable it.");
-	items[7] = L("~push_swap               (plus tard)", "~push_swap               (later)");
+	if (module_dispo("push_swap"))
+		items[7] = tdf_nouveau("3.9")
+			? L("!push_swap|Teste ton push_swap : erreurs, toutes les petites piles, 100 et 500 nombres, --bench, mode adaptatif, pas à pas.",
+				"!push_swap|Tests your push_swap: errors, every small stack, 100 and 500 numbers, --bench, adaptive mode, step by step.")
+			: L("push_swap|Teste ton push_swap : erreurs, toutes les petites piles, 100 et 500 nombres, --bench, mode adaptatif, pas à pas.",
+				"push_swap|Tests your push_swap: errors, every small stack, 100 and 500 numbers, --bench, adaptive mode, step by step.");
+	else
+		items[7] = L("~push_swap|Range ton dossier push_swap à côté du testeur pour l'activer.",
+			"~push_swap|Put your push_swap folder next to the tester to enable it.");
 	while (1)
 	{
 		i = tdf_list_menu(L("TESTER", "TEST"), items, 8, &sel, NULL);
@@ -227,7 +235,9 @@ int	tdf_menu_tester(const char *train, const char *other, const char *other_labe
 			return (module_switch("banque"));
 		if (i == 6 && module_dispo("gnl"))
 			return (module_switch("gnl"));
-		if (i == 3 || i == 6)
+		if (i == 7 && module_dispo("push_swap"))
+			return (module_switch("push_swap"));
+		if (i == 3 || i == 6 || i == 7)
 			not_yet(L("range ce projet à côté du testeur, puis relance", "put that project next to the tester, then relaunch"));
 		else
 			not_yet(L("ce module arrive dans une prochaine version", "this module comes in a later version"));
@@ -554,8 +564,8 @@ void	tdf_tuto(void)
 	titres[4] = L("Chevalier, Lore et Stats", "Knight, Lore and Stats");
 	titres[5] = L("Mode correction", "Grading mode");
 	titres[6] = L("Paramètres", "Settings");
-	textes[0] = L("Le testeur des fous teste ta Libft, ton ft_printf et ton get_next_line comme la moulinette, et t'entraîne à l'exam. Tout se fait aux flèches : ↑ ↓ pour choisir, Entrée pour valider, Échap pour revenir.",
-			"The testeur des fous tests your Libft, ft_printf and get_next_line like the moulinette, and trains you for the exam. Everything works with the arrows: ↑ ↓ to pick, Enter to confirm, Esc to go back.");
+	textes[0] = L("Le testeur des fous teste ta Libft, ton ft_printf, ton get_next_line et ton push_swap comme la moulinette, et t'entraîne à l'exam. Tout se fait aux flèches : ↑ ↓ pour choisir, Entrée pour valider, Échap pour revenir.",
+			"The testeur des fous tests your Libft, ft_printf, get_next_line and push_swap like the moulinette, and trains you for the exam. Everything works with the arrows: ↑ ↓ to pick, Enter to confirm, Esc to go back.");
 	textes[1] = L("Le menu liste les projets trouvés dans ce dossier ou à côté du testeur. Choisis-en un : tests des fonctions, fuites mémoire, Norme, fichiers parasites et audit de la moulinette. Pour un projet rangé ailleurs, « Tester un autre dossier » te laisse parcourir ton PC avec Tab, comme dans zsh.",
 			"The menu lists the projects found in this folder or next to the tester. Pick one: function tests, memory leaks, the Norm, garbage files and the moulinette audit. For a project stored elsewhere, 'Test another folder' lets you browse your PC with Tab, like in zsh.");
 	textes[2] = L("Examen blanc de 3 h, série d'exercices ou entraînement libre. Tu écris ton code dans un autre terminal, puis tu tapes grademe dans l'examshell. Une commande mal tapée ? Le testeur te propose la bonne.",
@@ -740,20 +750,20 @@ void	tdf_nouveautes(void)
 		L("Merci d'utiliser le testeur des fous. Une idée, un bug, une question ?", "Thanks for using the testeur des fous. An idea, a bug, a question?"),
 		L("Viens sur le serveur Discord, le lien est aussi en bas du menu principal :", "Join the Discord server, the link is also at the bottom of the main menu:"));
 	p[0] = (t_news){L("Bienvenue", "Welcome"),
-		L("La mise à jour de Noël. Du 1er au 25 décembre, un défi par jour t'attend dans le menu.\n\nAu programme :\n• 25 défis de Noël, inventés pour l'occasion, dans les 8 langues\n• ft_noel, le boss du 25 décembre, et ses 3 crans de vie\n• une tenue de Noël à gagner pièce par pièce, et un badge\n• une promo chaque semaine dans la boutique\n• le bonnet du fou et un peu de neige\n\n◀ ▶ pour tourner les pages.",
-			"The Christmas update. From December 1 to 25, a challenge a day waits for you in the menu.\n\nInside:\n• 25 Christmas challenges, made for the occasion, in the 8 languages\n• ft_noel, the December 25 boss, and its 3 notches of life\n• a Christmas outfit to win piece by piece, and a badge\n• a deal every week in the shop\n• the fool's hat and a little snow\n\n◀ ▶ to turn the pages."), 1, 0, 0};
-	p[1] = (t_news){L("Les défis de Noël", "The Christmas challenges"),
-		L("Menu › Défis de Noël : un calendrier de 25 cases. Chaque jour de décembre ouvre un nouveau défi, du niveau 1 au niveau 4.\n\nEntrée sur une case ouvre le sujet. Écris ton code dans le dossier indiqué, puis « Corriger mon code » : le même correcteur que l'exam, mémoire comprise.\n\nUn défi réussi le jour de son ouverture rapporte des Octets en plus.\n\nLe 27 décembre, le calendrier se range : les 25 défis restent dans la Banque d'exercices, onglet Noël.",
-			"Menu › Christmas challenges: a calendar of 25 boxes. Each day of December opens a new challenge, from level 1 to level 4.\n\nEnter on a box opens the subject. Write your code in the given folder, then 'Grade my code': the same grader as the exam, memory included.\n\nA challenge passed on the day it opens earns extra Octets.\n\nOn December 27, the calendar is put away: the 25 challenges stay in the Exercise bank, Christmas tab."), 1, 0, 3};
-	p[2] = (t_news){L("Le boss ft_noel", "The ft_noel boss"),
-		L("Le 25 décembre, la dernière case cache ft_noel : la lettre, la tournée des maisons et la hotte, dans un seul programme.\n\nIl a 3 crans de vie. À chaque correction, le testeur montre combien tu en as enlevé, et combien de tests passent.\n\nTous ses tests réussis, sans fuite : il est vaincu.",
-			"On December 25, the last box hides ft_noel: the letter, the round of the houses and the sack, in a single program.\n\nIt has 3 notches of life. At each grading, the tester shows how many you took, and how many tests pass.\n\nAll its tests passed, with no leak: it is defeated."), 1, 0, 0};
-	p[3] = (t_news){L("La tenue de Noël", "The Christmas outfit"),
-		L("Elle ne s'achète pas : elle se gagne.\n\n• 5 défis réussis : le bonnet de Noël\n• 10 : l'écharpe de Noël\n• 15 : la cape rouge\n• 20 : l'aura de neige\n• 25 : l'épée sucre d'orge\n\nLes 25 défis réussis donnent aussi le badge « Calendrier de Noël 2026 » (Stats › Badges) et un petit bonnet sous ton chevalier, dans le menu principal : ◀ pour le voir.",
-			"It cannot be bought: it is won.\n\n• 5 challenges passed: the Christmas hat\n• 10: the Christmas scarf\n• 15: the red cape\n• 20: the snow aura\n• 25: the candy cane sword\n\nAll 25 challenges passed also give the 'Christmas calendar 2026' badge (Stats › Badges) and a small hat under your knight, in the main menu: ◀ to see it."), 1, 18, 1};
-	p[4] = (t_news){L("Les promos de la semaine", "The deals of the week"),
-		L("Chaque lundi, une collection entière passe à -20 %, avec une pièce d'une autre collection, jusqu'au dimanche.\n\nDans la boutique, les prix baissés sont marqués « -20 % ».",
-			"Every Monday, a whole collection drops to -20 %, along with one piece from another collection, until Sunday.\n\nIn the shop, lowered prices are marked '-20 %'."), 1, tdf_promo_coll(), 1};
+		L("La mise à jour push_swap, le dernier projet en C du testeur.\n\nAu programme :\n• un testeur complet pour push_swap, alors qu'il n'a pas de moulinette\n• chaque tri rejoué pas à pas, piles dessinées\n• l'exam : choisis tes exercices dans une liste\n• des tests jusqu'à 3 fois plus rapides, sans en retirer un seul\n\nLes défis de Noël restent ouverts jusqu'au 25 décembre.\n\n◀ ▶ pour tourner les pages.",
+			"The push_swap update, the tester's last C project.\n\nInside:\n• a full tester for push_swap, which has no moulinette\n• every sort replayed step by step, stacks drawn\n• the exam: pick your exercises from a list\n• tests up to 3 times faster, without removing a single one\n\nThe Christmas challenges stay open until December 25.\n\n◀ ▶ to turn the pages."), 1, 0, 0};
+	p[1] = (t_news){L("Le testeur push_swap", "The push_swap tester"),
+		L("Tester mon projet › ton dossier push_swap, reconnu à son Makefile.\n\nCe qui est vérifié :\n• le rendu : Makefile, README, Norme, fonctions autorisées, variables globales\n• les erreurs : Error sur la sortie d'erreur, doublons, hors int\n• toutes les piles de 3, 4 et 5 nombres\n• 100 et 500 nombres, avec les paliers du sujet\n• --simple, --medium, --complex, --adaptive et --bench\n• les fuites, avec valgrind\n\nLe testeur dit ce qui casse, jamais comment l'écrire.",
+			"Test my project › your push_swap folder, recognised by its Makefile.\n\nWhat is checked:\n• the submission: Makefile, README, Norm, allowed functions, global variables\n• errors: Error on standard error, duplicates, outside int\n• every stack of 3, 4 and 5 numbers\n• 100 and 500 numbers, with the subject's levels\n• --simple, --medium, --complex, --adaptive and --bench\n• leaks, with valgrind\n\nThe tester says what breaks, never how to write it."), 1, 0, 0};
+	p[2] = (t_news){L("Pas à pas", "Step by step"),
+		L("Dans les résultats, une ligne marquée ▸ garde les coups de ton programme. Entrée : les piles a et b se rejouent coup par coup, chaque nombre en barre de couleur.\n\n◀ ▶ un coup, Espace lecture ou pause, ▲ ▼ vitesse, Entrée saute à la fin.\n\nÀ la fin, le testeur dit si la pile a est triée, ou à quel coup ça s'arrête. De quoi voir où ton algorithme perd des coups.",
+			"In the results, a line marked ▸ keeps your program's moves. Enter: stacks a and b are replayed move by move, each number as a coloured bar.\n\n◀ ▶ one move, Space play or pause, ▲ ▼ speed, Enter jumps to the end.\n\nAt the end, the tester says whether stack a is sorted, or at which move it stops. Enough to see where your algorithm loses moves."), 1, 0, 0};
+	p[3] = (t_news){L("Exam : ta liste", "Exam: your list"),
+		L("Exam en C › Mode entraînement › Exercices : la liste de tous les exercices, niveau par niveau. Coche ceux que tu veux travailler ; ceux déjà réussis portent un ✓.\n\nIls arrivent dans l'ordre de ta liste, puis elle recommence. Rien de coché : au hasard dans le niveau, comme avant.\n\nTa liste est gardée pour la prochaine fois.",
+			"C exam › Mode training › Exercises: the list of every exercise, level by level. Check the ones you want to work on; the ones already passed carry a ✓.\n\nThey come in the order of your list, then it starts again. Nothing checked: at random in the level, as before.\n\nYour list is kept for next time."), 1, 0, 0};
+	p[4] = (t_news){L("Plus rapide", "Faster"),
+		L("Les tests tournent maintenant en parallèle, sans en retirer un seul :\n\n• Libft : 11,0 s → 8,3 s\n• ft_printf : 15,4 s → 9,4 s\n• get_next_line : 20,1 s → 7,6 s\n• push_swap : environ 7 s pour un projet propre\n\nMesuré sur un même PC. Mêmes tests, même fiabilité.",
+			"Tests now run in parallel, without removing a single one:\n\n• Libft: 11.0 s → 8.3 s\n• ft_printf: 15.4 s → 9.4 s\n• get_next_line: 20.1 s → 7.6 s\n• push_swap: about 7 s for a clean project\n\nMeasured on the same PC. Same tests, same reliability."), 1, 0, 0};
 	p[5] = (t_news){L("Et maintenant ?", "What now?"), discord, 1, 0, 0};
 	k = 0;
 	sel = 0;
@@ -1022,11 +1032,44 @@ typedef struct s_ent
 	int		section;
 }	t_ent;
 
+static int	est_push_swap(const char *p)
+{
+	char	f[800];
+	char	l[300];
+	char	*q;
+	FILE	*m;
+	int		ok;
+
+	snprintf(f, sizeof(f), "%s/Makefile", p);
+	m = fopen(f, "r");
+	ok = 0;
+	while (m && !ok && fgets(l, sizeof(l), m))
+	{
+		if (strncmp(l, "NAME", 4))
+			continue ;
+		for (q = l + 4; *q == ' ' || *q == '\t' || *q == ':' || *q == '?' || *q == '+'; q++)
+			;
+		if (*q++ != '=')
+			continue ;
+		while (*q == ' ' || *q == '\t')
+			q++;
+		ok = !strncmp(q, "push_swap", 9) && strspn(q + 9, " \t\r\n") == strlen(q + 9);
+	}
+	if (m)
+		fclose(m);
+	return (ok);
+}
+
 static void	type_projet(const char *p, char *tag, size_t n)
 {
 	char	f[800];
 
 	tag[0] = '\0';
+	if (est_push_swap(p))
+	{
+		snprintf(tag, n, "push_swap");
+		return ;
+	}
 	snprintf(f, sizeof(f), "%s/ft_printf.h", p);
 	if (access(f, R_OK) == 0)
 		snprintf(tag, n, "ft_printf");
@@ -1089,7 +1132,7 @@ static int	entrees(t_ent *e, int max)
 			continue ;
 		snprintf(hist[nh].chemin, sizeof(hist[0].chemin), "%s", f[2]);
 		court(f[2], hist[nh].lab, sizeof(hist[0].lab));
-		snprintf(hist[nh].tag, sizeof(hist[0].tag), "%s", !strcmp(f[1], "printf") ? "ft_printf" : !strcmp(f[1], "gnl") ? "get_next_line" : "libft");
+		snprintf(hist[nh].tag, sizeof(hist[0].tag), "%s", !strcmp(f[1], "printf") ? "ft_printf" : !strcmp(f[1], "gnl") ? "get_next_line" : !strcmp(f[1], "push_swap") ? "push_swap" : "libft");
 		t = (time_t)atol(f[0]);
 		tm = localtime(&t);
 		snprintf(hist[nh].info, sizeof(hist[0].info), "%s/%s · %02d/%02d %02dh%02d", f[3], f[4],
@@ -1113,7 +1156,7 @@ static int	entrees(t_ent *e, int max)
 		*q++ = '\0';
 		snprintf(e[n].chemin, sizeof(e[n].chemin), "%s", q);
 		court(q, e[n].lab, sizeof(e[n].lab));
-		snprintf(e[n].tag, sizeof(e[n].tag), "%s", !strcmp(l, "printf") ? "ft_printf" : !strcmp(l, "gnl") ? "get_next_line" : "libft");
+		snprintf(e[n].tag, sizeof(e[n].tag), "%s", !strcmp(l, "printf") ? "ft_printf" : !strcmp(l, "gnl") ? "get_next_line" : !strcmp(l, "push_swap") ? "push_swap" : "libft");
 		e[n].info[0] = '\0';
 		e[n++].section = 2;
 	}

@@ -44,7 +44,7 @@ debug_env() {
 		fi
 		[ -n "$san_d" ] && rm -rf "$san_d"
 		echo "terminal    : TERM=${TERM:-?} TERM_PROGRAM=${TERM_PROGRAM:-?} COLORTERM=${COLORTERM:-?}"
-		echo "taille      : $(tput cols 2>/dev/null || echo ?) x $(tput lines 2>/dev/null || echo ?)"
+		echo "taille      : ${TDF_DBG_TAILLE:-$(tput cols 2>/dev/null || echo ?) x $(tput lines 2>/dev/null || echo ?)}"
 		echo "langue      : ${LANG:-?}"
 		echo "processeurs : $(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo ?)"
 		echo "place libre : $(df -h "$HOME" 2>/dev/null | awk 'NR==2 {print $4}')"
@@ -61,7 +61,8 @@ debug_ouvrir() {
 	export TDF_JOURNAL="$TDF_SESSION/journal.txt"
 	: > "$TDF_JOURNAL"
 	printf '%s\n' "$nom" > "$TDF_DEBUG_DIR/derniere"
-	debug_env "$TDF_SESSION/environnement.txt" "$@"
+	TDF_DBG_TAILLE="$(tput cols 2>/dev/null || echo ?) x $(tput lines 2>/dev/null || echo ?)"
+	( debug_env "$TDF_SESSION/environnement.txt" "$@" ) </dev/null >/dev/null 2>&1 &
 	n=0
 	for s in $(ls -1 "$TDF_DEBUG_DIR/sessions" 2>/dev/null | sort -r); do
 		n=$((n + 1))
