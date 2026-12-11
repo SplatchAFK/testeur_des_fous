@@ -16,7 +16,7 @@ tdf_preuve_tests() {
 			awk -F'\t' '$1 == "T" { n++; if ($3 != "ok") k++ } $1 == "END" { e = 1 } END { print (n == 43 && !k && e) ? 1 : 0 }' "$r" ;;
 		printf)
 			awk -F'\t' '$1 == "C" { n++; k += $5 } $1 == "E" { e = 1 } END { print (n >= 13 && !k && e) ? 1 : 0 }' "$r" ;;
-		gnl)
+		gnl|push_swap)
 			awk -F'\t' '$1 == "F" { f = 1; k += $3 } $1 == "X" { x = 1 } $1 == "L" && $2 == "KO" { k++ } END { print (f && !k && !x) ? 1 : 0 }' "$r" ;;
 		*) echo 0 ;;
 	esac
@@ -32,6 +32,8 @@ tdf_preuve_rendu() {
 			awk -F'\t' '$1 == "S" { n++; if ($2 == "KO") k++ } END { print !n ? 2 : (k ? 0 : 1) }' "$r" ;;
 		gnl)
 			awk -F'\t' '$1 == "L" { n++; if ($2 == "KO") k++ } END { print !n ? 2 : (k ? 0 : 1) }' "$r" ;;
+		push_swap)
+			awk -F'\t' '$1 == "S" { s++ } s == 1 && $1 == "L" { n++; if ($2 != "OK" && $2 != "NOTE" && $2 != "INFO") k++ } END { print !n ? 2 : (k ? 0 : 1) }' "$r" ;;
 		*) echo 2 ;;
 	esac
 }
@@ -61,7 +63,7 @@ tdf_preuve_git() {
 
 tdf_preuve_noter() {
 	local m="$1" teste="$2" vrai="$3" dos="$4" r ligne t f
-	case "$m" in libft|printf|gnl) ;; *) return 0 ;; esac
+	case "$m" in libft|printf|gnl|push_swap) ;; *) return 0 ;; esac
 	r="$dos/derniere/$m.res"
 	[ -f "$r" ] || return 0
 	[ -f "$dos/.module_lance" ] && [ "$dos/.module_lance" -nt "$r" ] && return 0

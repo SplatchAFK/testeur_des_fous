@@ -406,7 +406,7 @@ typedef struct s_preuve
 static const t_jalon	g_jal[8] = {
 	{{"Libft", NULL, NULL}, {"libft", NULL, NULL}, 0, 0, 0},
 	{{"ft_printf", "get_next_line", "Exam"}, {"printf", "gnl", "exam"}, 1, 0, 0},
-	{{"push_swap", NULL, NULL}, {NULL, NULL, NULL}, 0, 1, 0},
+	{{"push_swap", NULL, NULL}, {"push_swap", NULL, NULL}, 0, 1, 0},
 	{{"Python", NULL, NULL}, {NULL, NULL, NULL}, 2, 1, 0},
 	{{NULL, NULL, NULL}, {NULL, NULL, NULL}, 2, 1, 0},
 	{{"Rag against the machine", NULL, NULL}, {NULL, NULL, NULL}, 1, 1, 0},
@@ -417,7 +417,7 @@ static const t_jalon	g_jal[8] = {
 const char	*g_jdef[9] = {"2026-12-12", "2027-01-21", "2027-02-28", "2027-06-14", "2027-10-18",
 	"2028-02-07", "2028-07-10", "2028-10-02", "2028-11-01"};
 
-static t_preuve		g_pv[4];
+static t_preuve		g_pv[5];
 
 static t_rgb	holy_vert(void)
 {
@@ -441,6 +441,8 @@ static int	mod_idx(const char *m)
 		return (2);
 	if (!strcmp(m, "exam"))
 		return (3);
+	if (!strcmp(m, "push_swap"))
+		return (4);
 	return (-1);
 }
 
@@ -468,7 +470,7 @@ static long	holy_empreinte(const char *dir)
 
 static void	holy_charger(void)
 {
-	static const char	*noms[4] = {"libft", "printf", "gnl", "examblanc"};
+	static const char	*noms[5] = {"libft", "printf", "gnl", "examblanc", "push_swap"};
 	char				p[700];
 	char				l[1400];
 	char				*f[12];
@@ -492,7 +494,7 @@ static void	holy_charger(void)
 			f[n++] = c + 1;
 		}
 		k = n >= 9 ? mod_idx(f[0]) : -1;
-		if (k < 0 || k > 2)
+		if (k < 0 || k == 3)
 			continue ;
 		t = atol(f[2]);
 		if (g_pv[k].ok && t < g_pv[k].t)
@@ -519,7 +521,7 @@ static void	holy_charger(void)
 	}
 	if (fp)
 		fclose(fp);
-	for (k = 0; k < 4; k++)
+	for (k = 0; k < 5; k++)
 	{
 		if (g_pv[k].ok)
 		{
@@ -533,7 +535,7 @@ static void	holy_charger(void)
 
 static void	holy_intra(int k, int oui)
 {
-	static const char	*noms[4] = {"libft", "printf", "gnl", "exam"};
+	static const char	*noms[5] = {"libft", "printf", "gnl", "exam", "push_swap"};
 	char				p[700];
 	char				l[200];
 	char				out[2000];
@@ -879,10 +881,10 @@ void	screen_holy(void)
 		bgc(theme()->bg);
 		frame();
 		center(1, theme()->accent2, L("H O L Y G R A P H   ·   4 2   N E X T", "H O L Y G R A P H   ·   4 2   N E X T"));
-		for (prets = 0, k = 0; k < 3; k++)
-			prets += holy_etat(k) == 3;
-		snprintf(tmp, sizeof(tmp), L("Common Core · 8 milestones · fin le %.2s/%.2s/%.4s · %d/3 projets prêts",
-				"Common Core · 8 milestones · ends %.2s/%.2s/%.4s · %d/3 projects ready"), d[8] + 8, d[8] + 5, d[8], prets);
+		for (prets = 0, k = 0; k < 5; k++)
+			prets += k != 3 && holy_etat(k) == 3;
+		snprintf(tmp, sizeof(tmp), L("Common Core · 8 milestones · fin le %.2s/%.2s/%.4s · %d/%d projets prêts",
+				"Common Core · 8 milestones · ends %.2s/%.2s/%.4s · %d/%d projects ready"), d[8] + 8, d[8] + 5, d[8], prets, 4);
 		center(2, theme()->dim, tmp);
 		for (k = 0; k < 8; k++)
 		{
