@@ -57,6 +57,21 @@ trap '[ "$GARDER" = 1 ] || rm -rf "$BUILD"' EXIT
 N_OK=0
 N_KO=0
 N_INFO=0
+ECHECS=()
+T_DEBUT="$(date +%s)"
+ps_stats() {
+	local e now st="$HOME/.testeur_des_fous/stats.txt"
+	[ -z "${TDF_SANS_STATS:-}" ] || return 0
+	[ $((N_OK + N_KO)) -gt 0 ] || return 0
+	mkdir -p "$HOME/.testeur_des_fous" 2>/dev/null || return 0
+	now="$T_DEBUT"
+	for e in ${ECHECS[@]+"${ECHECS[@]}"}; do
+		printf 'K %s push_swap %s %s\n' "$now" "$(printf '%s' "${e%|*}" | sed $'s/\x1b\\[[0-9;]*m//g' | tr ' \t' '__' | cut -c1-39)" "${e##*|}" >> "$st"
+	done
+	printf 'R %s push_swap %d %d\n' "$now" "$N_OK" $((N_OK + N_KO)) >> "$st"
+	printf 'D %s push_swap %d\n' "$now" $(( $(date +%s) - now )) >> "$st"
+	chmod 600 "$st" 2>/dev/null
+}
 
 pill() {
 	case "$1" in
@@ -98,7 +113,7 @@ ligne() {
 	case "$st" in
 		OK) N_OK=$((N_OK + 1)) ;;
 		INFO|NOTE) N_INFO=$((N_INFO + 1)) ;;
-		*) N_KO=$((N_KO + 1)) ;;
+		*) N_KO=$((N_KO + 1)); ECHECS+=("$titre|$st") ;;
 	esac
 }
 
@@ -113,11 +128,12 @@ fatal() {
 	printf '\n  %s%s%s%s\n\n' "$F_KO" "$B" "$1" "$R"
 	ps_res "X	$1"
 	tdf_journal "arrêt : $1"
+	ps_stats
 	exit 1
 }
 
 printf '\n  %s╭──────────────────────────────────────────────────────────╮%s\n' "$AC" "$R"
-printf '  %s│%s  %sLE TESTEUR DES FOUS%s · push_swap · v%-21s%s│%s\n' "$AC" "$R" "$B" "$R" "$VERSION" "$AC" "$R"
+printf '  %s│%s  %sLE TESTEUR DES FOUS%s · push_swap %s · v%-16s%s│%s\n' "$AC" "$R" "$B" "$R" "$(tt "BÊTA" "BETA")" "$VERSION" "$AC" "$R"
 printf '  %s╰──────────────────────────────────────────────────────────╯%s\n' "$AC" "$R"
 printf '  %s%s %s%s\n' "$D" "$(tt "projet :" "project:")" "$PROJET" "$R"
 tdf_journal "projet $PROJET"
@@ -419,7 +435,8 @@ erreur() {
 erreur "$(tt "pas un entier : 0 one 2 3" "not an integer: 0 one 2 3")" --adaptive 0 one 2 3
 erreur "$(tt "pas un entier : 1 2a 3" "not an integer: 1 2a 3")" 1 2a 3
 erreur "$(tt "pas un entier : 4.2" "not an integer: 4.2")" 4.2 1
-erreur "$(tt "signe seul : + et -" "lone sign: + and -")" 1 + -
+erreur "$(tt "signe seul : +" "lone sign: +")" 1 +
+erreur "$(tt "signe seul : -" "lone sign: -")" - 2
 erreur "$(tt "doublon : 3 2 3" "duplicate: 3 2 3")" --simple 3 2 3
 erreur "$(tt "doublon loin l'un de l'autre" "duplicates far apart")" 5 8 -1 12 7 0 9 5
 erreur "$(tt "hors int : 2147483648" "outside int: 2147483648")" 1 2147483648
@@ -594,9 +611,9 @@ classe() {
 	local s
 	s="$(printf '%s' "$1" | tr 'A-Z' 'a-z')"
 	case "$s" in
-		*log*) echo nlogn ;;
+		*log*|*linearithm*|*quasilin*) echo nlogn ;;
 		*√*|*sqrt*|*1.5*|*3/2*|*racine*) echo nsqrtn ;;
-		*²*|*'^2'*|*n2*|*'n*n'*|*'n x n'*|*squared*|*carr*) echo n2 ;;
+		*²*|*'^2'*|*n2*|*'n*n'*|*'n x n'*|*squared*|*carr*|*quadrat*) echo n2 ;;
 		*) echo inconnue ;;
 	esac
 }
@@ -747,6 +764,7 @@ else
 	printf "$(tt "\n  %s%sCorrige les rouges d'abord.%s\n\n" "\n  %s%sFix the red ones first.%s\n\n")" "$F_KO" "$B" "$R"
 fi
 tdf_journal "résultat : $N_OK OK, $N_KO en échec, $N_INFO pour info"
+ps_stats
 if [ -n "${TDF_RETOUR:-}" ] && [ -t 0 ] && [ -t 1 ] && [ "${TDF_INTERFACE:-graphique}" = texte ]; then
 	printf "$(tt "  %s[ Entrée pour revenir au menu ]%s " "  %s[ Enter to go back to the menu ]%s ")" "$D" "$R"
 	read -r _

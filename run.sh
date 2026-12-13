@@ -515,7 +515,7 @@ noter_historique() {
 	local m="$1" p="$2" l ok=0 tot=0 h="$DOSSIER/historique_projets.txt"
 	[ -n "$p" ] || return 0
 	[ -z "${TDF_SANS_STATS:-}" ] || return 0
-	case "$m" in libft|printf|gnl) ;; *) return 0 ;; esac
+	case "$m" in libft|printf|gnl|push_swap) ;; *) return 0 ;; esac
 	l="$(grep "^R [0-9]* $m " "$DOSSIER/stats.txt" 2>/dev/null | tail -1)"
 	[ -n "$l" ] && ok="$(echo "$l" | cut -d' ' -f4)" && tot="$(echo "$l" | cut -d' ' -f5)"
 	mkdir -p "$DOSSIER"
@@ -695,7 +695,7 @@ menu_depart() {
 			acts+=("gnl|$p")
 		done
 		for p in ${PUSHSWAPS[@]+"${PUSHSWAPS[@]}"}; do
-			items+=("$(tt "Tester mon push_swap    " "Test my push_swap       ") $(court "$p")|$(tt "Erreurs, petites et grandes piles, paliers du sujet, --bench, seuils du mode adaptatif" "Errors, small and big stacks, subject levels, --bench, adaptive thresholds")")
+			items+=("$(tt "Tester mon push_swap    " "Test my push_swap       ") $(court "$p")|$(tt "BÊTA · Erreurs, petites et grandes piles, paliers du sujet, --bench, seuils du mode adaptatif" "BETA · Errors, small and big stacks, subject levels, --bench, adaptive thresholds")")
 			acts+=("push_swap|$p")
 		done
 		items+=("$(tt "Exam en C|Examen blanc de 3 h, série d'exercices ou entraînement : tout se règle aux flèches" "C exam|3-hour mock exam, exercise series or training: all set with the arrows")")

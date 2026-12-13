@@ -2,8 +2,15 @@
 
 Le numéro de version est dans `moteur/version.h`.
 
-## 3.9.0 · 2026-12-11
+## 3.9.0 · 2026-12-13
 
+- push_swap est en **bêta** : le label est affiché dans le menu des modules, le choix du dossier, l'écran des résultats, le mode texte, les pages Nouveautés et le README.
+- push_swap : avant la sortie, les vérifications ont été passées dans un entonnoir de plus de 100 000 essais : le vérificateur comparé à une version écrite à part sur des dizaines de milliers de cas, des dizaines de milliers de tris réels lancés et revérifiés, plus de 40 push_swap cassés exprès, et des lancements complets répétés sous forte charge et en bash 3.2.
+- push_swap : `--bench` est lu avec souplesse (`[BENCH]`, `Disorder`, `sa : 0`, `total ops`, lignes sans `[bench]`). Avant, ces formats donnaient un faux KO sur un programme juste.
+- push_swap : « signe seul » est testé en deux fois (`1 +` puis `- 2`). Avant, `1 + -` laissait passer un programme qui lit un signe seul comme 0, car le doublon 0 0 déclenchait `Error` à sa place.
+- push_swap : les classes de complexité écrites en toutes lettres (« quadratic », « linearithmic ») sont reconnues.
+- push_swap : les passages sont comptés dans les Stats (nouvel onglet push_swap : passages, meilleur, coups pour 100 et 500 nombres, ce qui échoue le plus, détails) et, pour ceux qui partagent des stats anonymes, dans les compteurs (`mod_push_swap`, tranches de réussite). Il rejoint aussi l'historique des projets.
+- Stats : la barre des 9 onglets tient en 80 colonnes, badges NEW compris (noms raccourcis seulement si la place manque).
 - push_swap : nouveau module, d'après le sujet v1.2 (le projet n'a pas de moulinette). Rendu (Makefile, `-Wall -Wextra -Werror`, relink, README avec algorithmes, IA et deux logins, Norme, fichiers en trop), fonctions autorisées, variables globales (un `static` de fichier est une NOTE), libft construite par le Makefile, erreurs (`Error` sur la sortie d'erreur, 10 cas), limites de `int`, piles déjà triées, tous les ordres de 3, 4 et 5 nombres, 100 nombres (100 tirages) et 500 nombres (50 tirages) avec pire cas, moyenne et palier du sujet, `--simple`, `--medium`, `--complex`, `--adaptive`, `--bench` (désordre, total, 11 opérations, classe de complexité), seuils adaptatifs à 10, 20, 35, 50, 80 et 100 % de désordre, fuites avec valgrind. Chaque sortie est vérifiée coup par coup par un vérificateur écrit pour le testeur (`modules/push_swap/src/tdf_ps.c`) : crash avec son signal, boucle infinie, sortie géante, opération inconnue.
 - push_swap : écran de résultats avec jauges des paliers, et **pas à pas** (badge NEW) : Entrée sur une ligne marquée ▸ rejoue les piles a et b coup par coup (◀ ▶, Espace, ▲ ▼, Entrée pour la fin).
 - Holygraph : push_swap (milestone 3) a ses preuves comme les autres projets (tests complets, rendu, norminette, git, code identique, intra) au lieu de « sans testeur ». Le compte des projets prêts passe à 4.

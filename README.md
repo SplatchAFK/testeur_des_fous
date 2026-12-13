@@ -41,17 +41,21 @@ Les tests tournent en parallèle sur tous les cœurs du PC, sans en retirer un s
 | Libft | 43 fonctions selon le sujet v1.3 (is* qui renvoient 1, calloc(0) libérable), prototypes comparés au sujet (.h et .c), includes, fuites et erreurs mémoire (ASan, UBSan, valgrind en option), Norme, Makefile (règles, relink, flags), fichiers parasites, fonctions interdites |
 | ft_printf | sujet v1.1 (sans bonus) : chaque conversion, valeur de retour, `write` et `malloc` qui échouent, stress aléatoire, trace au format de la moulinette |
 | get_next_line | sujet v1.3 (sans bonus) : 7 BUFFER_SIZE et sans `-D`, entrée standard, fd invalides, `read` et `malloc` qui échouent, fuites, Norme |
-| push_swap | sujet v1.2 : erreurs (`Error` sur la sortie d'erreur, doublons, hors `int`), toutes les piles de 3, 4 et 5 nombres, 100 et 500 nombres avec les paliers du sujet, `--simple`, `--medium`, `--complex`, `--adaptive`, `--bench` et les seuils de désordre, fuites, relink, fonctions autorisées, variables globales, Norme, README |
+| push_swap (bêta) | sujet v1.2 : erreurs (`Error` sur la sortie d'erreur, doublons, hors `int`), toutes les piles de 3, 4 et 5 nombres, 100 et 500 nombres avec les paliers du sujet, `--simple`, `--medium`, `--complex`, `--adaptive`, `--bench` et les seuils de désordre, fuites, relink, fonctions autorisées, variables globales, Norme, README |
 
 Le testeur compile ton projet comme la moulinette (`CFLAGS` imposés compris), repère les fichiers qu'un `git add .` enverrait en trop et vérifie le README demandé par les sujets (1re ligne, Description, Instructions, Resources, en anglais ou en français).
 
 **Options du test** (sous la liste des dossiers) : mode debug, audit complet, valgrind en plus, sans cinématiques, sans animations. Le mode debug affiche tous les rapports détaillés, avec une barre d'avancement et le temps restant.
 
-## push_swap
+## push_swap (bêta)
+
+**Version bêta.** push_swap n'a pas de moulinette officielle : avant sa sortie, chaque vérification du testeur a été passée dans un entonnoir de plus de 100 000 essais (le vérificateur comparé à une version écrite à part, des dizaines de milliers de tris réels, plus de 40 push_swap cassés exprès, des lancements répétés sous forte charge). Un résultat te semble faux ? Signale-le sur Discord.
 
 push_swap n'a pas de moulinette : le testeur vérifie ce que le sujet demande, sans juger ton algorithme à ta place. Chaque tri est rejoué avec ton propre programme, puis vérifié coup par coup (`sa`, `pb`, `rra`…) : une opération inconnue, une pile b non vide ou un nombre mal placé est signalé avec la ligne exacte. Pour 100 et 500 nombres, des dizaines de tirages donnent ton pire cas, ta moyenne et ton palier (moins de 2000, 1500 ou 700 coups pour 100 nombres ; 12000, 8000 ou 5500 pour 500).
 
 Une ligne marquée ▸ se revoit **pas à pas** : Entrée, et les piles a et b se rejouent coup par coup, chaque nombre en barre de couleur (◀ ▶ un coup, Espace lecture, ▲ ▼ vitesse).
+
+Stats › push_swap garde tes passages : le dernier, le meilleur, tes coups pour 100 et 500 nombres et ce qui échoue le plus.
 
 <p align="center"><img src="docs/captures/push_swap.png" width="720" alt="Résultats push_swap : jauges des 100 et 500 nombres, sections du sujet et détail du test choisi"></p>
 

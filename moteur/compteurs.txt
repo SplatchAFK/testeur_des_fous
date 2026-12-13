@@ -3,6 +3,7 @@ mod_libft
 mod_printf
 mod_gnl
 mod_exam
+mod_push_swap
 mode_correction
 mode_banque
 mode_examblanc
@@ -51,6 +52,11 @@ gnl_p25
 gnl_p50
 gnl_p75
 gnl_p100
+push_swap_p0
+push_swap_p25
+push_swap_p50
+push_swap_p75
+push_swap_p100
 exam_p0
 exam_p25
 exam_p50

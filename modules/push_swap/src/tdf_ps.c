@@ -436,17 +436,38 @@ static void	verifier(t_buf *out, int *init, int n, t_res *r)
 	free(b);
 }
 
+static int	lettre(char c)
+{
+	return ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_');
+}
+
+static int	pareil(const char *p, const char *m, size_t n)
+{
+	size_t	i;
+
+	for (i = 0; i < n; i++)
+		if (!p[i] || (p[i] | 32) != (m[i] | 32))
+			return (0);
+	return (1);
+}
+
 static const char	*mot(const char *l, const char *m)
 {
 	const char	*p;
 	size_t		n;
 
 	n = strlen(m);
-	for (p = l; (p = strstr(p, m)); p++)
-		if ((p == l || !((p[-1] >= 'a' && p[-1] <= 'z') || (p[-1] >= 'A' && p[-1] <= 'Z') || p[-1] == '_'))
-			&& !((p[n] >= 'a' && p[n] <= 'z') || p[n] == '_'))
+	for (p = l; *p; p++)
+		if (pareil(p, m, n) && (p == l || !lettre(p[-1])) && !lettre(p[n]))
 			return (p + n);
 	return (NULL);
+}
+
+static const char	*deux_points(const char *p)
+{
+	while (*p == ' ' || *p == '\t')
+		p++;
+	return (*p == ':' || *p == '=' ? p : NULL);
 }
 
 static long	nombre_apres(const char *p)
@@ -458,6 +479,17 @@ static long	nombre_apres(const char *p)
 	return (strtol(p, NULL, 10));
 }
 
+static const char	*apres_total(const char *l)
+{
+	const char	*p;
+
+	if (!(p = mot(l, "total_ops")) && !(p = mot(l, "total")))
+		return (NULL);
+	while (*p == ' ' || *p == '_' || lettre(*p))
+		p++;
+	return (deux_points(p));
+}
+
 static void	lire_bench(t_buf *err, t_res *r)
 {
 	char		*l;
@@ -465,6 +497,7 @@ static void	lire_bench(t_buf *err, t_res *r)
 	const char	*p;
 	char		*q;
 	int			i;
+	int			est;
 	size_t		k;
 
 	for (i = 0; i < NOPS; i++)
@@ -479,31 +512,37 @@ static void	lire_bench(t_buf *err, t_res *r)
 		fin = strchr(l, '\n');
 		if (fin)
 			*fin = '\0';
-		if (strstr(l, "bench"))
+		est = mot(l, "bench") || apres_total(l) || ((p = mot(l, "disorder")) && deux_points(p))
+			|| ((p = mot(l, "strategy")) && deux_points(p));
+		for (i = 0; i < NOPS && !est; i++)
+			est = (p = mot(l, g_ops[i])) && deux_points(p);
+		if (est)
 		{
 			r->bench = 1;
-			if ((p = mot(l, "disorder")))
+			if ((p = mot(l, "disorder")) && deux_points(p))
 			{
-				while (*p == ':' || *p == ' ' || *p == '\t')
+				p = deux_points(p) + 1;
+				while (*p == ' ' || *p == '\t')
 					p++;
-				for (k = 0; k + 1 < sizeof(r->b_desordre) && p[k] && p[k] != ' ' && p[k] != '\t'; k++)
+				for (k = 0; k + 1 < sizeof(r->b_desordre) && p[k] && p[k] != ' ' && p[k] != '\t' && p[k] != '\r'; k++)
 					r->b_desordre[k] = p[k];
 				r->b_desordre[k] = '\0';
 			}
-			if ((p = mot(l, "strategy")))
+			if ((p = mot(l, "strategy")) && deux_points(p))
 			{
-				while (*p == ':' || *p == ' ' || *p == '\t')
+				p = deux_points(p) + 1;
+				while (*p == ' ' || *p == '\t')
 					p++;
 				snprintf(r->b_strategie, sizeof(r->b_strategie), "%s", p);
 				for (q = r->b_strategie; *q; q++)
 					if (*q == '\t' || *q == '\r')
 						*q = ' ';
 			}
-			if ((p = mot(l, "total_ops")))
+			if ((p = apres_total(l)))
 				r->b_total = nombre_apres(p);
 			for (i = 0; i < NOPS; i++)
-				if ((p = mot(l, g_ops[i])) && *p == ':')
-					r->b_ops[i] = nombre_apres(p);
+				if ((p = mot(l, g_ops[i])) && deux_points(p))
+					r->b_ops[i] = nombre_apres(deux_points(p));
 		}
 		if (fin)
 			*fin = '\n';

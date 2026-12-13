@@ -120,7 +120,7 @@ tdf_partage_type() {
 tdf_partage_apres() {
 	local m="$1" debut="$2" corr="$3" l=() s t mod a b nom p
 	tdf_partage_oui || return 0
-	[ "$m" = exam ] || [ "$m" = libft ] || [ "$m" = printf ] || [ "$m" = gnl ] || return 0
+	[ "$m" = exam ] || [ "$m" = libft ] || [ "$m" = printf ] || [ "$m" = gnl ] || [ "$m" = push_swap ] || return 0
 	l+=("mod_$m")
 	case " ${SUITE[*]:-} " in *" --banque "*) l+=(mode_banque) ;; esac
 	case " ${SUITE[*]:-} " in *" --debug "*) l+=(mode_debug) ;; esac

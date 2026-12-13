@@ -26,7 +26,7 @@ typedef struct s_sitem
 
 typedef struct s_sdata
 {
-	int		runs[4];
+	int		runs[5];
 	long	first;
 	long	last;
 	int		days;
@@ -392,6 +392,19 @@ static void	stats_days(void)
 	}
 }
 
+static int	mod_num(const char *m)
+{
+	if (!strcmp(m, "printf"))
+		return (1);
+	if (!strcmp(m, "exam"))
+		return (2);
+	if (!strcmp(m, "gnl"))
+		return (3);
+	if (!strcmp(m, "push_swap"))
+		return (4);
+	return (0);
+}
+
 static void	stats_load(void)
 {
 	FILE	*f;
@@ -415,7 +428,7 @@ static void	stats_load(void)
 	{
 		if (sscanf(line, "R %ld %11s %d %d", &t, mod, &ok, &tot) == 4 && tot > 0)
 		{
-			g_sd.runs[!strcmp(mod, "printf") ? 1 : !strcmp(mod, "exam") ? 2 : !strcmp(mod, "gnl") ? 3 : 0]++;
+			g_sd.runs[mod_num(mod)]++;
 			if (!g_sd.first || t < g_sd.first)
 				g_sd.first = t;
 			if (t > g_sd.last)
@@ -434,7 +447,7 @@ static void	stats_load(void)
 			}
 			g_sd.ratio[g_sd.nratio] = (float)ok / tot;
 			g_sd.rt[g_sd.nratio] = t;
-			g_sd.rmod[g_sd.nratio] = !strcmp(mod, "printf") ? 1 : !strcmp(mod, "exam") ? 2 : !strcmp(mod, "gnl") ? 3 : 0;
+			g_sd.rmod[g_sd.nratio] = (char)mod_num(mod);
 			g_sd.rok[g_sd.nratio] = (short)ok;
 			g_sd.rtot[g_sd.nratio] = (short)tot;
 			g_sd.kfail[g_sd.nratio] = (short)(kt == t ? kn : 0);
@@ -681,7 +694,7 @@ static void	spark(int x, int y, int w, int mod, const char *label)
 
 static int	weak(int x, int y, int maxy, int mod, int max)
 {
-	static const char	*mods[4] = {"libft", "printf", "exam", "gnl"};
+	static const char	*mods[5] = {"libft", "printf", "exam", "gnl", "push_swap"};
 	char				tmp[220];
 	char				when[40];
 	char				nom[48];
@@ -707,13 +720,13 @@ static int	weak(int x, int y, int maxy, int mod, int max)
 				best = k;
 		ago(it->last, when, sizeof(when));
 		snprintf(nom, sizeof(nom), "%s", it->name);
-		for (k = 0; !strcmp(it->mod, "gnl") && nom[k]; k++)
+		for (k = 0; (!strcmp(it->mod, "gnl") || !strcmp(it->mod, "push_swap")) && nom[k]; k++)
 			if (nom[k] == '_')
 				nom[k] = ' ';
 		c = shown < 3 ? orange() : theme()->text;
 		if (mod < 0)
 		{
-			text_clip(x, y, c, it->mod, 7);
+			text_clip(x, y, c, !strcmp(it->mod, "push_swap") ? "ps" : it->mod, 7);
 			text_clip(x + 8, y, c, nom, 30);
 			snprintf(tmp, sizeof(tmp), L("%3d échec(s) · %s", "%3d failure(s) · %s"), it->fails, when);
 			text_at(x + 40, y++, c, tmp);
@@ -1048,16 +1061,20 @@ static void	page_exam(int x, int y, int maxy)
 
 static t_rgb	coul_mod(int m)
 {
-	static const int	c[4][3] = {{90, 200, 255}, {230, 120, 255}, {255, 215, 0}, {120, 230, 150}};
+	static const int	c[5][3] = {{90, 200, 255}, {230, 120, 255}, {255, 215, 0}, {120, 230, 150}, {255, 140, 200}};
 
-	return (rgb(c[m & 3][0], c[m & 3][1], c[m & 3][2]));
+	if (m < 0 || m > 4)
+		m = 0;
+	return (rgb(c[m][0], c[m][1], c[m][2]));
 }
 
 static const char	*nom_mod(int m)
 {
-	static const char	*n[4] = {"Libft", "ft_printf", "Exam", "get_next_line"};
+	static const char	*n[5] = {"Libft", "ft_printf", "Exam", "get_next_line", "push_swap"};
 
-	return (n[m & 3]);
+	if (m < 0 || m > 4)
+		m = 0;
+	return (n[m]);
 }
 
 static void	colonnes(int x, int y, int h, int n, int bw, const double *v, const t_rgb *c)
@@ -1198,7 +1215,7 @@ static int	c_points(int ch, t_pt *p, int max)
 	long	debut;
 	long	fin;
 	double	val;
-	double	best[4];
+	double	best[5];
 	int		jalon;
 	int		cum;
 	int		axe;
@@ -1604,7 +1621,7 @@ static int	g_htop;
 
 static int	echecs_de(int x, int y, int maxy, int w, long t, int mod)
 {
-	static const char	*mods[4] = {"libft", "printf", "exam", "gnl"};
+	static const char	*mods[5] = {"libft", "printf", "exam", "gnl", "push_swap"};
 	FILE				*f;
 	char				path[620];
 	char				l[200];
@@ -1622,7 +1639,7 @@ static int	echecs_de(int x, int y, int maxy, int w, long t, int mod)
 	col = 0;
 	while (f && fgets(l, sizeof(l), f))
 	{
-		if (sscanf(l, "K %ld %11s %39s %15s", &tt, m, nom, kind) != 4 || tt != t || strcmp(m, mods[mod & 3]))
+		if (sscanf(l, "K %ld %11s %39s %15s", &tt, m, nom, kind) != 4 || tt != t || strcmp(m, mods[mod < 0 || mod > 4 ? 0 : mod]))
 			continue ;
 		if (y >= maxy)
 		{
@@ -1753,7 +1770,7 @@ static void	page_gnl(int x, int y, int maxy)
 		tt = (time_t)g_sd.rt[der];
 		strftime(d, sizeof(d), "%d/%m/%Y %H:%M", localtime(&tt));
 		snprintf(tmp, sizeof(tmp), L("Dernier passage : %d/%d · %s", "Last run: %d/%d · %s"), g_sd.rok[der], g_sd.rtot[der], d);
-		text_at(x, y++, g_sd.ratio[der] >= 0.999f ? vert() : orange(), tmp);
+		text_clip(x, y++, g_sd.ratio[der] >= 0.999f ? vert() : orange(), tmp, g_w / 2 - 2);
 		snprintf(tmp, sizeof(tmp), L("Meilleur passage : %d/%d", "Best run: %d/%d"), g_sd.rok[best], g_sd.rtot[best]);
 		text_at(x, y++, theme()->text, tmp);
 	}
@@ -1788,6 +1805,72 @@ static void	page_gnl(int x, int y, int maxy)
 	}
 	spark(x + g_w / 2, 4, g_w / 2 - 4, 3, L("TES PASSAGES GET_NEXT_LINE", "YOUR GET_NEXT_LINE RUNS"));
 	weak(x, y, maxy, 3, 8);
+}
+
+static void	page_push_swap(int x, int y, int maxy)
+{
+	char	tmp[200];
+	char	d[40];
+	char	l[300];
+	char	p[700];
+	FILE	*f;
+	time_t	tt;
+	int		i;
+	int		n;
+	int		der;
+	int		best;
+	int		vu;
+	int		v[10];
+
+	title(x, y++, L("PUSH_SWAP · BÊTA", "PUSH_SWAP · BETA"));
+	for (n = 0, der = -1, best = -1, i = 0; i < g_sd.nratio; i++)
+	{
+		if (g_sd.rmod[i] != 4)
+			continue ;
+		n++;
+		der = i;
+		if (best < 0 || g_sd.ratio[i] > g_sd.ratio[best])
+			best = i;
+	}
+	snprintf(tmp, sizeof(tmp), L("Passages gardés : %d", "Runs kept: %d"), n);
+	text_at(x, y++, theme()->text, tmp);
+	if (der >= 0)
+	{
+		tt = (time_t)g_sd.rt[der];
+		strftime(d, sizeof(d), "%d/%m/%Y %H:%M", localtime(&tt));
+		snprintf(tmp, sizeof(tmp), L("Dernier passage : %d/%d · %s", "Last run: %d/%d · %s"), g_sd.rok[der], g_sd.rtot[der], d);
+		text_clip(x, y++, g_sd.ratio[der] >= 0.999f ? vert() : orange(), tmp, g_w / 2 - 2);
+		snprintf(tmp, sizeof(tmp), L("Meilleur passage : %d/%d", "Best run: %d/%d"), g_sd.rok[best], g_sd.rtot[best]);
+		text_at(x, y++, theme()->text, tmp);
+	}
+	else
+		text_at(x, y++, theme()->dim, L("Pas encore de passage : teste ton push_swap depuis « Tester mon projet ».",
+				"No run yet: test your push_swap from Test my project."));
+	text_at(x, y++, tdf_stats_valide("push_swap") ? vert() : theme()->dim, tdf_stats_valide("push_swap")
+		? L("✓ validé au moins une fois sans échec", "✓ passed at least once without failure")
+		: L("· pas encore validé sans échec", "· not passed without failure yet"));
+	y++;
+	snprintf(p, sizeof(p), "%s/derniere/push_swap.res", g_savedir);
+	f = fopen(p, "r");
+	vu = 0;
+	while (f && fgets(l, sizeof(l), f))
+	{
+		if (sscanf(l, "B\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d", &v[0], &v[1], &v[2], &v[3], &v[4], &v[5], &v[6], &v[7], &v[8]) != 9)
+			continue ;
+		if (!vu++)
+			title(x, y++, L("TES COUPS AU DERNIER PASSAGE", "YOUR MOVES IN THE LAST RUN"));
+		snprintf(tmp, sizeof(tmp), L("%d nombres : pire %d · moyenne %d", "%d numbers: worst %d · average %d"), v[0], v[3], v[2]);
+		text_at(x, y++, v[3] < v[6] ? vert() : orange(), tmp);
+		snprintf(tmp, sizeof(tmp), "%s", v[3] < v[8] ? L("  palier excellent", "  excellent level") : v[3] < v[7]
+			? L("  palier bien", "  good level") : v[3] < v[6] ? L("  palier passe", "  pass level") : L("  sous le palier du sujet", "  below the subject level"));
+		text_at(x, y++, theme()->dim, tmp);
+	}
+	if (f)
+		fclose(f);
+	if (vu)
+		y++;
+	spark(x + g_w / 2, 4, g_w / 2 - 4, 4, L("TES PASSAGES PUSH_SWAP", "YOUR PUSH_SWAP RUNS"));
+	weak(x, y, maxy, 4, 8);
 }
 
 typedef struct s_det
@@ -1841,7 +1924,7 @@ static void	det_cle(const char *nom, char *cle, size_t n)
 
 static void	det_charger(int mod)
 {
-	static const char	*mods[4] = {"libft", "printf", "exam", "gnl"};
+	static const char	*mods[5] = {"libft", "printf", "exam", "gnl", "push_swap"};
 	char				v[2600];
 	char				l[1200];
 	char				cle[40];
@@ -1859,9 +1942,9 @@ static void	det_charger(int mod)
 			snprintf(nom, sizeof(nom), "ft_%s", g_lf[i]);
 			det_ajout("libft", nom, g_lf[i], g_save.cleared[i] == '1');
 		}
-	if (mod == 3)
+	if (mod == 3 || mod == 4)
 	{
-		snprintf(p, sizeof(p), "%s/derniere/gnl.res", g_savedir);
+		snprintf(p, sizeof(p), "%s/derniere/%s.res", g_savedir, mod == 3 ? "gnl" : "push_swap");
 		f = fopen(p, "r");
 		while (f && fgets(l, sizeof(l), f))
 		{
@@ -1873,7 +1956,7 @@ static void	det_charger(int mod)
 			if (tok)
 				*tok = '\0';
 			det_cle(c, cle, sizeof(cle));
-			det_ajout("gnl", c, cle, !strcmp(l + 2, "OK") || !strcmp(l + 2, "NOTE") || !strcmp(l + 2, "INFO"));
+			det_ajout(mods[mod], c, cle, !strcmp(l + 2, "OK") || !strcmp(l + 2, "NOTE") || !strcmp(l + 2, "INFO"));
 		}
 		if (f)
 			fclose(f);
@@ -1888,7 +1971,7 @@ static void	det_charger(int mod)
 		if (!strcmp(g_sd.it[i].mod, mods[mod]) && strcmp(g_sd.it[i].name, "niveau"))
 		{
 			snprintf(nom, sizeof(nom), "%s", g_sd.it[i].name);
-			for (c = nom; mod == 3 && *c; c++)
+			for (c = nom; (mod == 3 || mod == 4) && *c; c++)
 				if (*c == '_')
 					*c = ' ';
 			det_ajout(mods[mod], nom, g_sd.it[i].name, -1);
@@ -1897,7 +1980,7 @@ static void	det_charger(int mod)
 
 static void	page_details(int x, int y, int maxy, int mod)
 {
-	static const char	*titres[4] = {"LIBFT", "FT_PRINTF", "EXAM", "GET_NEXT_LINE"};
+	static const char	*titres[5] = {"LIBFT", "FT_PRINTF", "EXAM", "GET_NEXT_LINE", "PUSH_SWAP"};
 	char				tmp[200];
 	char				d[40];
 	t_det				*e;
@@ -1951,7 +2034,7 @@ static void	page_details(int x, int y, int maxy, int mod)
 		text_at(xd, yd++, e->etat == 1 ? vert() : orange(), e->etat == 1
 			? L("✓ validée au moins une fois", "✓ cleared at least once")
 			: L("✗ pas encore validée", "✗ not cleared yet"));
-	else if (mod == 3 && e->etat >= 0)
+	else if ((mod == 3 || mod == 4) && e->etat >= 0)
 		text_at(xd, yd++, e->etat == 1 ? vert() : orange(), e->etat == 1
 			? L("✓ passe au dernier test", "✓ passes in the last test")
 			: L("✗ échoue au dernier test", "✗ fails in the last test"));
@@ -1982,13 +2065,70 @@ static void	page_details(int x, int y, int maxy, int mod)
 		text_at(xd, yd + 1, rgb(255, 215, 0), L("Première validation : +20 ◈ et +40 XP", "First clear: +20 ◈ and +40 XP"));
 }
 
+static int	page_det(int page)
+{
+	if (page == 2)
+		return (0);
+	if (page == 3)
+		return (1);
+	if (page == 4)
+		return (3);
+	if (page == 5)
+		return (2);
+	if (page == 8)
+		return (4);
+	return (-1);
+}
+
+static int	onglet_new(int i)
+{
+	return ((i == 4 && tdf_nouveau("3.2")) || ((i == 1 || i == 7) && tdf_nouveau("3.6")) || (i == 8 && tdf_nouveau("3.9")));
+}
+
+static int	onglets_large(const char **noms, int marge, int cap)
+{
+	int	i;
+	int	n;
+	int	l;
+
+	for (n = 0, i = 0; i < 9; i++)
+	{
+		l = ulen(noms[i]);
+		n += (cap && l > cap ? cap : l) + marge + (onglet_new(i) ? 5 : 0);
+	}
+	return (n);
+}
+
+static void	onglet_nom(const char *s, int cap)
+{
+	char	b[64];
+	size_t	i;
+	int		cols;
+
+	for (cols = 0, i = 0; s[i] && i < sizeof(b) - 1; i++)
+	{
+		if (((unsigned char)s[i] & 0xC0) != 0x80 && cap && cols++ == cap)
+			break ;
+		b[i] = s[i];
+	}
+	b[i] = '\0';
+	out(b);
+}
+
 void	tdf_screen_stats(void)
 {
-	static int	page;
-	const char	*noms[8];
-	int			x;
-	int			i;
-	int			k;
+	static const int	ordre[9] = {0, 1, 2, 3, 4, 8, 5, 6, 7};
+	static int			page;
+	const char			*noms[9];
+	int					x;
+	int					i;
+	int					j;
+	int					k;
+	int					pos;
+	int					large;
+	int					sep;
+	int					cap;
+	int					place;
 
 	noms[0] = L("Résumé", "Summary");
 	noms[1] = L("Courbes", "Charts");
@@ -1998,6 +2138,7 @@ void	tdf_screen_stats(void)
 	noms[5] = "Exam";
 	noms[6] = L("Historique", "History");
 	noms[7] = L("Compétences", "Skills");
+	noms[8] = "push_swap";
 	save_write();
 	stats_load();
 	g_hsel = 0;
@@ -2016,9 +2157,27 @@ void	tdf_screen_stats(void)
 			x = 0;
 		bgc(theme()->bg);
 		frame();
-		at(x, 1);
-		for (i = 0; i < 8; i++)
+		noms[4] = "get_next_line";
+		noms[3] = "ft_printf";
+		noms[8] = "push_swap";
+		place = term_cols() - x - 1;
+		large = onglets_large(noms, 4, 0);
+		sep = large <= place ? 2 : large - 9 <= place ? 1 : 0;
+		cap = 0;
+		if (!sep)
 		{
+			noms[4] = "gnl";
+			noms[3] = "printf";
+			if (onglets_large(noms, 2, 0) > place)
+				noms[8] = "ps";
+			if (onglets_large(noms, 2, 0) > place)
+				for (sep = -1, cap = 12; cap > 3 && onglets_large(noms, 1, cap) > place; cap--)
+					;
+		}
+		at(sep < 0 ? (term_cols() - onglets_large(noms, 1, cap)) / 2 : x, 1);
+		for (j = 0; j < 9; j++)
+		{
+			i = ordre[j];
 			if (i == page)
 			{
 				bgc(mix(theme()->bg, theme()->accent, 0.3));
@@ -2026,14 +2185,17 @@ void	tdf_screen_stats(void)
 			}
 			else
 				fg(theme()->dim);
-			outf(" %s ", noms[i]);
+			if (sep < 0)
+				onglet_nom(noms[i], cap);
+			else
+				outf(" %s ", noms[i]);
 			bgc(theme()->bg);
-			if ((i == 4 && tdf_nouveau("3.2")) || ((i == 1 || i == 7) && tdf_nouveau("3.6")))
+			if (onglet_new(i))
 				tdf_badge_new();
-			outf("  ");
+			outf("%s", sep == 2 ? "  " : sep == 1 || sep < 0 ? " " : "");
 		}
-		if (g_dfocus && page >= 2 && page <= 5)
-			page_details(x, 4, term_rows() - 3, page == 2 ? 0 : page == 3 ? 1 : page == 4 ? 3 : 2);
+		if (g_dfocus && page_det(page) >= 0)
+			page_details(x, 4, term_rows() - 3, page_det(page));
 		else if (page == 0)
 			page_resume(x, 4, term_rows() - 3);
 		else if (page == 1)
@@ -2048,13 +2210,15 @@ void	tdf_screen_stats(void)
 			page_exam(x, 4, term_rows() - 3);
 		else if (page == 7)
 			page_competences(x, 4, term_rows() - 3);
+		else if (page == 8)
+			page_push_swap(x, 4, term_rows() - 3);
 		else
 			page_histo(x, 4, term_rows() - 3);
 		if (page == 6)
 			foot_line(x, L("▲ ▼ choisir une tentative   ◀ ▶ changer de page   Échap : retour", "▲ ▼ pick an attempt   ◀ ▶ change page   Esc: back"));
-		else if (page >= 2 && page <= 5 && g_dfocus)
+		else if (page_det(page) >= 0 && g_dfocus)
 			foot_line(x, L("▲ ▼ choisir   ◀ ▶ changer de page   Échap : retour au résumé", "▲ ▼ pick   ◀ ▶ change page   Esc: back to the summary"));
-		else if (page >= 2 && page <= 5)
+		else if (page_det(page) >= 0)
 		{
 			foot_line(x, L("▼ voir les détails   ◀ ▶ changer de page   Échap : retour", "▼ see the details   ◀ ▶ change page   Esc: back"));
 			if (tdf_nouveau("3.2"))
@@ -2076,7 +2240,7 @@ void	tdf_screen_stats(void)
 		}
 		if (page != 1)
 			g_cfoc = 0;
-		if (page >= 2 && page <= 5 && g_dfocus && (k == 1000 || k == 1001 || k == 27))
+		if (page_det(page) >= 0 && g_dfocus && (k == 1000 || k == 1001 || k == 27))
 		{
 			if (k == 27 || (k == 1000 && g_dsel == 0))
 				g_dfocus = 0;
@@ -2087,7 +2251,7 @@ void	tdf_screen_stats(void)
 			cls();
 			continue ;
 		}
-		if (page >= 2 && page <= 5 && !g_dfocus && k == 1001)
+		if (page_det(page) >= 0 && !g_dfocus && k == 1001)
 		{
 			g_dfocus = 1;
 			g_dsel = 0;
@@ -2095,18 +2259,20 @@ void	tdf_screen_stats(void)
 			cls();
 			continue ;
 		}
+		for (pos = 0; pos < 9 && ordre[pos] != page; pos++)
+			;
 		if (k == 1002 || k == 1003)
 			g_dfocus = 0;
 		if (k == 1003)
-			page = (page + 7) % 8;
+			page = ordre[(pos + 8) % 9];
 		else if (k == 1002)
-			page = (page + 1) % 8;
+			page = ordre[(pos + 1) % 9];
 		else if (k == 1000 && page == 6)
 			g_hsel--;
 		else if (k == 1001 && page == 6)
 			g_hsel++;
-		else if (k >= '1' && k <= '8')
-			page = k - '1';
+		else if (k >= '1' && k <= '9')
+			page = ordre[k - '1'];
 		else if (key_quit(k) || k == 127 || k == 8 || k == '\r' || k == '\n')
 			break ;
 		if (k > 0)

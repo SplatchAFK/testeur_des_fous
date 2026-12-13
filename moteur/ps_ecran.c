@@ -496,10 +496,10 @@ void	tdf_ecran_ps(const char *path)
 		bgc(theme()->bg);
 		frame();
 		if (g_pok < 0)
-			snprintf(tmp, sizeof(tmp), "%s", L("RÉSULTATS PUSH_SWAP · test interrompu", "PUSH_SWAP RESULTS · test interrupted"));
+			snprintf(tmp, sizeof(tmp), "%s", L("RÉSULTATS PUSH_SWAP BÊTA · test interrompu", "PUSH_SWAP RESULTS BETA · test interrupted"));
 		else
-			snprintf(tmp, sizeof(tmp), L("RÉSULTATS PUSH_SWAP  ·  %d OK  ·  %d en échec  ·  %d pour info",
-					"PUSH_SWAP RESULTS  ·  %d OK  ·  %d failing  ·  %d for info"), g_pok, g_pko, g_pinfo);
+			snprintf(tmp, sizeof(tmp), L("RÉSULTATS PUSH_SWAP BÊTA  ·  %d OK  ·  %d en échec  ·  %d pour info",
+					"PUSH_SWAP RESULTS BETA  ·  %d OK  ·  %d failing  ·  %d for info"), g_pok, g_pko, g_pinfo);
 		center(1, g_pok >= 0 && g_pko == 0 && !g_pfatal[0] ? ps_vert() : ps_rouge(), tmp);
 		y0 = 2;
 		if (g_pfatal[0])
