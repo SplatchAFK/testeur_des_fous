@@ -3120,3 +3120,26 @@ YOUR MOVES IN THE LAST RUN	TUS MOVIMIENTOS EN LA ÚLTIMA PASADA
   pass level	  nivel aprobado
   below the subject level	  por debajo del nivel del enunciado
 YOUR PUSH_SWAP RUNS	TUS PASADAS PUSH_SWAP
+--%s: growth of the moves from 100 to 500 numbers	--%s: crecimiento de los movimientos de 100 a 500 números
+%s then %s moves: × %s, the growth of an O(n²) (× 25) · the subject wants %s	%s y luego %s movimientos: × %s, el crecimiento de un O(n²) (× 25) · el enunciado pide %s
+%s then %s moves: × %s · %s, O(n²) = × 25	%s y luego %s movimientos: × %s · %s, O(n²) = × 25
+Every size: from 1 to 50 numbers	Todos los tamaños: de 1 a 50 números
+no option	sin opción
+%s: 1 number (42)	%s: 1 número (42)
+%s: 2 numbers (2 1)	%s: 2 números (2 1)
+%s: %s numbers	%s: %s números
+%s sorts 1 to 50 numbers	%s ordena de 1 a 50 números
+1 and 2 numbers, then 6, 7, 8, 10, 12, 16, 20, 30 and 50 numbers, 3 draws per size	1 y 2 números, luego 6, 7, 8, 10, 12, 16, 20, 30 y 50 números, 3 sorteos por tamaño
+valgrind: no argument	valgrind: sin argumento
+valgrind: already sorted (1 2 3 4 5)	valgrind: ya ordenado (1 2 3 4 5)
+valgrind: --bench, 100 numbers	valgrind: --bench, 100 números
+valgrind: --simple, 100 numbers	valgrind: --simple, 100 números
+valgrind: --medium, 100 numbers	valgrind: --medium, 100 números
+valgrind: --complex, 100 numbers	valgrind: --complex, 100 números
+valgrind: disorder 10 %, 100 numbers	valgrind: desorden 10 %, 100 números
+valgrind: disorder 35 %, 100 numbers	valgrind: desorden 35 %, 100 números
+valgrind: disorder 80 %, 100 numbers	valgrind: desorden 80 %, 100 números
+make fclean: push_swap and the .o files removed	make fclean: push_swap y los .o eliminados
+still there after make fclean:	todavía presente tras make fclean:
+make fclean: libft .o files still there	make fclean: los .o de la libft siguen ahí
+make re rebuilds push_swap	make re reconstruye push_swap

@@ -3120,3 +3120,26 @@ YOUR MOVES IN THE LAST RUN	SON GEÇİŞTEKİ HAMLELERİN
   pass level	  geçer seviye
   below the subject level	  konunun seviyesinin altında
 YOUR PUSH_SWAP RUNS	PUSH_SWAP GEÇİŞLERİN
+--%s: growth of the moves from 100 to 500 numbers	--%s: 100'den 500 sayıya hamle artışı
+%s then %s moves: × %s, the growth of an O(n²) (× 25) · the subject wants %s	%s sonra %s hamle: × %s, bir O(n²) artışı (× 25) · konu %s istiyor
+%s then %s moves: × %s · %s, O(n²) = × 25	%s sonra %s hamle: × %s · %s, O(n²) = × 25
+Every size: from 1 to 50 numbers	Tüm boyutlar: 1'den 50 sayıya
+no option	seçeneksiz
+%s: 1 number (42)	%s: 1 sayı (42)
+%s: 2 numbers (2 1)	%s: 2 sayı (2 1)
+%s: %s numbers	%s: %s sayı
+%s sorts 1 to 50 numbers	%s 1'den 50'ye kadar sayıyı sıralıyor
+1 and 2 numbers, then 6, 7, 8, 10, 12, 16, 20, 30 and 50 numbers, 3 draws per size	1 ve 2 sayı, sonra 6, 7, 8, 10, 12, 16, 20, 30 ve 50 sayı, boyut başına 3 çekiliş
+valgrind: no argument	valgrind: argümansız
+valgrind: already sorted (1 2 3 4 5)	valgrind: zaten sıralı (1 2 3 4 5)
+valgrind: --bench, 100 numbers	valgrind: --bench, 100 sayı
+valgrind: --simple, 100 numbers	valgrind: --simple, 100 sayı
+valgrind: --medium, 100 numbers	valgrind: --medium, 100 sayı
+valgrind: --complex, 100 numbers	valgrind: --complex, 100 sayı
+valgrind: disorder 10 %, 100 numbers	valgrind: düzensizlik %10, 100 sayı
+valgrind: disorder 35 %, 100 numbers	valgrind: düzensizlik %35, 100 sayı
+valgrind: disorder 80 %, 100 numbers	valgrind: düzensizlik %80, 100 sayı
+make fclean: push_swap and the .o files removed	make fclean: push_swap ve .o dosyaları silindi
+still there after make fclean:	make fclean sonrası hâlâ duruyor:
+make fclean: libft .o files still there	make fclean: libft .o dosyaları hâlâ duruyor
+make re rebuilds push_swap	make re push_swap'ı yeniden derliyor

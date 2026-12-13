@@ -308,6 +308,7 @@ serie() {
 		i=$((i + morceau))
 	done
 }
+TAILLES="1 2 6 7 8 10 12 16 20 30 50"
 lancer_tout() {
 	serie g100 8000 100 "$N100" "$GRAINE"
 	serie g500 10000 500 "$N500" $((GRAINE + 500))
@@ -315,6 +316,13 @@ lancer_tout() {
 		serie "f5_$f" 5000 5 10 $((GRAINE + 900)) "--$f"
 		serie "f100_$f" 8000 100 3 $((GRAINE + 950)) "--$f"
 		serie "f500_$f" 10000 500 1 $((GRAINE + 990)) "--$f"
+	done
+	for t in $TAILLES; do
+		for f in defaut simple medium complex adaptive; do
+			o="--$f"
+			[ "$f" = defaut ] && o=""
+			serie "t${t}_$f" 5000 "$t" 3 $((GRAINE + 700 + t)) $o
+		done
 	done
 	attendre_place
 	"$TPS" perms 5000 3 "$BIN" > "$BUILD/perm3.tsv" 2>/dev/null &
@@ -328,9 +336,8 @@ lancer_tout
 VG=""
 valgrind --version >/dev/null 2>&1 && VG=valgrind
 
-essai() {
-	local f="$1" d="$2" k v w
-	shift 2
+essai_lire() {
+	local k v w
 	R_etat=""; R_signal=0; R_code=0; R_ms=0; R_lignes=0; R_tri=""; R_rais=""; R_rais2=""; R_sans_fin=0
 	R_ops=""; R_out=0; R_err=0; R_outd=""; R_errd=""; R_bench=0; R_bd=""; R_bs=""; R_bt=""; R_bops=""; R_des=""
 	while IFS=$'\t' read -r k v w; do
@@ -355,7 +362,13 @@ essai() {
 			b_ops) R_bops="$v $(printf '%s' "$w" | tr '\t' ' ')" ;;
 			desordre) R_des="$v" ;;
 		esac
-	done < <("$TPS" run "$d" "$f" ${ESSAI_CMD:-"$BIN"} "$@" 2>/dev/null)
+	done
+}
+
+essai() {
+	local f="$1" d="$2"
+	shift 2
+	essai_lire < <("$TPS" run "$d" "$f" ${ESSAI_CMD:-"$BIN"} "$@" 2>/dev/null)
 }
 
 pourquoi() {
@@ -605,6 +618,42 @@ for f in simple medium complex adaptive; do
 		case "$t" in 5) c_5="$m" ;; 100) c_100="$m" ;; *) c_500="$m" ;; esac
 	done
 	[ -z "$pb" ] && ligne OK "$(printf -- "$(tt "--%s trie 5, 100 et 500 nombres" "--%s sorts 5, 100 and 500 numbers")" "$f")" "$(printf "$(tt "coups au pire : 5 nombres %s · 100 nombres %s · 500 nombres %s" "moves at worst: 5 numbers %s · 100 numbers %s · 500 numbers %s")" "$c_5" "$c_100" "$c_500")"
+	if [ -z "$pb" ] && { [ "$f" = medium ] || [ "$f" = complex ]; } && [ "${c_100:-0}" -gt 0 ] && [ "${c_500:-0}" -gt 0 ]; then
+		x="$(awk -v a="$c_100" -v b="$c_500" 'BEGIN { printf "%.1f", b / a }')"
+		[ "$f" = medium ] && vise="O(n√n) ≈ × 11" || vise="O(n log n) ≈ × 7"
+		titre="$(printf -- "$(tt "--%s : croissance des coups de 100 à 500 nombres" "--%s: growth of the moves from 100 to 500 numbers")" "$f")"
+		if awk -v a="$c_100" -v b="$c_500" 'BEGIN { exit !(b / a >= 16.7) }'; then
+			ligne KO "$titre" "$(printf "$(tt "%s puis %s coups : × %s, la croissance d'un O(n²) (× 25) · le sujet veut %s" "%s then %s moves: × %s, the growth of an O(n²) (× 25) · the subject wants %s")" "$c_100" "$c_500" "$x" "$vise")"
+		else
+			ligne OK "$titre" "$(printf "$(tt "%s puis %s coups : × %s · %s, O(n²) = × 25" "%s then %s moves: × %s · %s, O(n²) = × 25")" "$c_100" "$c_500" "$x" "$vise")"
+		fi
+	fi
+done
+
+section "$(tt "Toutes les tailles : de 1 à 50 nombres" "Every size: from 1 to 50 numbers")"
+for f in defaut simple medium complex adaptive; do
+	o="--$f"
+	[ "$f" = defaut ] && o=""
+	nomf="${o:-$(tt "sans option" "no option")}"
+	pb=""
+	trie_ok "$(printf "$(tt "%s : 1 nombre (42)" "%s: 1 number (42)")" "$nomf")" "42" 5000 $o || pb=1
+	[ -z "$pb" ] && { trie_ok "$(printf "$(tt "%s : 2 nombres (2 1)" "%s: 2 numbers (2 1)")" "$nomf")" "2 1" 5000 $o || pb=1; }
+	for t in $TAILLES; do
+		[ -z "$pb" ] || break
+		res="$(attendre_serie "t${t}_$f" 3)"
+		ko="$(printf '%s\n' "$res" | awk -F'\t' '$3 != "OK" || $4 != "OK"' | head -1)"
+		[ -n "$ko" ] || continue
+		pb=1
+		IFS=$'\t' read -r _ g st _ _ _ sig _ <<< "$ko"
+		args="$("$TPS" gen "$t" "$g")"
+		if [ "$st" != OK ]; then
+			ligne "$(etat_vers_pill "$st")" "$(printf "$(tt "%s : %s nombres" "%s: %s numbers")" "$nomf" "$t")" "$(pourquoi "$st" "$sig") · $(printf "$(tt "nombres : %s" "numbers: %s")" "$(printf '%s' "$args" | cut -c1-60)")"
+		else
+			essai "$BUILD/o.txt" 5000 $o $args
+			ligne KO "$(printf "$(tt "%s : %s nombres" "%s: %s numbers")" "$nomf" "$t")" "$(raison_tri "$R_rais" "$R_rais2")" "$(rejeu "$args" "$BUILD/o.txt")"
+		fi
+	done
+	[ -z "$pb" ] && ligne OK "$(printf "$(tt "%s trie de 1 à 50 nombres" "%s sorts 1 to 50 numbers")" "$nomf")" "$(tt "1 et 2 nombres, puis 6, 7, 8, 10, 12, 16, 20, 30 et 50 nombres, 3 tirages par taille" "1 and 2 numbers, then 6, 7, 8, 10, 12, 16, 20, 30 and 50 numbers, 3 draws per size")"
 done
 
 classe() {
@@ -722,10 +771,32 @@ section "$(tt "Mémoire" "Memory")"
 if [ -z "$VG" ]; then
 	ligne NOTE "$(tt "valgrind introuvable : fuites non vérifiées" "valgrind not found: leaks not checked")" "$(tt "installe valgrind pour ce test" "install valgrind for this test")"
 else
+	VGP=""
+	vg_lancer() {
+		local id="$1"
+		shift
+		"$TPS" run 60000 - valgrind -q --leak-check=full --show-leak-kinds=definite,indirect --errors-for-leak-kinds=definite,indirect --error-exitcode=42 --log-file="$BUILD/vg$id.txt" "$BIN" "$@" > "$BUILD/vgr$id.tsv" 2>/dev/null &
+		VGP="$VGP $!"
+	}
+	vg_lancer 1 3 2 3
+	vg_lancer 2 1 2 x
+	vg_lancer 3 4 3 1 2 5
+	vg_lancer 4 $args
+	vg_lancer 5
+	vg_lancer 6 1 2 3 4 5
+	vg_lancer 7 --bench $args
+	vg_lancer 8 --simple $args
+	vg_lancer 9 --medium $args
+	vg_lancer 10 --complex $args
+	vg_lancer 11 $("$TPS" gen 100 $((GRAINE + 21)) 10)
+	vg_lancer 12 $("$TPS" gen 100 $((GRAINE + 22)) 35)
+	vg_lancer 13 $("$TPS" gen 100 $((GRAINE + 23)) 80)
+	tdf_ch_debut "valgrind" 1
+	wait $VGP 2>/dev/null
+	tdf_ch_fin
 	vg() {
 		local titre="$1" log="$BUILD/vg$2.txt" l
-		shift 2
-		ESSAI_CMD=valgrind essai - 60000 -q --leak-check=full --show-leak-kinds=definite,indirect --errors-for-leak-kinds=definite,indirect --error-exitcode=42 --log-file="$log" "$BIN" "$@"
+		essai_lire < "$BUILD/vgr$2.tsv"
 		if [ "$R_etat" != OK ]; then
 			ligne "$(etat_vers_pill "$R_etat")" "$titre" "$(pourquoi "$R_etat" "$R_signal")"
 		elif [ "$R_code" = 42 ]; then
@@ -739,10 +810,19 @@ else
 			ligne OK "$titre"
 		fi
 	}
-	vg "$(tt "valgrind : erreur (doublon)" "valgrind: error (duplicate)")" 1 3 2 3
-	vg "$(tt "valgrind : erreur (pas un entier)" "valgrind: error (not an integer)")" 2 1 2 x
-	vg "$(tt "valgrind : 5 nombres" "valgrind: 5 numbers")" 3 4 3 1 2 5
-	vg "$(tt "valgrind : 100 nombres" "valgrind: 100 numbers")" 4 $args
+	vg "$(tt "valgrind : erreur (doublon)" "valgrind: error (duplicate)")" 1
+	vg "$(tt "valgrind : erreur (pas un entier)" "valgrind: error (not an integer)")" 2
+	vg "$(tt "valgrind : 5 nombres" "valgrind: 5 numbers")" 3
+	vg "$(tt "valgrind : 100 nombres" "valgrind: 100 numbers")" 4
+	vg "$(tt "valgrind : sans argument" "valgrind: no argument")" 5
+	vg "$(tt "valgrind : déjà trié (1 2 3 4 5)" "valgrind: already sorted (1 2 3 4 5)")" 6
+	vg "$(tt "valgrind : --bench, 100 nombres" "valgrind: --bench, 100 numbers")" 7
+	vg "$(tt "valgrind : --simple, 100 nombres" "valgrind: --simple, 100 numbers")" 8
+	vg "$(tt "valgrind : --medium, 100 nombres" "valgrind: --medium, 100 numbers")" 9
+	vg "$(tt "valgrind : --complex, 100 nombres" "valgrind: --complex, 100 numbers")" 10
+	vg "$(tt "valgrind : désordre 10 %, 100 nombres" "valgrind: disorder 10 %, 100 numbers")" 11
+	vg "$(tt "valgrind : désordre 35 %, 100 nombres" "valgrind: disorder 35 %, 100 numbers")" 12
+	vg "$(tt "valgrind : désordre 80 %, 100 nombres" "valgrind: disorder 80 %, 100 numbers")" 13
 fi
 
 wait "$RELINK_PID" 2>/dev/null
@@ -751,6 +831,21 @@ if [ "$(cat "$BUILD/relink" 2>/dev/null)" = ok ]; then
 	ligne OK "$(tt "pas de relink : un 2e make ne recompile rien" "no relink: a 2nd make rebuilds nothing")"
 else
 	ligne KO "$(tt "pas de relink : un 2e make ne recompile rien" "no relink: a 2nd make rebuilds nothing")" "$(grep -m1 -E '(cc|gcc|clang|ar)[[:space:]]' "$BUILD/make2.txt" | sed "s#$P/##" | cut -c1-140)"
+fi
+( cd "$P" && make fclean ) > "$BUILD/fclean.txt" 2>&1 < /dev/null
+reste="$(cd "$P" && { [ -e push_swap ] && echo push_swap; find . -name '*.o' -not -path './.git/*' -not -path './libft/*' | sed 's#^\./##' | head -3; } | tr '\n' ' ')"
+lib="$(cd "$P" && find . -name '*.o' -path './libft/*' | sed 's#^\./##' | head -3 | tr '\n' ' ')"
+if [ -z "$reste" ]; then
+	ligne OK "$(tt "make fclean : push_swap et les .o supprimés" "make fclean: push_swap and the .o files removed")"
+else
+	ligne KO "$(tt "make fclean : push_swap et les .o supprimés" "make fclean: push_swap and the .o files removed")" "$(tt "encore là après make fclean :" "still there after make fclean:") $reste"
+fi
+[ -n "$lib" ] && ligne NOTE "$(tt "make fclean : .o de la libft encore là" "make fclean: libft .o files still there")" "$lib"
+( cd "$P" && make re ) > "$BUILD/re.txt" 2>&1 < /dev/null
+if [ -x "$P/push_swap" ]; then
+	ligne OK "$(tt "make re reconstruit push_swap" "make re rebuilds push_swap")"
+else
+	ligne KO "$(tt "make re reconstruit push_swap" "make re rebuilds push_swap")" "$(grep -m1 -iE 'error|erreur|\*\*\*' "$BUILD/re.txt" | sed "s#$P/##" | cut -c1-140)"
 fi
 
 printf '\n  %s' "$D"; printf '%.0s─' $(seq 1 58); printf '%s\n\n' "$R"

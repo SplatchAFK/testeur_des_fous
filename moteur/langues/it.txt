@@ -3120,3 +3120,26 @@ YOUR MOVES IN THE LAST RUN	LE TUE MOSSE NELL'ULTIMO PASSAGGIO
   pass level	  livello sufficiente
   below the subject level	  sotto il livello del soggetto
 YOUR PUSH_SWAP RUNS	I TUOI PASSAGGI PUSH_SWAP
+--%s: growth of the moves from 100 to 500 numbers	--%s: crescita delle mosse da 100 a 500 numeri
+%s then %s moves: × %s, the growth of an O(n²) (× 25) · the subject wants %s	%s poi %s mosse: × %s, la crescita di un O(n²) (× 25) · il soggetto chiede %s
+%s then %s moves: × %s · %s, O(n²) = × 25	%s poi %s mosse: × %s · %s, O(n²) = × 25
+Every size: from 1 to 50 numbers	Tutte le dimensioni: da 1 a 50 numeri
+no option	senza opzione
+%s: 1 number (42)	%s: 1 numero (42)
+%s: 2 numbers (2 1)	%s: 2 numeri (2 1)
+%s: %s numbers	%s: %s numeri
+%s sorts 1 to 50 numbers	%s ordina da 1 a 50 numeri
+1 and 2 numbers, then 6, 7, 8, 10, 12, 16, 20, 30 and 50 numbers, 3 draws per size	1 e 2 numeri, poi 6, 7, 8, 10, 12, 16, 20, 30 e 50 numeri, 3 estrazioni per dimensione
+valgrind: no argument	valgrind: senza argomento
+valgrind: already sorted (1 2 3 4 5)	valgrind: già ordinato (1 2 3 4 5)
+valgrind: --bench, 100 numbers	valgrind: --bench, 100 numeri
+valgrind: --simple, 100 numbers	valgrind: --simple, 100 numeri
+valgrind: --medium, 100 numbers	valgrind: --medium, 100 numeri
+valgrind: --complex, 100 numbers	valgrind: --complex, 100 numeri
+valgrind: disorder 10 %, 100 numbers	valgrind: disordine 10 %, 100 numeri
+valgrind: disorder 35 %, 100 numbers	valgrind: disordine 35 %, 100 numeri
+valgrind: disorder 80 %, 100 numbers	valgrind: disordine 80 %, 100 numeri
+make fclean: push_swap and the .o files removed	make fclean: push_swap e i .o eliminati
+still there after make fclean:	ancora presente dopo make fclean:
+make fclean: libft .o files still there	make fclean: i .o della libft sono ancora lì
+make re rebuilds push_swap	make re ricostruisce push_swap
