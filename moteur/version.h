@@ -3,7 +3,7 @@
 
 # define TDF_VERSION "3.9.0"
 # define TDF_DATE "2026-12-13"
-# define TDF_NEW_ACTIFS " 3.7 3.8 3.9 "
+# define TDF_NEW_ACTIFS " 3.8 3.9 "
 # define TDF_NOEL_AN 2026
 
 # if defined(TDF_PRINTF)

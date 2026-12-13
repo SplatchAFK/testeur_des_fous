@@ -3143,3 +3143,12 @@ make fclean: push_swap and the .o files removed	make fclean: push_swap и фай
 still there after make fclean:	всё ещё на месте после make fclean:
 make fclean: libft .o files still there	make fclean: файлы .o libft всё ещё на месте
 make re rebuilds push_swap	make re пересобирает push_swap
+Special big stacks	Особые большие стеки
+reversed stack: %s … 1	обратный стек: %s … 1
+%s moves	%s ходов
+1000 random numbers	1000 случайных чисел
+%s moves · the subject sets no size limit	%s ходов · задание не ограничивает размер
+--bench%s: %s numbers	--bench%s: %s чисел
+--bench%s, %s numbers: disorder, strategy, total and the 11 operations right	--bench%s, %s чисел: беспорядок, стратегия, итог и 11 операций верны
+the stack is not sorted:	стек не отсортирован:
+valgrind: 500 numbers	valgrind: 500 чисел

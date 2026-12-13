@@ -3143,3 +3143,12 @@ make fclean: push_swap and the .o files removed	make fclean: push_swap und die .
 still there after make fclean:	nach make fclean noch da:
 make fclean: libft .o files still there	make fclean: .o-Dateien der libft noch da
 make re rebuilds push_swap	make re baut push_swap neu
+Special big stacks	Besondere große Stapel
+reversed stack: %s … 1	umgekehrter Stapel: %s … 1
+%s moves	%s Züge
+1000 random numbers	1000 Zufallszahlen
+%s moves · the subject sets no size limit	%s Züge · das Thema setzt keine Größengrenze
+--bench%s: %s numbers	--bench%s: %s Zahlen
+--bench%s, %s numbers: disorder, strategy, total and the 11 operations right	--bench%s, %s Zahlen: Unordnung, Strategie, Summe und die 11 Operationen stimmen
+the stack is not sorted:	der Stapel ist nicht sortiert:
+valgrind: 500 numbers	valgrind: 500 Zahlen

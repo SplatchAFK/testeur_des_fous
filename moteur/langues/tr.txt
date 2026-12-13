@@ -3143,3 +3143,12 @@ make fclean: push_swap and the .o files removed	make fclean: push_swap ve .o dos
 still there after make fclean:	make fclean sonrası hâlâ duruyor:
 make fclean: libft .o files still there	make fclean: libft .o dosyaları hâlâ duruyor
 make re rebuilds push_swap	make re push_swap'ı yeniden derliyor
+Special big stacks	Özel büyük yığınlar
+reversed stack: %s … 1	ters yığın: %s … 1
+%s moves	%s hamle
+1000 random numbers	1000 rastgele sayı
+%s moves · the subject sets no size limit	%s hamle · konu bir boyut sınırı koymuyor
+--bench%s: %s numbers	--bench%s: %s sayı
+--bench%s, %s numbers: disorder, strategy, total and the 11 operations right	--bench%s, %s sayı: düzensizlik, strateji, toplam ve 11 işlem doğru
+the stack is not sorted:	yığın sıralı değil:
+valgrind: 500 numbers	valgrind: 500 sayı

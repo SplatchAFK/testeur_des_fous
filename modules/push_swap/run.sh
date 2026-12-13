@@ -670,6 +670,14 @@ nom_classe() {
 	case "$1" in n2) printf 'O(n²)' ;; nsqrtn) printf 'O(n√n)' ;; nlogn) printf 'O(n log n)' ;; *) tt "non reconnue" "not recognised" ;; esac
 }
 
+section "$(tt "Grandes piles particulières" "Special big stacks")"
+for t in 100 500; do
+	a="$(seq -s ' ' "$t" -1 1)"
+	trie_ok "$(printf "$(tt "pile à l'envers : %s … 1" "reversed stack: %s … 1")" "$t")" "$a" 30000 && ligne OK "$(printf "$(tt "pile à l'envers : %s … 1" "reversed stack: %s … 1")" "$t")" "$(printf "$(tt "%s coups" "%s moves")" "$R_lignes")" "$(rejeu "$a" "$BUILD/o.txt")"
+done
+a="$("$TPS" gen 1000 $((GRAINE + 9)))"
+trie_ok "$(tt "1000 nombres au hasard" "1000 random numbers")" "$a" 60000 && ligne OK "$(tt "1000 nombres au hasard" "1000 random numbers")" "$(printf "$(tt "%s coups · le sujet ne fixe pas de limite de taille" "%s moves · the subject sets no size limit")" "$R_lignes")"
+
 section "$(tt "Mode --bench" "--bench mode")"
 args="$("$TPS" gen 100 $((GRAINE + 7)))"
 essai - 8000 $args
@@ -680,44 +688,51 @@ elif [ "$R_etat" = OK ] && [ "$R_bench" = 1 ]; then
 elif [ "$R_etat" = OK ]; then
 	ligne NOTE "$(tt "sans --bench : rien sur la sortie d'erreur" "without --bench: nothing on standard error")" "$(printf "$(tt "reçu : %s" "got: %s")" "$R_errd")"
 fi
-essai "$BUILD/o.txt" 8000 --bench $args
-bench_titre="$(tt "--bench : 100 nombres" "--bench: 100 numbers")"
-if [ "$R_etat" != OK ]; then
-	ligne "$(etat_vers_pill "$R_etat")" "$bench_titre" "$(pourquoi "$R_etat" "$R_signal")"
-elif [ "$R_tri" != OK ]; then
-	ligne KO "$bench_titre" "$(tt "avec --bench, les coups doivent rester seuls sur la sortie standard" "with --bench, the moves must stay alone on standard output") · $(raison_tri "$R_rais" "$R_rais2")"
-elif [ "$R_bench" != 1 ]; then
-	ligne KO "$bench_titre" "$(printf "$(tt "aucune ligne [bench] sur la sortie d'erreur · reçu : %s" "no [bench] line on standard error · got: %s")" "${R_errd:-$(tt "rien" "nothing")}")"
-else
-	pb=""
-	bd="${R_bd%\%}"
-	if ! printf '%s' "$bd" | grep -Eq '^[0-9]+([.,][0-9]+)?$'; then
-		pb="$(printf "$(tt "désordre illisible : « %s »" "unreadable disorder: '%s'")" "$R_bd")"
-	elif ! awk -v a="${bd/,/.}" -v b="$R_des" 'BEGIN { d = a - b; if (d < 0) d = -d; exit !(d <= 0.011) }'; then
-		pb="$(printf "$(tt "désordre : %s affiché, %s%% attendu" "disorder: %s printed, %s%% expected")" "$R_bd" "$R_des")"
-	fi
-	[ "$R_bt" = "$R_lignes" ] || pb="${pb:+$pb · }$(printf "$(tt "total_ops : %s affiché, %s coups réels" "total_ops: %s printed, %s real moves")" "$R_bt" "$R_lignes")"
-	set -- $R_ops
-	vrai=("$@")
-	set -- $R_bops
-	i=0
-	for o in sa sb ss pa pb ra rb rr rra rrb rrr; do
-		eval "bo=\${$((i + 1)):--1}"
-		if [ "$bo" = -1 ]; then
-			pb="${pb:+$pb · }$(printf "$(tt "%s : absent" "%s: missing")" "$o")"
-		elif [ "$bo" != "${vrai[$i]}" ]; then
-			pb="${pb:+$pb · }$(printf "$(tt "%s : %s affiché, %s réels" "%s: %s printed, %s real")" "$o" "$bo" "${vrai[$i]}")"
-		fi
-		i=$((i + 1))
-	done
-	[ "$(classe "$R_bs")" = inconnue ] && pb="${pb:+$pb · }$(printf "$(tt "stratégie sans classe de complexité lisible : « %s »" "strategy without a readable complexity class: '%s'")" "$R_bs")"
-	if [ -z "$pb" ]; then
-		ligne OK "$(tt "--bench : désordre, stratégie, total et les 11 opérations justes" "--bench: disorder, strategy, total and the 11 operations right")" "$(printf "$(tt "désordre %s · %s · %s coups" "disorder %s · %s · %s moves")" "$R_bd" "$R_bs" "$R_bt")"
+bench_controle() {
+	local n="$1" d="$2" opt="$3" pb bd vrai i o bo
+	shift 3
+	essai "$BUILD/o.txt" "$d" --bench $opt "$@"
+	bench_titre="$(printf -- "$(tt "--bench%s : %s nombres" "--bench%s: %s numbers")" "${opt:+ $opt}" "$n")"
+	if [ "$R_etat" != OK ]; then
+		ligne "$(etat_vers_pill "$R_etat")" "$bench_titre" "$(pourquoi "$R_etat" "$R_signal")"
+	elif [ "$R_tri" != OK ]; then
+		ligne KO "$bench_titre" "$(tt "avec --bench, les coups doivent rester seuls sur la sortie standard" "with --bench, the moves must stay alone on standard output") · $(raison_tri "$R_rais" "$R_rais2")"
+	elif [ "$R_bench" != 1 ]; then
+		ligne KO "$bench_titre" "$(printf "$(tt "aucune ligne [bench] sur la sortie d'erreur · reçu : %s" "no [bench] line on standard error · got: %s")" "${R_errd:-$(tt "rien" "nothing")}")"
 	else
-		ligne KO "$bench_titre" "$pb"
+		pb=""
+		bd="${R_bd%\%}"
+		if ! printf '%s' "$bd" | grep -Eq '^[0-9]+([.,][0-9]+)?$'; then
+			pb="$(printf "$(tt "désordre illisible : « %s »" "unreadable disorder: '%s'")" "$R_bd")"
+		elif ! awk -v a="${bd/,/.}" -v b="$R_des" 'BEGIN { d = a - b; if (d < 0) d = -d; exit !(d <= 0.011) }'; then
+			pb="$(printf "$(tt "désordre : %s affiché, %s%% attendu" "disorder: %s printed, %s%% expected")" "$R_bd" "$R_des")"
+		fi
+		[ "$R_bt" = "$R_lignes" ] || pb="${pb:+$pb · }$(printf "$(tt "total_ops : %s affiché, %s coups réels" "total_ops: %s printed, %s real moves")" "$R_bt" "$R_lignes")"
+		set -- $R_ops
+		vrai=("$@")
+		set -- $R_bops
+		i=0
+		for o in sa sb ss pa pb ra rb rr rra rrb rrr; do
+			eval "bo=\${$((i + 1)):--1}"
+			if [ "$bo" = -1 ]; then
+				pb="${pb:+$pb · }$(printf "$(tt "%s : absent" "%s: missing")" "$o")"
+			elif [ "$bo" != "${vrai[$i]}" ]; then
+				pb="${pb:+$pb · }$(printf "$(tt "%s : %s affiché, %s réels" "%s: %s printed, %s real")" "$o" "$bo" "${vrai[$i]}")"
+			fi
+			i=$((i + 1))
+		done
+		[ "$(classe "$R_bs")" = inconnue ] && pb="${pb:+$pb · }$(printf "$(tt "stratégie sans classe de complexité lisible : « %s »" "strategy without a readable complexity class: '%s'")" "$R_bs")"
+		if [ -z "$pb" ]; then
+			ligne OK "$(printf -- "$(tt "--bench%s, %s nombres : désordre, stratégie, total et les 11 opérations justes" "--bench%s, %s numbers: disorder, strategy, total and the 11 operations right")" "${opt:+ $opt}" "$n")" "$(printf "$(tt "désordre %s · %s · %s coups" "disorder %s · %s · %s moves")" "$R_bd" "$R_bs" "$R_bt")"
+		else
+			ligne KO "$bench_titre" "$pb"
+		fi
+		[ "$n" = 100 ] || return 0
+		printf '%s' "$R_bd" | grep -Eq '^[0-9]+\.[0-9]{2}%$' || ligne NOTE "$(tt "--bench : format du désordre" "--bench: disorder format")" "$(printf "$(tt "le sujet montre un pourcentage à deux décimales (49.93%%) · reçu : %s" "the subject shows a percentage with two decimals (49.93%%) · got: %s")" "$R_bd")"
 	fi
-	printf '%s' "$R_bd" | grep -Eq '^[0-9]+\.[0-9]{2}%$' || ligne NOTE "$(tt "--bench : format du désordre" "--bench: disorder format")" "$(printf "$(tt "le sujet montre un pourcentage à deux décimales (49.93%%) · reçu : %s" "the subject shows a percentage with two decimals (49.93%%) · got: %s")" "$R_bd")"
-fi
+}
+bench_controle 100 8000 "" $args
+bench_controle 500 20000 --simple $("$TPS" gen 500 $((GRAINE + 8)))
 for f in simple medium complex adaptive; do
 	case "$f" in simple) att=n2 ;; medium) att=nsqrtn ;; complex) att=nlogn ;; adaptive) att="" ;; esac
 	essai - 8000 --bench "--$f" $args
@@ -743,9 +758,13 @@ fi
 section "$(tt "Mode adaptatif : seuils de désordre" "Adaptive mode: disorder thresholds")"
 seuil() {
 	local titre="$1" args="$2" att c
-	essai - 20000 --bench $args
+	essai "$BUILD/o.txt" 20000 --bench $args
 	if [ "$R_etat" != OK ]; then
 		ligne "$(etat_vers_pill "$R_etat")" "$titre" "$(pourquoi "$R_etat" "$R_signal")"
+		return
+	fi
+	if [ "$R_tri" != OK ]; then
+		ligne KO "$titre" "$(tt "la pile n'est pas triée :" "the stack is not sorted:") $(raison_tri "$R_rais" "$R_rais2")" "$(rejeu "$args" "$BUILD/o.txt")"
 		return
 	fi
 	att="$(awk -v d="$R_des" 'BEGIN { if (d < 20) print "n2"; else if (d < 50) print "nsqrtn"; else print "nlogn" }')"
@@ -791,6 +810,7 @@ else
 	vg_lancer 11 $("$TPS" gen 100 $((GRAINE + 21)) 10)
 	vg_lancer 12 $("$TPS" gen 100 $((GRAINE + 22)) 35)
 	vg_lancer 13 $("$TPS" gen 100 $((GRAINE + 23)) 80)
+	vg_lancer 14 $("$TPS" gen 500 $((GRAINE + 24)))
 	tdf_ch_debut "valgrind" 1
 	wait $VGP 2>/dev/null
 	tdf_ch_fin
@@ -823,6 +843,7 @@ else
 	vg "$(tt "valgrind : désordre 10 %, 100 nombres" "valgrind: disorder 10 %, 100 numbers")" 11
 	vg "$(tt "valgrind : désordre 35 %, 100 nombres" "valgrind: disorder 35 %, 100 numbers")" 12
 	vg "$(tt "valgrind : désordre 80 %, 100 nombres" "valgrind: disorder 80 %, 100 numbers")" 13
+	vg "$(tt "valgrind : 500 nombres" "valgrind: 500 numbers")" 14
 fi
 
 wait "$RELINK_PID" 2>/dev/null
